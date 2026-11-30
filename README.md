@@ -42,6 +42,13 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - The controls bar (auto-update, period, Refresh, Price/% toggle, Collapse/Expand all, Data as of / STALE) stays
   pinned at the top while the Outlook and panels scroll beneath it (solid backdrop once the title scrolls away).
 
+## Swing report (v1.15, v1.16)
+Inside the Market Outlook card, one row per market: swing direction (rising since a trough / falling since a peak of
+its % from 150 SMA, zigzag with per-market thresholds), start date, age in trading days, today's % from SMA, the usual
+length (25th–75th percentile of past swings of the same kind over the 3-year data) and a status: **Young** (younger
+than usual), **Typical**, or **past the usual** (with an Overdue tag). "Few swings" marks fewer than 10 past samples.
+No dated predictions are shown. It does not affect the Outlook score.
+
 ## Chart duration (v1.14)
 A **Show** dropdown in the pinned controls bar picks 6 months, 1 year, 18 months, 2 years, 30 months or 3 years
 (default 3 years). It trims the already-loaded 3-year data on the page (no refetch); the 150-day SMA keeps its
@@ -143,4 +150,4 @@ python3 scripts/fetch_markets.py   # writes data/markets.json
 python3 -m http.server 8000        # open http://localhost:8000
 ```
 
-v1.15
+v1.16

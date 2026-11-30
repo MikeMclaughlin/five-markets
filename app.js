@@ -504,23 +504,11 @@
       `<span class="chip ${c.pts > 0 ? "pos" : c.pts < 0 ? "neg" : "zero"}">${c.label} <span class="st">${c.id === "tnx" && c.trend !== "mixed" ? (c.trend === "bullish" ? "rising" : "falling") : c.trend}</span> <b>${fmtScore(c.pts)}</b></span>`).join("");
   }
 
-  // ---------- swing report (v1.15): where each market's % from 150 SMA swing stands ----------
+  // ---------- swing report (v1.15; v1.16: age vs usual length, no dated predictions) ----------
   // Zigzag on pct = (close/sma150 - 1) * 100 over the full history in markets.json (not the display range).
   // While rising, a drop >= threshold below the running high confirms a PEAK at the high; while falling, a rise
   // >= threshold above the running low confirms a TROUGH at the low. Lengths are counted in trading days (bars).
   const SWING_TH = { stocks: 1.45, qqq: 3.8, tnx: 3.55, bonds: 1.48, dollar: 1.61, gold: 7.29 };
-  const NYSE_HOLIDAYS = new Set([
-    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
-    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]);
-  function addTradingDays(iso, n) { // forward over US trading days (weekends + NYSE holidays skipped)
-    const d = new Date(iso + "T00:00:00Z");
-    while (n > 0) {
-      d.setUTCDate(d.getUTCDate() + 1);
-      const wd = d.getUTCDay();
-      if (wd !== 0 && wd !== 6 && !NYSE_HOLIDAYS.has(d.toISOString().slice(0, 10))) n--;
-    }
-    return d.toISOString().slice(0, 10);
-  }
   function quantile(arr, p) { // linear interpolation between order statistics (inclusive)
     const a = [...arr].sort((x, y) => x - y), k = (a.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
     return a[f] + (a[c] - a[f]) * (k - f);
@@ -545,9 +533,9 @@
     if (!lens.length) return null;
     const med = quantile(lens, 0.5), p25 = quantile(lens, 0.25), p75 = quantile(lens, 0.75);
     const start = m.dates[last.i], age = n - 1 - last.i;
+    // status vs the usual length (middle half of past swings, rounded as shown): young / typical / past it
     return { rising, start, age, pct: P[n - 1], samples: lens.length, med, p25, p75,
-      next: addTradingDays(start, Math.round(med)), from: addTradingDays(start, Math.round(p25)), to: addTradingDays(start, Math.round(p75)),
-      overdue: age > p75, few: lens.length < 10 };
+      lo: Math.round(p25), hi: Math.round(p75), few: lens.length < 10 };
   }
   let swingCacheFor = null;
   function renderSwings() {
@@ -557,32 +545,28 @@
     const st = byId.stocks; if (!st) return;
     const lastStock = st.dates[st.dates.length - 1];
     const md = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-    // never show a past date: compare with today's date in New York (YYYY-MM-DD)
-    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    const nextCell = (s) => {
-      const kind = s.rising ? "Peak" : "Trough";
-      if (s.overdue || s.to < today) return `<span class="sw-due">Overdue: any day now</span>`;
-      if (s.next < today) return `${kind} now through ${md(s.to)}`;
-      if (s.from < today) return `${kind} ~${md(s.next)} <span class="muted">(now through ${md(s.to)})</span>`;
-      return `${kind} ~${md(s.next)} <span class="muted">(${md(s.from)}–${md(s.to)})</span>`;
+    const statusCell = (s) => {
+      if (s.age > s.hi) return `<span class="sw-due">Day ${s.age}, past the usual ${s.lo}–${s.hi}</span>`;
+      if (s.age < s.lo) return `Young: day ${s.age} of a usual ${s.lo}–${s.hi}`;
+      return `Typical: day ${s.age} of a usual ${s.lo}–${s.hi}`;
     };
     const rows = ORDER.map((id) => {
       const m = byId[id]; if (!m) return "";
       const s = swingFor(m, SWING_TH[id], lastStock);
       const name = RULES[id] ? RULES[id].label : m.name;
       if (!s) return `<tr><th scope="row">${esc(name)}</th><td colspan="6" class="muted">not enough swings yet</td></tr>`;
-      const tags = (s.overdue ? ` <span class="sw-tag od">Overdue</span>` : "") + (s.few ? ` <span class="sw-tag few">Few swings</span>` : "");
+      const tags = (s.age > s.hi ? ` <span class="sw-tag od">Overdue</span>` : "") + (s.few ? ` <span class="sw-tag few">Few swings</span>` : "");
       return `<tr><th scope="row">${esc(name)}</th>` +
         `<td class="${s.rising ? "up" : "down"}">${s.rising ? "▲ Rising since trough" : "▼ Falling since peak"}</td>` +
         `<td>${md(s.start)}</td><td class="num">${s.age}d</td>` +
         `<td class="num">${s.pct >= 0 ? "+" : "−"}${Math.abs(s.pct).toFixed(1)}%</td>` +
-        `<td class="num">${Math.round(s.p25)}–${Math.round(s.p75)}d</td>` +
-        `<td>${nextCell(s)}${tags}</td></tr>`;
+        `<td class="num">${s.lo}–${s.hi}d</td>` +
+        `<td>${statusCell(s)}${tags}</td></tr>`;
     }).join("");
     box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· % from 150 SMA swings</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>
-      <th class="num">% from SMA</th><th class="num">Usual length</th><th>Next turn window</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="sw-note">Timing averages from the past 3 years, not a forecast.</div>`;
+      <th class="num">% from SMA</th><th class="num">Usual length</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="sw-note">Usual length is the middle half of past swings (last 3 years), not a forecast.</div>`;
     box.hidden = false;
     swingCacheFor = data;
   }
