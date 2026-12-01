@@ -22,6 +22,11 @@
   const LS_RANGE = "fm.range", RANGES = [6, 12, 18, 24, 30, 36];
   let RANGE = 36;
   { const r = parseInt(store.get(LS_RANGE), 10); if (RANGES.includes(r)) RANGE = r; }
+  const LS_PIN = "fm.pin";
+  let PIN = "";
+  { const p = store.get(LS_PIN); if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) PIN = p; }
+  const pinSyncs = [];
+  function syncPins() { pinSyncs.forEach((fn) => fn()); }
   function sliceSeries(m, cutoff) {
     const i0 = m.dates.findIndex((d) => d >= cutoff);
     const cut = (o, keys) => { const i = o.dates.findIndex((d) => d >= cutoff); if (i <= 0) return o;
@@ -177,6 +182,12 @@
     el("circle", { cx: lastP[0], cy: lastP[1], r: 3.5, fill: color }, svg);
 
     drawVolume(svg, m.volume, x, H - STRIP, STRIP, W, dom.N);
+    drawTurns(svg, m, x, 12, H - STRIP - 6);
+    addGuides(svg, m, x, ts, m.dates, W, H, 2, H - 2, (i) => {
+      const pv = (m.close[i] / m.sma150[i] - 1) * 100;
+      return `<span>${esc(dateLbl(ts[i]))}</span><b>${fmtNum(m.close[i], m.decimals, m.unit)}</b>` +
+        `<b class="${pv > 0 ? "up" : pv < 0 ? "down" : ""}">${pv >= 0 ? "+" : "−"}${Math.abs(pv).toFixed(1)}%</b>`;
+    });
   }
 
   // ---------- % from 150 SMA histogram (v1.9) ----------
@@ -197,7 +208,7 @@
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
       if (Math.abs(v) < 1e-9) continue;
       el("line", { x1: 0, x2: W, y1: y(v), y2: y(v), class: "pct-grid" }, yl);
-      const tx = el("text", { x: 3, y: y(v) - 3, class: "pct-tick" }, yl);
+      const tx = el("text", { x: 3, y: y(v) - 3, class: "pct-tick " + (v > 0 ? "pct-pos" : "pct-neg") }, yl);
       tx.textContent = (v > 0 ? "+" : "−") + (+Math.abs(v).toFixed(2)) + "%";
     }
     const ts = m.dates.map(toT);
@@ -213,35 +224,13 @@
     const zl = el("text", { x: 3, y: y0 + (y0 > H - bot - 14 ? -5 : 13), class: "pct-zero-label" }, svg);
     zl.textContent = "0% = 150 SMA";
     // hover / tap tooltip: date and %
-    const guide = el("line", { x1: 0, x2: 0, y1: top - 6, y2: H - bot, class: "pct-guide", visibility: "hidden" }, svg);
-    const xs = ts.map((t) => x(t));
-    const wrap = svg.parentNode;
-    let tip = wrap.querySelector(".tip");
-    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; wrap.appendChild(tip); }
-    tip.hidden = true;
-    const show = (ev) => {
-      const r = svg.getBoundingClientRect();
-      const px = ((ev.clientX - r.left) / r.width) * W;
-      let lo2 = 0, hi2 = xs.length - 1;
-      while (hi2 - lo2 > 1) { const mid = (lo2 + hi2) >> 1; if (xs[mid] <= px) lo2 = mid; else hi2 = mid; }
-      const i = Math.abs(xs[lo2] - px) <= Math.abs(xs[hi2] - px) ? lo2 : hi2;
-      guide.setAttribute("x1", xs[i]); guide.setAttribute("x2", xs[i]); guide.setAttribute("visibility", "visible");
-      const v = pct[i];
-      tip.innerHTML = `<span>${esc(new Date(ts[i]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }))}</span>` +
-        `<b class="${v >= 0 ? "up" : "down"}">${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%</b>`;
-      tip.hidden = false;
-      const pr = (tip.offsetParent || wrap).getBoundingClientRect();
-      const left = r.left - pr.left + (xs[i] / W) * r.width;
-      const tw = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(left - tw / 2, 4), pr.width - tw - 4) + "px";
-      tip.style.top = (r.top - pr.top + (Math.min(y(v), y0) / H) * r.height - tip.offsetHeight - 8) + "px";
-    };
-    let hideTimer = null;
-    const hide = () => { guide.setAttribute("visibility", "hidden"); tip.hidden = true; };
-    svg.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") show(ev); });
-    svg.addEventListener("pointerdown", (ev) => { show(ev); clearTimeout(hideTimer); if (ev.pointerType !== "mouse") hideTimer = setTimeout(hide, 3500); });
-    svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hide(); });
     drawVolume(svg, m.volume, x, H - STRIP, STRIP, W, dom.N);
+    drawTurns(svg, m, x, 12, H - STRIP - 6);
+    addGuides(svg, m, x, ts, m.dates, W, H, 2, H - 2, (i) => {
+      const v = pct[i];
+      return `<span>${esc(dateLbl(ts[i]))}</span>` +
+        `<b class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%</b>`;
+    });
   }
 
   // ---------- dollar volume strip ----------
@@ -306,6 +295,7 @@
 
   function render() {
     if (!data) return;
+    pinSyncs.length = 0;
     const full = ORDER.map((id) => data.markets.find((m) => m.id === id)).filter(Boolean);
     const ms = windowed(full); // pills, values and Outlook come from the newest bar, so they don't change with range
     const dom = domain(ms);
@@ -509,32 +499,116 @@
   // While rising, a drop >= threshold below the running high confirms a PEAK at the high; while falling, a rise
   // >= threshold above the running low confirms a TROUGH at the low. Lengths are counted in trading days (bars).
   const SWING_TH = { stocks: 1.45, qqq: 3.8, tnx: 3.55, bonds: 1.48, dollar: 1.61, gold: 7.29 };
-  function quantile(arr, p) { // linear interpolation between order statistics (inclusive)
-    const a = [...arr].sort((x, y) => x - y), k = (a.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
-    return a[f] + (a[c] - a[f]) * (k - f);
+  function dateLbl(t) {
+    return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
-  function swingFor(m, th, lastStockDate) {
+  function lastStockDate() {
+    const st = data && data.markets.find((z) => z.id === "stocks");
+    return st ? st.dates[st.dates.length - 1] : "";
+  }
+  function zigzagTurns(m, th, cut) {
     let n = m.dates.length;
-    while (n > 0 && m.dates[n - 1] > lastStockDate) n--; // trailing partial-day bar after the latest Stocks bar
-    if (n < 20) return null;
-    const P = []; for (let i = 0; i < n; i++) P.push((m.close[i] / m.sma150[i] - 1) * 100);
+    while (n > 0 && m.dates[n - 1] > cut) n--;
+    if (n < 2 || th == null) return [];
+    const P = [];
+    for (let i = 0; i < n; i++) P.push((m.close[i] / m.sma150[i] - 1) * 100);
     const turns = []; let dir = 0, hi = P[0], lo = P[0], hiI = 0, loI = 0;
     for (let i = 0; i < n; i++) {
       const v = P[i];
       if (dir >= 0 && v > hi) { hi = v; hiI = i; }
       if (dir <= 0 && v < lo) { lo = v; loI = i; }
-      if (dir >= 0 && hi - v >= th) { turns.push({ k: "P", i: hiI }); dir = -1; lo = v; loI = i; }
-      else if (dir <= 0 && v - lo >= th) { turns.push({ k: "T", i: loI }); dir = 1; hi = v; hiI = i; }
+      if (dir >= 0 && hi - v >= th) { turns.push({ k: "P", i: hiI, date: m.dates[hiI] }); dir = -1; lo = v; loI = i; }
+      else if (dir <= 0 && v - lo >= th) { turns.push({ k: "T", i: loI, date: m.dates[loI] }); dir = 1; hi = v; hiI = i; }
     }
+    return turns;
+  }
+  function drawTurns(svg, m, x, y1, y2) {
+    if (!data) return;
+    const full = data.markets.find((z) => z.id === m.id) || m;
+    const vis = new Set(m.dates);
+    const g = el("g", { class: "turns", "pointer-events": "none" }, svg);
+    zigzagTurns(full, SWING_TH[m.id], lastStockDate()).forEach((t) => {
+      if (!vis.has(t.date)) return;
+      const xx = x(toT(t.date)).toFixed(1), peak = t.k === "P";
+      el("line", { x1: xx, x2: xx, y1: y1, y2: y2, class: peak ? "turn-hi" : "turn-lo" }, g);
+      const lab = el("text", { x: xx, y: y1 + 8, "text-anchor": "middle", class: "turn-mark " + (peak ? "hi" : "lo") }, g);
+      lab.textContent = peak ? "H" : "L";
+    });
+  }
+  function addGuides(svg, m, x, ts, dates, W, H, yTop, yBot, tipHTML) {
+    const hover = el("line", { x1: 0, x2: 0, y1: yTop, y2: yBot, class: "hover-guide", visibility: "hidden", "pointer-events": "none" }, svg);
+    const pin = el("line", { x1: 0, x2: 0, y1: yTop, y2: yBot, class: "pin-guide", visibility: "hidden", "pointer-events": "none" }, svg);
+    const pinLab = el("text", { x: 0, y: 11, class: "pin-label", visibility: "hidden", "text-anchor": "middle", "pointer-events": "none" }, svg);
+    const wrap = svg.parentNode;
+    let tip = wrap.querySelector(".tip");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; wrap.appendChild(tip); }
+    tip.hidden = true;
+    const xs = ts.map((t) => x(t));
+    const atPx = (px) => {
+      let lo2 = 0, hi2 = xs.length - 1;
+      while (hi2 - lo2 > 1) { const mid = (lo2 + hi2) >> 1; if (xs[mid] <= px) lo2 = mid; else hi2 = mid; }
+      return Math.abs(xs[lo2] - px) <= Math.abs(xs[hi2] - px) ? lo2 : hi2;
+    };
+    const evX = (ev) => {
+      const r = svg.getBoundingClientRect();
+      return ((ev.clientX - r.left) / r.width) * W;
+    };
+    const showPin = () => {
+      if (!PIN) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
+      const t = toT(PIN);
+      if (t < ts[0] || t > ts[ts.length - 1]) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
+      const xx = x(t);
+      pin.setAttribute("x1", xx); pin.setAttribute("x2", xx); pin.setAttribute("visibility", "visible");
+      pinLab.textContent = new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const edge = pinLab.textContent.length * 3;
+      pinLab.setAttribute("x", Math.min(Math.max(xx, edge), W - edge));
+      pinLab.setAttribute("visibility", "visible");
+    };
+    pinSyncs.push(showPin);
+    showPin();
+    const showHover = (ev) => {
+      const i = atPx(evX(ev)), xx = xs[i];
+      hover.setAttribute("x1", xx); hover.setAttribute("x2", xx); hover.setAttribute("visibility", "visible");
+      tip.innerHTML = tipHTML(i);
+      tip.hidden = false;
+      const r = svg.getBoundingClientRect(), pr = (tip.offsetParent || wrap).getBoundingClientRect();
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(r.left - pr.left + (xx / W) * r.width - tw / 2, 4), pr.width - tw - 4) + "px";
+      tip.style.top = Math.max(4, r.top - pr.top + 8) + "px";
+    };
+    let hideTimer = null;
+    const hideHover = () => { hover.setAttribute("visibility", "hidden"); tip.hidden = true; };
+    svg.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") showHover(ev); });
+    svg.addEventListener("pointerdown", (ev) => {
+      if (ev.button && ev.button !== 0) return;
+      const d = dates[atPx(evX(ev))];
+      PIN = PIN === d ? "" : d;
+      store.set(LS_PIN, PIN);
+      syncPins();
+      showHover(ev);
+      clearTimeout(hideTimer);
+      if (ev.pointerType !== "mouse") hideTimer = setTimeout(hideHover, 3500);
+    });
+    svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hideHover(); });
+  }
+  function quantile(arr, p) { // linear interpolation between order statistics (inclusive)
+    const a = [...arr].sort((x, y) => x - y), k = (a.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
+    return a[f] + (a[c] - a[f]) * (k - f);
+  }
+  function swingFor(m, th, lastStockDate) {
+    const turns = zigzagTurns(m, th, lastStockDate);
     if (turns.length < 2) return null;
+    let n = m.dates.length;
+    while (n > 0 && m.dates[n - 1] > lastStockDate) n--;
     const last = turns[turns.length - 1], rising = last.k === "T";
     const lens = []; // same kind of swing as the current one: trough->peak if rising, peak->trough if falling
     for (let j = 1; j < turns.length; j++) if (turns[j - 1].k === last.k) lens.push(turns[j].i - turns[j - 1].i);
     if (!lens.length) return null;
     const med = quantile(lens, 0.5), p25 = quantile(lens, 0.25), p75 = quantile(lens, 0.75);
-    const start = m.dates[last.i], age = n - 1 - last.i;
+    const start = last.date, age = n - 1 - last.i;
+    const Pcur = (m.close[n - 1] / m.sma150[n - 1] - 1) * 100;
     // status vs the usual length (middle half of past swings, rounded as shown): young / typical / past it
-    return { rising, start, age, pct: P[n - 1], samples: lens.length, med, p25, p75,
+    return { rising, start, age, pct: Pcur, samples: lens.length, med, p25, p75,
       lo: Math.round(p25), hi: Math.round(p75), few: lens.length < 10 };
   }
   let swingCacheFor = null;
@@ -559,7 +633,7 @@
       return `<tr><th scope="row">${esc(name)}</th>` +
         `<td class="${s.rising ? "up" : "down"}">${s.rising ? "▲ Rising since trough" : "▼ Falling since peak"}</td>` +
         `<td>${md(s.start)}</td><td class="num">${s.age}d</td>` +
-        `<td class="num">${s.pct >= 0 ? "+" : "−"}${Math.abs(s.pct).toFixed(1)}%</td>` +
+        `<td class="num ${s.pct > 0 ? "pct-pos" : s.pct < 0 ? "pct-neg" : ""}">${s.pct >= 0 ? "+" : "−"}${Math.abs(s.pct).toFixed(1)}%</td>` +
         `<td class="num">${s.lo}–${s.hi}d</td>` +
         `<td>${statusCell(s)}${tags}</td></tr>`;
     }).join("");

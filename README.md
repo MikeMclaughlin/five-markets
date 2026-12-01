@@ -42,6 +42,16 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - The controls bar (auto-update, period, Refresh, Price/% toggle, Collapse/Expand all, Data as of / STALE) stays
   pinned at the top while the Outlook and panels scroll beneath it (solid backdrop once the title scrolls away).
 
+## Signed percentages, cycle bars and a pinned date (v1.17)
+- Every signed percentage is green when positive and red when negative (theme `--green` / `--red`): the panel
+  Above/Below pills, the Swing report's % from SMA column, % view axis ticks and hover tooltips. Zero stays
+  neutral. Prices, SMA values, day counts and the Outlook score are left alone.
+- Each confirmed zigzag cycle high (H, subtle red) and low (L, subtle green) is marked with a vertical bar on
+  every chart, using the same % from 150 SMA turns as the Swing report.
+- Click a chart to pin a solid vertical bar at that date on every panel (saved as `fm.pin`; click the same date
+  again to clear, or another date to move it). The dashed hover bar still follows the pointer, so both can show
+  at once.
+
 ## Swing report (v1.15, v1.16)
 Inside the Market Outlook card, one row per market: swing direction (rising since a trough / falling since a peak of
 its % from 150 SMA, zigzag with per-market thresholds), start date, age in trading days, today's % from SMA, the usual
@@ -150,4 +160,4 @@ python3 scripts/fetch_markets.py   # writes data/markets.json
 python3 -m http.server 8000        # open http://localhost:8000
 ```
 
-v1.16
+v1.17
