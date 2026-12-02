@@ -1,4 +1,4 @@
-# Six Markets, One Line.
+# Markets
 
 Live page: **https://mikemclaughlin.github.io/five-markets/**
 
