@@ -1,0 +1,70 @@
+/* Tab bar + DXY vs Gold & Central Banks tab (v1.18). Site chrome only; does not change Markets charts. */
+.fm-tabs{
+  display:flex;gap:4px;flex-wrap:wrap;
+  margin:18px 0 0;padding:0;
+  border-bottom:1px solid var(--line);
+}
+.fm-tabs button{
+  background:transparent;border:0;border-bottom:2px solid transparent;
+  border-radius:0;color:var(--muted);font:inherit;font-weight:600;
+  font-size:14.5px;padding:10px 16px 11px;margin-bottom:-1px;cursor:pointer;
+}
+.fm-tabs button:hover{color:var(--text);border-color:transparent}
+.fm-tabs button[aria-selected="true"]{
+  color:var(--text);border-bottom-color:var(--gold);
+}
+.fm-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Keep the Markets panel's width while it is hidden so charts don't measure as 0px. */
+body.tab-dxy #tab-markets{
+  height:0!important;overflow:hidden!important;visibility:hidden;
+  margin:0!important;padding:0!important;border:0!important;
+  pointer-events:none;
+}
+body.tab-dxy .kicker{display:none}
+body.tab-dxy #tab-dxy{display:block}
+#tab-dxy[hidden]{display:none!important}
+
+.dxy-head{margin:22px 0 12px}
+.dxy-head h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,34px);
+  line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;color:var(--text);
+}
+.dxy-range{margin:0;color:var(--muted);font-size:14px}
+
+.dxy-card{
+  position:relative;
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.dxy-chart{width:100%;min-height:480px;position:relative}
+.dxy-chart svg{display:block;width:100%;height:auto}
+.dxy-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:14px;
+}
+.dxy-chart.has-chart .dxy-placeholder{display:none}
+
+.dxy-tip{
+  position:absolute;z-index:5;pointer-events:none;
+  min-width:168px;padding:8px 10px;border-radius:8px;
+  background:rgba(11,18,38,.94);border:1px solid #2a3966;
+  color:var(--text);font-size:12.5px;line-height:1.45;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);font-variant-numeric:tabular-nums;
+}
+.dxy-tip .dxy-tip-date{color:var(--muted);font-weight:600;margin-bottom:3px}
+.dxy-tip .row{display:flex;justify-content:space-between;gap:16px}
+.dxy-tip .row span:first-child{color:var(--muted)}
+.dxy-tip .c-dxy{color:#9BD6EC}
+.dxy-tip .c-gold{color:#F0A14A}
+.dxy-tip .c-tonnes{color:#8FB8C2}
+
+.dxy-sources{
+  margin:14px 2px 8px;color:var(--muted);font-size:12px;line-height:1.55;max-width:1080px;
+}
+
+@media (max-width:760px){
+  .fm-tabs button{padding:9px 10px 10px;font-size:13px}
+  .dxy-chart{min-height:380px}
+  .dxy-head h2{font-size:22px}
+}

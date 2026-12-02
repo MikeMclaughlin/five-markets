@@ -335,6 +335,13 @@ def main():
         json.dump(out, f, separators=(",", ":"))
         f.write("\n")
 
+    try:
+        from fetch_dxy_gold import write_dxy_gold
+        write_dxy_gold(fetch)
+    except Exception as e:
+        # Sibling series for the DXY tab; a failure must not block markets.json.
+        print("FAIL dxy-gold", e, file=sys.stderr)
+
 
 if __name__ == "__main__":
     main()

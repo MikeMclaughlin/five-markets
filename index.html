@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=__BUILD__">
+<link rel="stylesheet" href="dxy-tab.css?v=__BUILD__">
 </head>
 <body>
 <main class="wrap">
@@ -23,6 +24,12 @@
     </div>
   </header>
 
+  <nav class="fm-tabs" role="tablist" aria-label="Site views">
+    <button type="button" role="tab" id="tabBtnMarkets" data-tab="markets" aria-controls="tab-markets" aria-selected="true">Markets</button>
+    <button type="button" role="tab" id="tabBtnDxy" data-tab="dxy" aria-controls="tab-dxy" aria-selected="false">DXY vs Gold &amp; Central Banks</button>
+  </nav>
+
+  <div id="tab-markets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMarkets">
   <div class="sticky-bar" id="stickyBar">
   <section class="controls" aria-label="Update controls">
     <label class="switch">
@@ -105,7 +112,23 @@
     <span>Data as of: <b id="lastUpdated">—</b></span>
     <span>v1.18</span>
   </footer>
+  </div><!-- #tab-markets -->
+
+  <div id="tab-dxy" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDxy" hidden>
+    <header class="dxy-head">
+      <h2>US Dollar Index, Gold Price, and Central-Bank Gold Accumulation</h2>
+      <p class="dxy-range" id="dxyRange">1 December 2023 – present</p>
+    </header>
+    <div class="dxy-card">
+      <div class="dxy-chart" id="dxyChart">
+        <div class="dxy-placeholder">Loading chart…</div>
+      </div>
+      <div class="dxy-tip" id="dxyTip" hidden></div>
+    </div>
+    <p class="dxy-sources" id="dxySources"></p>
+  </div>
 </main>
 <script src="app.js?v=__BUILD__"></script>
+<script src="dxy-tab.js?v=__BUILD__"></script>
 </body>
 </html>

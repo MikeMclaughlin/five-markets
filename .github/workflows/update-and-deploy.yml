@@ -30,14 +30,14 @@ jobs:
       - name: Fetch market data
         run: python scripts/fetch_markets.py
 
-      - name: Commit data/markets.json
+      - name: Commit data/markets.json and data/dxy-gold.json
         run: |
-          if git diff --quiet -- data/markets.json; then
+          if git diff --quiet -- data/markets.json data/dxy-gold.json; then
             echo "No data change"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/markets.json
+            git add data/markets.json data/dxy-gold.json
             git commit -m "data: update markets.json [skip ci]"
             git pull --rebase origin master
             git push origin HEAD:master
