@@ -512,7 +512,7 @@
       `<span class="chip ${c.pts > 0 ? "pos" : c.pts < 0 ? "neg" : "zero"}">${c.label} <span class="st">${c.id === "tnx" && c.trend !== "mixed" ? (c.trend === "bullish" ? "rising" : "falling") : c.trend}</span> <b>${fmtScore(c.pts)}</b></span>`).join("");
   }
 
-  // ---------- swing report (v1.15–v1.16: age vs usual length; v1.18: every 5-bar reversal of % from 150 SMA) ----------
+  // ---------- swing report (v1.15–v1.16: age vs usual length; v1.18: cycles = 10-trading-day 150 SMA crosses) ----------
   // Uses cycleTurns() over the full history in markets.json (not the display range). Lengths are trading days (bars).
   function dateLbl(t) {
     return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -521,43 +521,36 @@
     const st = data && data.markets.find((z) => z.id === "stocks");
     return st ? st.dates[st.dates.length - 1] : "";
   }
-  // Cycle turns (v1.18): every reversal of the plotted % from 150 SMA, no size threshold.
-  // A high is a bar where % stops rising and starts falling; a low is the reverse. Raw day-to-day
-  // extrema are unreadable (~370–400 turns / 3 years), so we use the smallest smoothing that still
-  // reads as "every swing": a 5-bar pivot (the bar is the unique extreme of an 11-trading-day window
-  // and strictly beyond both window edges). 2- and 3-bar windows were still a thicket of bars. Same-kind neighbors keep the more extreme bar. Flat
-  // stretches (e.g. a held weekly print) don't emit a turn until the value actually turns.
-  // The series is % rather than close (Mike's request); close is noted in the write-up as often a
-  // slightly cleaner "price action" series, especially for liquidity (SMA and FX still wiggle %
-  // when the close is unchanged).
-  const PIVOT = 5;
+  // Cycle turns (v1.18): the cycle changes only when the close crosses the 150-day SMA and stays on the
+  // new side for at least HOLD consecutive trading days (10; was 21 in v1.17). Shorter crosses are ignored.
+  // On a confirmed cross up the cycle LOW is the lowest close since the previous confirmed turn; on a
+  // confirmed cross down the cycle HIGH is the highest close since then. For the first confirmed cross the
+  // phase before it starts at the data start; its extreme counts unless it is the very first bar (then the
+  // real extreme lies before the data and no turn is recorded). Same rule for all markets.
+  const HOLD = 10;
   function cycleTurns(m, cut) {
     let n = m.dates.length;
     while (n > 0 && m.dates[n - 1] > cut) n--; // trailing partial-day bar after the latest Stocks bar
-    if (n < 2 * PIVOT + 1) return [];
-    const P = new Array(n);
-    for (let i = 0; i < n; i++) P[i] = (m.close[i] / m.sma150[i] - 1) * 100;
-    const raw = [];
-    for (let i = PIVOT; i < n - PIVOT; i++) {
-      let mx = -Infinity, mn = Infinity, nMx = 0, nMn = 0;
-      for (let j = i - PIVOT; j <= i + PIVOT; j++) {
-        if (P[j] > mx) mx = P[j];
-        if (P[j] < mn) mn = P[j];
-      }
-      for (let j = i - PIVOT; j <= i + PIVOT; j++) {
-        if (P[j] === mx) nMx++;
-        if (P[j] === mn) nMn++;
-      }
-      if (P[i] === mx && P[i] > P[i - PIVOT] && P[i] > P[i + PIVOT] && nMx === 1)
-        raw.push({ k: "P", i, date: m.dates[i] });
-      else if (P[i] === mn && P[i] < P[i - PIVOT] && P[i] < P[i + PIVOT] && nMn === 1)
-        raw.push({ k: "T", i, date: m.dates[i] });
+    if (n < 2) return [];
+    const runs = []; // consecutive bars on the same side of the SMA
+    for (let i = 0; i < n; i++) {
+      const side = m.close[i] >= m.sma150[i] ? 1 : -1;
+      const r = runs[runs.length - 1];
+      if (r && r.side === side) r.end = i; else runs.push({ side, start: i, end: i });
     }
-    const turns = [];
-    raw.forEach((t) => {
-      const last = turns[turns.length - 1];
-      if (!last || last.k !== t.k) turns.push(t);
-      else if (t.k === "P" ? P[t.i] >= P[last.i] : P[t.i] <= P[last.i]) turns[turns.length - 1] = t;
+    const turns = []; let side = 0, bound = 0;
+    runs.forEach((r) => {
+      if (r.end - r.start + 1 < HOLD) return; // brief cross: doesn't change the cycle
+      if (side === 0) { side = r.side; return; } // starting side
+      if (r.side === side) return;
+      // confirmed cross: extreme of the phase that just ended
+      let k = bound;
+      for (let i = bound; i < r.start; i++) {
+        if (r.side === 1 ? m.close[i] < m.close[k] : m.close[i] > m.close[k]) k = i;
+      }
+      if (turns.length === 0 && k === 0) bound = r.start; // cut off by the data start
+      else { turns.push({ k: r.side === 1 ? "T" : "P", i: k, date: m.dates[k] }); bound = k; }
+      side = r.side;
     });
     return turns;
   }
@@ -693,10 +686,10 @@
         `<td class="num">${s.lo}–${s.hi}d</td>` +
         `<td>${statusCell(s)}${tags}</td></tr>`;
     }).join("");
-    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· % from 150 SMA reversals</span></div>
+    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between 150 SMA crosses</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>
       <th class="num">% from SMA</th><th class="num">Usual length</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="sw-note">Turns are every 5-bar reversal of % from the 150 SMA (no size threshold). Usual length is the middle half of past swings (last 3 years), not a forecast.</div>`;
+      <div class="sw-note">A cycle changes only after price crosses the 150 SMA and holds 10 trading days. Usual length is the middle half of past cycles (last 3 years), not a forecast.</div>`;
     box.hidden = false;
     swingCacheFor = data;
   }

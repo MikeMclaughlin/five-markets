@@ -48,12 +48,12 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - Every signed percentage is green when positive and red when negative (theme `--green` / `--red`): the panel
   Above/Below pills, the Swing report's % from SMA column, % view axis ticks and hover tooltips. Zero stays
   neutral. Prices, SMA values, day counts and the Outlook score are left alone.
-- Cycle bars (v1.18) mark every reversal of the plotted % from the 150-day SMA, with no size threshold. A high is
-  a bar where % stops rising and starts falling; a low is the reverse. Raw day-to-day extrema are too dense, so
-  a 5-bar pivot is used (the unique extreme of an 11-trading-day window). 2- and 3-bar windows were still too dense to read. Highs are subtle green, lows subtle red,
-  labeled with the close (liquidity in $T, 10-year yield as %). The Swing report uses the same turns. A click
-  pins a bar on that chart only (not every panel); click the same date again to clear. The dashed hover bar
-  still follows the pointer.
+- Cycle bars (v1.18) change only when the close crosses the 150-day SMA and stays on the new side for at least
+  10 trading days (same rule for all markets; shorter crosses are ignored; v1.17 used 21 days). A confirmed
+  cross up marks the cycle LOW (lowest close since the previous confirmed turn); a confirmed cross down marks
+  the cycle HIGH. Highs are subtle green, lows subtle red, labeled with the close (liquidity in $T, 10-year
+  yield as %). The Swing report uses the same turns. A click pins a bar on that chart only (not every panel);
+  click the same date again to clear. The dashed hover bar still follows the pointer.
 - Click a chart to pin a solid vertical bar at that date on that panel only (saved as `fm.pin`, a map of market
   id to date; click the same date again to clear, or another date to move it). The dashed hover bar still follows
   the pointer, so both can show at once.
