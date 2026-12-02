@@ -60,7 +60,12 @@
   const etFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric",
     year: "numeric", hour: "numeric", minute: "2-digit" });
   const etTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
-  const fmtNum = (v, d, unit, prefix) => (prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + (unit || "");
+  // Prices above 100 show with no decimals (v1.17). Yields (unit "%") and values of 100 or under keep the market's decimals.
+  // Percentages are formatted separately and are not passed through here.
+  const fmtNum = (v, d, unit, prefix) => {
+    const n = unit === "%" || Math.abs(v) <= 100 ? d : 0;
+    return (prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n }) + (unit || "");
+  };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const toT = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
 
@@ -552,8 +557,14 @@
       if (!vis.has(t.date)) return;
       const xx = x(toT(t.date)).toFixed(1), peak = t.k === "P";
       el("line", { x1: xx, x2: xx, y1: y1, y2: y2, class: peak ? "turn-hi" : "turn-lo" }, g);
-      const lab = el("text", { x: xx, y: y1 + 8, "text-anchor": "middle", class: "turn-mark " + (peak ? "hi" : "lo") }, g);
-      lab.textContent = peak ? "H" : "L";
+      const W = (svg.viewBox.baseVal && svg.viewBox.baseVal.width) || svg.clientWidth || 0;
+      // Keep the label out from under the top-right pill + trend
+      let lx = +xx, ly = y1 + 9, anchor = "middle";
+      if (lx > W - 200) { lx = W - 200; anchor = "end"; }
+      else if (lx < 40) anchor = "start";
+      else if (lx > W - 40) anchor = "end";
+      const lab = el("text", { x: lx.toFixed(1), y: ly, "text-anchor": anchor, class: "turn-mark " + (peak ? "hi" : "lo") }, g);
+      lab.textContent = fmtNum(full.close[t.i], full.decimals, full.unit, full.prefix);
     });
   }
   function addGuides(svg, m, x, ts, dates, W, H, yTop, yBot, tipHTML) {

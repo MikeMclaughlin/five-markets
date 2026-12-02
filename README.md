@@ -20,7 +20,8 @@ Live page: **https://mikemclaughlin.github.io/five-markets/**
 - **Price-line glow**: green = price above the SMA *and* the SMA sloping up (bullish);
   red = price below *and* SMA sloping down (bearish); amber = mixed. Slope = SMA today vs 10 trading days ago.
 - **Top-right pill** on each panel: "Above 150 SMA" / "Below 150 SMA" with % distance from the SMA.
-  Last price and SMA value are shown under each market name.
+  Last price and SMA value are shown under each market name. Prices above 100 are shown with no decimals
+  (yields and percentages keep theirs; values of 100 or under keep the market's usual decimals).
 - **Panel shading** follows the pill: dark green background when price is above the 150 SMA, dark pink when below (updates with every data refresh).
 
 ## Chart view: Price / % from SMA (v1.9)
@@ -50,7 +51,8 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - Cycles change only when the close crosses the 150-day SMA and stays on the new side for at least 21 trading days
   (same rule for all six markets; shorter crosses are ignored). A confirmed cross up marks the cycle LOW (lowest
   close since the previous confirmed turn); a confirmed cross down marks the cycle HIGH. Each is a vertical bar
-  on every chart (H subtle red, L subtle green). The Swing report uses the same turns: swing, since, age, usual
+  on every chart (subtle red for highs, subtle green for lows), labeled with the close at that turn
+  (liquidity in $T, 10-year yield as %). The Swing report uses the same turns: swing, since, age, usual
   length (middle half of past cycles over the 3-year data), status and the Few-swings tag. For the first confirmed
   cross the prior phase starts at the data start; its extreme counts unless it is the very first bar.
 - Click a chart to pin a solid vertical bar at that date on every panel (saved as `fm.pin`; click the same date

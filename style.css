@@ -87,7 +87,7 @@ button:disabled{opacity:.6;cursor:progress}
 .pin-label{font-size:10px;fill:#e8edff;font-weight:600;paint-order:stroke;stroke:#0b1226;stroke-width:3px;stroke-linejoin:round}
 .turn-hi{stroke:rgba(255,77,106,.4);stroke-width:1}
 .turn-lo{stroke:rgba(46,230,160,.4);stroke-width:1}
-.turn-mark{font-size:8.5px;font-weight:700}
+.turn-mark{font-size:9px;font-weight:700;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#0b1226;stroke-width:3px;stroke-linejoin:round}
 .turn-mark.hi{fill:rgba(255,77,106,.8)}
 .turn-mark.lo{fill:rgba(46,230,160,.8)}
 .chart svg{touch-action:pan-y}
