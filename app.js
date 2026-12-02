@@ -494,11 +494,8 @@
       `<span class="chip ${c.pts > 0 ? "pos" : c.pts < 0 ? "neg" : "zero"}">${c.label} <span class="st">${c.id === "tnx" && c.trend !== "mixed" ? (c.trend === "bullish" ? "rising" : "falling") : c.trend}</span> <b>${fmtScore(c.pts)}</b></span>`).join("");
   }
 
-  // ---------- swing report (v1.15; v1.16: age vs usual length, no dated predictions) ----------
-  // Zigzag on pct = (close/sma150 - 1) * 100 over the full history in markets.json (not the display range).
-  // While rising, a drop >= threshold below the running high confirms a PEAK at the high; while falling, a rise
-  // >= threshold above the running low confirms a TROUGH at the low. Lengths are counted in trading days (bars).
-  const SWING_TH = { stocks: 1.45, qqq: 3.8, tnx: 3.55, bonds: 1.48, dollar: 1.61, gold: 7.29 };
+  // ---------- swing report (v1.15; v1.16: age vs usual length; v1.17: cycles = confirmed 150 SMA crosses) ----------
+  // Uses cycleTurns() over the full history in markets.json (not the display range). Lengths are trading days (bars).
   function dateLbl(t) {
     return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
@@ -506,20 +503,37 @@
     const st = data && data.markets.find((z) => z.id === "stocks");
     return st ? st.dates[st.dates.length - 1] : "";
   }
-  function zigzagTurns(m, th, cut) {
+  // Cycle turns (v1.17): the cycle changes only when the close crosses the 150-day SMA and stays on the new side
+  // for at least HOLD consecutive trading days (~1 month). Shorter crosses are ignored. On a confirmed cross up the
+  // cycle LOW is the lowest close since the previous confirmed turn (the prior below-SMA phase, before the cross);
+  // on a confirmed cross down the cycle HIGH is the highest close since then. For the first confirmed cross the
+  // phase before it starts at the data start; its extreme counts unless it is the very first bar (then the real
+  // extreme lies before the data and no turn is recorded).
+  const HOLD = 21;
+  function cycleTurns(m, cut) {
     let n = m.dates.length;
-    while (n > 0 && m.dates[n - 1] > cut) n--;
-    if (n < 2 || th == null) return [];
-    const P = [];
-    for (let i = 0; i < n; i++) P.push((m.close[i] / m.sma150[i] - 1) * 100);
-    const turns = []; let dir = 0, hi = P[0], lo = P[0], hiI = 0, loI = 0;
+    while (n > 0 && m.dates[n - 1] > cut) n--; // trailing partial-day bar after the latest Stocks bar
+    if (n < 2) return [];
+    const runs = []; // consecutive bars on the same side of the SMA
     for (let i = 0; i < n; i++) {
-      const v = P[i];
-      if (dir >= 0 && v > hi) { hi = v; hiI = i; }
-      if (dir <= 0 && v < lo) { lo = v; loI = i; }
-      if (dir >= 0 && hi - v >= th) { turns.push({ k: "P", i: hiI, date: m.dates[hiI] }); dir = -1; lo = v; loI = i; }
-      else if (dir <= 0 && v - lo >= th) { turns.push({ k: "T", i: loI, date: m.dates[loI] }); dir = 1; hi = v; hiI = i; }
+      const side = m.close[i] >= m.sma150[i] ? 1 : -1;
+      const r = runs[runs.length - 1];
+      if (r && r.side === side) r.end = i; else runs.push({ side, start: i, end: i });
     }
+    const turns = []; let side = 0, bound = 0;
+    runs.forEach((r) => {
+      if (r.end - r.start + 1 < HOLD) return; // brief cross: doesn't change the cycle
+      if (side === 0) { side = r.side; return; } // starting side
+      if (r.side === side) return;
+      // confirmed cross: extreme of the phase that just ended
+      let k = bound;
+      for (let i = bound; i < r.start; i++) {
+        if (r.side === 1 ? m.close[i] < m.close[k] : m.close[i] > m.close[k]) k = i;
+      }
+      if (turns.length === 0 && k === 0) bound = r.start; // cut off by the data start
+      else { turns.push({ k: r.side === 1 ? "T" : "P", i: k, date: m.dates[k] }); bound = k; }
+      side = r.side;
+    });
     return turns;
   }
   function drawTurns(svg, m, x, y1, y2) {
@@ -527,7 +541,7 @@
     const full = data.markets.find((z) => z.id === m.id) || m;
     const vis = new Set(m.dates);
     const g = el("g", { class: "turns", "pointer-events": "none" }, svg);
-    zigzagTurns(full, SWING_TH[m.id], lastStockDate()).forEach((t) => {
+    cycleTurns(full, lastStockDate()).forEach((t) => {
       if (!vis.has(t.date)) return;
       const xx = x(toT(t.date)).toFixed(1), peak = t.k === "P";
       el("line", { x1: xx, x2: xx, y1: y1, y2: y2, class: peak ? "turn-hi" : "turn-lo" }, g);
@@ -595,8 +609,8 @@
     const a = [...arr].sort((x, y) => x - y), k = (a.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
     return a[f] + (a[c] - a[f]) * (k - f);
   }
-  function swingFor(m, th, lastStockDate) {
-    const turns = zigzagTurns(m, th, lastStockDate);
+  function swingFor(m, lastStockDate) {
+    const turns = cycleTurns(m, lastStockDate);
     if (turns.length < 2) return null;
     let n = m.dates.length;
     while (n > 0 && m.dates[n - 1] > lastStockDate) n--;
@@ -626,7 +640,7 @@
     };
     const rows = ORDER.map((id) => {
       const m = byId[id]; if (!m) return "";
-      const s = swingFor(m, SWING_TH[id], lastStock);
+      const s = swingFor(m, lastStock);
       const name = RULES[id] ? RULES[id].label : m.name;
       if (!s) return `<tr><th scope="row">${esc(name)}</th><td colspan="6" class="muted">not enough swings yet</td></tr>`;
       const tags = (s.age > s.hi ? ` <span class="sw-tag od">Overdue</span>` : "") + (s.few ? ` <span class="sw-tag few">Few swings</span>` : "");
@@ -637,10 +651,10 @@
         `<td class="num">${s.lo}–${s.hi}d</td>` +
         `<td>${statusCell(s)}${tags}</td></tr>`;
     }).join("");
-    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· % from 150 SMA swings</span></div>
+    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between 150 SMA crosses</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>
       <th class="num">% from SMA</th><th class="num">Usual length</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="sw-note">Usual length is the middle half of past swings (last 3 years), not a forecast.</div>`;
+      <div class="sw-note">A cycle changes only after price crosses the 150 SMA and holds 21 trading days. Usual length is the middle half of past cycles (last 3 years), not a forecast.</div>`;
     box.hidden = false;
     swingCacheFor = data;
   }

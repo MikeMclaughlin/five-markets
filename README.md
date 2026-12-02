@@ -46,8 +46,12 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - Every signed percentage is green when positive and red when negative (theme `--green` / `--red`): the panel
   Above/Below pills, the Swing report's % from SMA column, % view axis ticks and hover tooltips. Zero stays
   neutral. Prices, SMA values, day counts and the Outlook score are left alone.
-- Each confirmed zigzag cycle high (H, subtle red) and low (L, subtle green) is marked with a vertical bar on
-  every chart, using the same % from 150 SMA turns as the Swing report.
+- Cycles change only when the close crosses the 150-day SMA and stays on the new side for at least 21 trading days
+  (same rule for all six markets; shorter crosses are ignored). A confirmed cross up marks the cycle LOW (lowest
+  close since the previous confirmed turn); a confirmed cross down marks the cycle HIGH. Each is a vertical bar
+  on every chart (H subtle red, L subtle green). The Swing report uses the same turns: swing, since, age, usual
+  length (middle half of past cycles over the 3-year data), status and the Few-swings tag. For the first confirmed
+  cross the prior phase starts at the data start; its extreme counts unless it is the very first bar.
 - Click a chart to pin a solid vertical bar at that date on every panel (saved as `fm.pin`; click the same date
   again to clear, or another date to move it). The dashed hover bar still follows the pointer, so both can show
   at once.
