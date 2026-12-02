@@ -43,7 +43,7 @@
     const cutoff = d.toISOString().slice(0, 10);
     return ms.map((m) => sliceSeries(m, cutoff));
   }
-  const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold"];
+  const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold", "liquidity"]; // liquidity (v1.17) is not in the Outlook score
   const PLACEHOLDER = [
     ["Stocks", "S&P 500 Equal Weight"], ["QQQ", "Invesco QQQ (Nasdaq-100)"], ["10-Year Yield", "US Treasury yield"],
     ["Bonds", "30-Year Treasury bond futures"], ["US Dollar", "Dollar index"], ["Gold", "Gold futures"]];
@@ -60,7 +60,7 @@
   const etFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric",
     year: "numeric", hour: "numeric", minute: "2-digit" });
   const etTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
-  const fmtNum = (v, d, unit) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + (unit || "");
+  const fmtNum = (v, d, unit, prefix) => (prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + (unit || "");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const toT = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
 
@@ -181,11 +181,11 @@
     const lastP = pricePts[pricePts.length - 1];
     el("circle", { cx: lastP[0], cy: lastP[1], r: 3.5, fill: color }, svg);
 
-    drawVolume(svg, m.volume, x, H - STRIP, STRIP, W, dom.N);
+    drawVolume(svg, m.volume, x, H - STRIP, STRIP, W, dom.N, srcNote(m));
     drawTurns(svg, m, x, 12, H - STRIP - 6);
     addGuides(svg, m, x, ts, m.dates, W, H, 2, H - 2, (i) => {
       const pv = (m.close[i] / m.sma150[i] - 1) * 100;
-      return `<span>${esc(dateLbl(ts[i]))}</span><b>${fmtNum(m.close[i], m.decimals, m.unit)}</b>` +
+      return `<span>${esc(dateLbl(ts[i]))}</span><b>${fmtNum(m.close[i], m.decimals, m.unit, m.prefix)}</b>` +
         `<b class="${pv > 0 ? "up" : pv < 0 ? "down" : ""}">${pv >= 0 ? "+" : "−"}${Math.abs(pv).toFixed(1)}%</b>`;
     });
   }
@@ -224,7 +224,7 @@
     const zl = el("text", { x: 3, y: y0 + (y0 > H - bot - 14 ? -5 : 13), class: "pct-zero-label" }, svg);
     zl.textContent = "0% = 150 SMA";
     // hover / tap tooltip: date and %
-    drawVolume(svg, m.volume, x, H - STRIP, STRIP, W, dom.N);
+    drawVolume(svg, m.volume, x, H - STRIP, STRIP, W, dom.N, srcNote(m));
     drawTurns(svg, m, x, 12, H - STRIP - 6);
     addGuides(svg, m, x, ts, m.dates, W, H, 2, H - 2, (i) => {
       const v = pct[i];
@@ -242,12 +242,19 @@
     if (a >= 1e3) return "$" + (v / 1e3).toFixed(1) + "K";
     return "$" + Math.round(v);
   }
-  function drawVolume(svg, vol, x, y0, h, W, N) {
+  // Global Liquidity (v1.17) has no volume; its strip names the FRED source and the latest weekly/monthly prints.
+  function srcNote(m) {
+    const o = m.latestObs; if (!o) return "";
+    const md = (iso) => iso ? new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "?";
+    return `Source: FRED · WALCL − WTREGEN − RRPONTSYD + ECBASSETSW × DEXUSEU + JPNASSETS ÷ DEXJPUS · updates weekly ` +
+      `(Fed ${md(o.WALCL)}, ECB ${md(o.ECBASSETSW)}, BoJ monthly ${md(o.JPNASSETS)})`;
+  }
+  function drawVolume(svg, vol, x, y0, h, W, N, note) {
     const g = el("g", { class: "dv" }, svg);
     el("line", { x1: 0, x2: W, y1: y0 - 6, y2: y0 - 6, class: "dv-sep" }, g);
     const lab = el("text", { x: 2, y: y0 + 6, class: "dv-label" }, g);
     if (!vol || !vol.dv || !vol.dv.length) {
-      lab.textContent = "Dollar Volume · No volume data";
+      lab.textContent = note || "Dollar Volume · No volume data";
       return;
     }
     const ts = vol.dates.map(toT);
@@ -314,8 +321,8 @@
             <span class="pill mini ${m.above ? "up" : "down"}">${m.above ? "Above" : "Below"} 150 SMA<span class="pct">${pct}</span></span></div>
           <div class="sub">${esc(m.subtitle)} · ${esc(m.symbol)}</div>
           ${laggers[m.id] ? `<span class="lag">Last bar ${esc(laggers[m.id])} · lags other markets</span>` : ""}
-          <div class="vals"><span>Last</span><b>${fmtNum(m.last, m.decimals, m.unit)}</b>
-            <span>150 SMA</span><b class="s">${fmtNum(m.smaLast, m.decimals, m.unit)}</b></div>
+          <div class="vals"><span>Last</span><b>${fmtNum(m.last, m.decimals, m.unit, m.prefix)}</b>
+            <span>150 SMA</span><b class="s">${fmtNum(m.smaLast, m.decimals, m.unit, m.prefix)}</b></div>
         </div>
         <div class="chart" id="chart-${m.id}">
           <span class="pill ${m.above ? "up" : "down"}">${m.above ? "Above" : "Below"} 150 SMA<span class="pct">${pct}</span></span>

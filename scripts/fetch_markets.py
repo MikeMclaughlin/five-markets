@@ -180,6 +180,104 @@ def build(m):
     }
 
 
+# ---------- Global Liquidity (v1.17) ----------
+# FRED public CSV (no key). Units as published by FRED:
+#   WALCL      Fed total assets, weekly (Wed), millions of USD
+#   WTREGEN    Treasury General Account, weekly (Wed), millions of USD
+#   RRPONTSYD  Overnight reverse repo, daily, billions of USD
+#   ECBASSETSW ECB total assets, weekly (Fri), millions of EUR  -> x DEXUSEU (USD per EUR)
+#   JPNASSETS  Bank of Japan total assets, monthly, 100 millions of JPY -> / DEXJPUS (JPY per USD)
+# Liquidity ($T) = WALCL/1e6 - WTREGEN/1e6 - RRP/1e3 + ECB*EURUSD/1e6 + BoJ*1e8/USDJPY/1e12.
+# Each series is forward-filled onto every weekday (an observation holds until the next one),
+# the 150-day SMA is computed on that daily series, then the panel is put on the shared trading-day axis.
+FRED_IDS = ["WALCL", "WTREGEN", "RRPONTSYD", "ECBASSETSW", "DEXUSEU", "JPNASSETS", "DEXJPUS"]
+LIQ = {"id": "liquidity", "name": "Global Liquidity", "symbol": "FRED",
+       "subtitle": "Fed − TGA − RRP + ECB + BoJ, USD trillions · updates weekly",
+       "decimals": 2, "unit": "T", "prefix": "$"}
+
+
+def fetch_fred(sid, since):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={since}"
+    last_err = None
+    for attempt in range(3):
+        try:
+            # FRED stalls requests with a browser-like "Mozilla/5.0" UA; a plain descriptive UA is answered
+            req = urllib.request.Request(url, headers={"User-Agent": "five-markets/1.17 (github.com/MikeMclaughlin/five-markets)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                lines = r.read().decode("utf-8").strip().splitlines()
+            if not lines or "," not in lines[0] or sid not in lines[0]:
+                raise RuntimeError("unexpected CSV header")
+            pts = []
+            for ln in lines[1:]:
+                d, _, v = ln.partition(",")
+                try:
+                    pts.append((d, float(v)))
+                except ValueError:
+                    continue  # "." / blank = no observation
+            if len(pts) < 10:
+                raise RuntimeError("too few observations")
+            return pts
+        except Exception as e:  # noqa
+            last_err = e
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"FRED {sid}: {last_err}")
+
+
+def build_liquidity(start_date, end_date):
+    """Daily (weekday) Global Liquidity series in USD trillions with its 150-day SMA."""
+    d0 = datetime.strptime(start_date, "%Y-%m-%d")
+    since = (d0 - timedelta(days=SMA_N * 7 // 5 + 120)).strftime("%Y-%m-%d")  # SMA warm-up + slack for monthly BoJ
+    raw = {sid: fetch_fred(sid, since) for sid in FRED_IDS}
+    day, end = datetime.strptime(since, "%Y-%m-%d"), datetime.strptime(end_date, "%Y-%m-%d")
+    idx = {sid: 0 for sid in FRED_IDS}
+    cur = {sid: None for sid in FRED_IDS}
+    dates, vals = [], []
+    while day <= end:
+        ds = day.strftime("%Y-%m-%d")
+        for sid in FRED_IDS:
+            pts = raw[sid]
+            while idx[sid] < len(pts) and pts[idx[sid]][0] <= ds:
+                cur[sid] = pts[idx[sid]][1]; idx[sid] += 1
+        if day.weekday() < 5 and all(cur[s] is not None for s in FRED_IDS):
+            c = cur
+            v = (c["WALCL"] / 1e6 - c["WTREGEN"] / 1e6 - c["RRPONTSYD"] / 1e3
+                 + c["ECBASSETSW"] * c["DEXUSEU"] / 1e6 + c["JPNASSETS"] * 1e8 / c["DEXJPUS"] / 1e12)
+            dates.append(ds); vals.append(v)
+        day += timedelta(days=1)
+    if len(vals) < SMA_N + 50:
+        raise RuntimeError(f"liquidity: not enough history ({len(vals)})")
+    sma = [None] * len(vals)
+    run = sum(vals[:SMA_N]); sma[SMA_N - 1] = run / SMA_N
+    for i in range(SMA_N, len(vals)):
+        run += vals[i] - vals[i - SMA_N]; sma[i] = run / SMA_N
+    i0 = max(next(i for i, d in enumerate(dates) if d >= start_date), SMA_N - 1)
+    obs = {sid: raw[sid][-1][0] for sid in FRED_IDS}
+    return {**LIQ, "dates": dates[i0:], "close": [round(v, 4) for v in vals[i0:]],
+            "sma150": [round(v, 4) for v in sma[i0:]], "volume": None,
+            "source": "FRED: " + ", ".join(FRED_IDS), "latestObs": obs}
+
+
+def place_liquidity(liq, axis):
+    """Put the liquidity panel on the shared trading-day axis (value = latest daily value on or before
+    each date) and recompute its summary fields. Also used for last-good data when FRED fails."""
+    pts = list(zip(liq["dates"], liq["close"], liq["sma150"]))
+    out_d, out_c, out_s, k, cur = [], [], [], 0, None
+    for d in axis:
+        while k < len(pts) and pts[k][0] <= d:
+            cur = pts[k]; k += 1
+        if cur is None:
+            continue
+        out_d.append(d); out_c.append(cur[1]); out_s.append(cur[2])
+    liq = dict(liq, dates=out_d, close=out_c, sma150=out_s)
+    last, last_sma, prev_sma = out_c[-1], out_s[-1], out_s[-1 - SLOPE_LOOKBACK]
+    above, up = last > last_sma, last_sma > prev_sma
+    liq.update(last=last, lastDate=out_d[-1], smaLast=last_sma,
+               pctFromSma=round((last / last_sma - 1) * 100, 2), above=above,
+               smaSlope="up" if up else "down",
+               trend="bullish" if (above and up) else "bearish" if (not above and not up) else "mixed")
+    return liq
+
+
 def align(markets):
     """Shared calendar (v1.12): keep a date only if at least half the panels traded it, and start every
     panel on the same first day. Drops lone holiday stubs (e.g. futures/ICE bars on Jul 4 or Memorial
@@ -222,6 +320,16 @@ def main():
     if failures == len(MARKETS):
         sys.exit("all fetches failed; leaving existing data untouched")
     align(out["markets"])
+    # Global Liquidity (v1.17): not part of align(); placed on the shared axis. Keeps last good data if FRED fails.
+    axis = sorted({d for m in out["markets"] for d in m["dates"]})
+    try:
+        liq = build_liquidity(axis[0], axis[-1])
+        print("ok FRED liquidity", liq["dates"][-1], round(liq["close"][-1], 3), liq["latestObs"])
+    except Exception as e:
+        print("FAIL FRED liquidity", e, file=sys.stderr)
+        liq = old.get(LIQ["id"])
+    if liq:
+        out["markets"].append(place_liquidity(liq, axis))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(out, f, separators=(",", ":"))

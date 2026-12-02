@@ -1,8 +1,8 @@
-# Five Markets, One Line.
+# Six Markets, One Line.
 
 Live page: **https://mikemclaughlin.github.io/five-markets/**
 
-A one-page dashboard of six markets, each plotted as ~3 years of daily closes with its
+(Repo name and URL stay `five-markets`.) A one-page dashboard of six markets plus Global Liquidity, each plotted as ~3 years of daily closes with its
 **150-day simple moving average** (the yellow line).
 
 | Panel | Market | Ticker (Yahoo Finance) |
@@ -13,6 +13,7 @@ A one-page dashboard of six markets, each plotted as ~3 years of daily closes wi
 | Bonds | 30-Year Treasury bond futures | `ZB=F` |
 | US Dollar | US Dollar Index | `DX-Y.NYB` |
 | Gold | Gold futures | `GC=F` |
+| Global Liquidity | Fed − TGA − RRP + ECB + BoJ, USD trillions | FRED (see below) |
 
 ## Reading it
 - **Yellow line** = 150-day SMA, computed from ~5 years of history so it covers the full visible window.
@@ -55,6 +56,25 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - Click a chart to pin a solid vertical bar at that date on every panel (saved as `fm.pin`; click the same date
   again to clear, or another date to move it). The dashed hover bar still follows the pointer, so both can show
   at once.
+
+## Global Liquidity panel (v1.17)
+Seventh panel, drawn like the others (price line vs 150-day SMA, pill, cycle bars, pin/hover, Show range, collapsible).
+Data comes from FRED's free public CSV (`https://fred.stlouisfed.org/graph/fredgraph.csv?id=…`, no key):
+
+| Series | What | FRED units | To USD trillions |
+|---|---|---|---|
+| `WALCL` | Fed total assets (weekly, Wed) | millions USD | ÷ 1e6 |
+| `WTREGEN` | Treasury General Account (weekly, Wed) | millions USD | ÷ 1e6, subtracted |
+| `RRPONTSYD` | Overnight reverse repo (daily) | billions USD | ÷ 1e3, subtracted |
+| `ECBASSETSW` | ECB total assets (weekly, Fri) | millions EUR | × `DEXUSEU` (USD per EUR) ÷ 1e6 |
+| `JPNASSETS` | Bank of Japan total assets (monthly) | 100 millions JPY | × 1e8 ÷ `DEXJPUS` (JPY per USD) ÷ 1e12 |
+
+Each series is forward-filled onto every weekday (a value holds until the next print), the 150-day SMA is computed
+on that daily series, and the panel is then placed on the shared trading-day axis. It updates weekly (BoJ monthly);
+the strip under the chart names the source and the latest Fed/ECB/BoJ print dates. `fetch_markets.py` builds it on
+every data refresh (`id: "liquidity"` in `data/markets.json`); if FRED fails, the previous liquidity data is kept.
+FRED stalls browser-like "Mozilla/5.0" user agents, so the script sends a plain descriptive one.
+It is in the Swing report but **not** in the Outlook score (the score is unchanged).
 
 ## Swing report (v1.15, v1.16)
 Inside the Market Outlook card, one row per market: swing direction (rising since a trough / falling since a peak of
@@ -127,7 +147,7 @@ every data refresh. *Rule-based trend read, not a forecast or investment advice.
 ## How updates work
 1. **Data pipeline** – `.github/workflows/update-and-deploy.yml` runs on weekdays at
    8:07 AM, 12:07 PM and 4:07 PM ET (13:07, 17:07, 21:07 UTC; cron `7 13,17,21 * * 1-5`), on manual `workflow_dispatch`, and on pushes to `master`.
-   It runs `scripts/fetch_markets.py` (Python stdlib only, free Yahoo Finance chart API, no keys),
+   It runs `scripts/fetch_markets.py` (Python stdlib only, free Yahoo Finance chart API and FRED CSV, no keys),
    commits `data/markets.json` if it changed, and deploys the site to GitHub Pages.
    If a ticker fails to fetch, its last good data is kept.
 2. **Page** – `index.html` / `app.js` read `data/markets.json` from the same origin (no CORS).
