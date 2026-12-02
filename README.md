@@ -14,6 +14,7 @@ Live page: **https://mikemclaughlin.github.io/five-markets/**
 | US Dollar | US Dollar Index | `DX-Y.NYB` |
 | Gold | Gold futures | `GC=F` |
 | Global Liquidity | Fed − TGA − RRP + ECB + BoJ, USD trillions | FRED (see below) |
+| SOFR − EFFR | Overnight funding spread, basis points | FRED (SOFR, EFFR) |
 
 ## Reading it
 - **Yellow line** = 150-day SMA, computed from ~5 years of history so it covers the full visible window.
@@ -76,6 +77,20 @@ the strip under the chart names the source and the latest Fed/ECB/BoJ print date
 every data refresh (`id: "liquidity"` in `data/markets.json`); if FRED fails, the previous liquidity data is kept.
 FRED stalls browser-like "Mozilla/5.0" user agents, so the script sends a plain descriptive one.
 It is in the Swing report but **not** in the Outlook score (the score is unchanged).
+
+
+## SOFR − EFFR spread (v1.19)
+
+Daily official SOFR and effective federal funds rate from FRED, plotted as (SOFR − EFFR) in basis points
+on the Markets page after Global Liquidity. A widening positive spread is a funding-stress signal.
+The panel uses a 0 bp reference line (no 150 SMA, no cycle bars) and follows the page duration selector.
+On a FRED failure the previous series is kept.
+
+## DXY vs Gold & Central Banks tab (v1.18, duration v1.19)
+
+The tab has its own **Show** selector (6 months to 3 years, same options as the Markets page, default 3 years), saved as
+`fm.dxyRange`. Shorter windows rebase the central-bank tonnes area to 0 t at the window start (net purchases since then);
+the 3-year view keeps the cumulative-since-30-Sep-2023 series. Annotations are the extremes of the visible window.
 
 ## Swing report (v1.15, v1.16)
 Inside the Market Outlook card, one row per market: swing direction (rising since a trough / falling since a peak of
@@ -185,4 +200,4 @@ python3 scripts/fetch_markets.py   # writes data/markets.json
 python3 -m http.server 8000        # open http://localhost:8000
 ```
 
-v1.18
+v1.19

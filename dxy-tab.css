@@ -31,6 +31,7 @@ body.tab-dxy #tab-dxy{display:block}
   line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;color:var(--text);
 }
 .dxy-range{margin:0;color:var(--muted);font-size:14px}
+.dxy-controls{margin:14px 0 12px;width:max-content;max-width:100%}
 
 .dxy-card{
   position:relative;

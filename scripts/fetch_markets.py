@@ -278,6 +278,67 @@ def place_liquidity(liq, axis):
     return liq
 
 
+
+# ---------- SOFR − EFFR spread (v1.19) ----------
+# Official daily SOFR and effective federal funds rate from FRED, in percent.
+# The panel plots (SOFR − EFFR) in basis points. A widening positive spread is a
+# funding-stress signal (SOFR trading above the funds rate). No 150 SMA and no
+# cycle bars — this is a spread around 0, not a price. Placed on the shared
+# trading-day axis after Global Liquidity; a FRED failure keeps the previous series.
+SOFR_META = {
+    "id": "sofr", "name": "SOFR − EFFR", "symbol": "FRED",
+    "subtitle": "Overnight funding spread (SOFR minus effective fed funds), basis points",
+    "decimals": 1, "unit": " bp", "spread": True,
+}
+
+def build_sofr_spread(start_date, end_date):
+    """Daily SOFR, EFFR and spread in basis points, on dates both series printed."""
+    since = (datetime.strptime(start_date, "%Y-%m-%d") - timedelta(days=40)).strftime("%Y-%m-%d")
+    sofr_pts = fetch_fred("SOFR", since)
+    effr_pts = fetch_fred("EFFR", since)
+    sofr = dict(sofr_pts)
+    effr = dict(effr_pts)
+    dates = [d for d in sorted(set(sofr) & set(effr)) if start_date <= d <= end_date]
+    if len(dates) < 20:
+        raise RuntimeError(f"sofr-effr: not enough overlapping prints ({len(dates)})")
+    close = [round((sofr[d] - effr[d]) * 100, 2) for d in dates]  # percent * 100 = bp
+    sofr_v = [round(sofr[d], 4) for d in dates]
+    effr_v = [round(effr[d], 4) for d in dates]
+    return {**SOFR_META, "dates": dates, "close": close, "sofr": sofr_v, "effr": effr_v,
+            "volume": None, "source": "FRED: SOFR, EFFR",
+            "sourceNote": "Source: FRED · SOFR − EFFR, official daily rates, basis points",
+            "latestObs": {"SOFR": sofr_pts[-1][0], "EFFR": effr_pts[-1][0]}}
+
+
+def place_sofr_spread(series, axis):
+    """Keep prints that fall on the shared trading-day axis. No forward-fill: a missing
+    official rate should not look like a new day's print. lastDate is the last actual print."""
+    by = {d: (c, so, ef) for d, c, so, ef in zip(series["dates"], series["close"], series["sofr"], series["effr"])}
+    out_d, out_c, out_so, out_ef = [], [], [], []
+    for d in axis:
+        row = by.get(d)
+        if not row:
+            continue
+        out_d.append(d); out_c.append(row[0]); out_so.append(row[1]); out_ef.append(row[2])
+    if len(out_d) < 10:
+        raise RuntimeError("sofr-effr: too few prints on the shared axis")
+    last, look = out_c[-1], out_c[max(0, len(out_c) - 1 - SLOPE_LOOKBACK)]
+    delta = last - look
+    if delta > 0.5:
+        slope = "widening"
+    elif delta < -0.5:
+        slope = "narrowing"
+    else:
+        slope = "steady"
+    # Card tone: positive spread = funding stress (red / below-style), negative = ease (green).
+    series = dict(series, dates=out_d, close=out_c, sofr=out_so, effr=out_ef)
+    series.update(last=last, lastDate=out_d[-1], lastSofr=out_so[-1], lastEffr=out_ef[-1],
+                  smaLast=None, sma150=None, above=last <= 0, smaSlope=slope,
+                  trend="stress" if last > 0 else "ease" if last < 0 else "flat",
+                  pctFromSma=None)
+    return series
+
+
 def align(markets):
     """Shared calendar (v1.12): keep a date only if at least half the panels traded it, and start every
     panel on the same first day. Drops lone holiday stubs (e.g. futures/ICE bars on Jul 4 or Memorial
@@ -330,6 +391,21 @@ def main():
         liq = old.get(LIQ["id"])
     if liq:
         out["markets"].append(place_liquidity(liq, axis))
+    # SOFR − EFFR spread: not part of align(); placed on the shared axis. Keeps last good data if FRED fails.
+    try:
+        sofr = build_sofr_spread(axis[0], axis[-1])
+        placed = place_sofr_spread(sofr, axis)
+        print("ok FRED SOFR-EFFR", placed["lastDate"], placed["last"], "bp",
+              "SOFR", placed["lastSofr"], "EFFR", placed["lastEffr"])
+        out["markets"].append(placed)
+    except Exception as e:
+        print("FAIL FRED SOFR-EFFR", e, file=sys.stderr)
+        prev = old.get(SOFR_META["id"])
+        if prev:
+            try:
+                out["markets"].append(place_sofr_spread(prev, axis))
+            except Exception:
+                out["markets"].append(prev)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(out, f, separators=(",", ":"))

@@ -39,7 +39,11 @@
     const cut = (o, keys) => { const i = o.dates.findIndex((d) => d >= cutoff); if (i <= 0) return o;
       const c = { ...o }; keys.forEach((k) => { c[k] = o[k].slice(i); }); return c; };
     if (i0 <= 0 && !(m.volume && m.volume.dates && m.volume.dates[0] < cutoff)) return m;
-    const c = cut(m, ["dates", "close", "sma150"]);
+    const keys = ["dates", "close"];
+    if (m.sma150) keys.push("sma150");
+    if (m.sofr) keys.push("sofr");
+    if (m.effr) keys.push("effr");
+    const c = cut(m, keys);
     if (m.volume && m.volume.dates) c.volume = cut(m.volume, ["dates", "dv", "up", "avg50"]);
     return c;
   }
@@ -50,7 +54,7 @@
     const cutoff = d.toISOString().slice(0, 10);
     return ms.map((m) => sliceSeries(m, cutoff));
   }
-  const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold", "liquidity"]; // liquidity (v1.17) is not in the Outlook score
+  const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold", "liquidity", "sofr"]; // liquidity and the SOFR−EFFR spread are not in the Outlook score
   const PLACEHOLDER = [
     ["Stocks", "S&P 500 Equal Weight"], ["QQQ", "Invesco QQQ (Nasdaq-100)"], ["10-Year Yield", "US Treasury yield"],
     ["Bonds", "30-Year Treasury bond futures"], ["US Dollar", "Dollar index"], ["Gold", "Gold futures"]];
@@ -73,6 +77,7 @@
     const n = unit === "%" || Math.abs(v) <= 100 ? d : 0;
     return (prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n }) + (unit || "");
   };
+  const fmtBp = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " bp";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const toT = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
 
@@ -151,6 +156,99 @@
     return out;
   }
 
+  function drawSpread(svg, m, dom, x, W, H, top, bot, STRIP) {
+    // SOFR − EFFR in basis points. Always include 0 in the scale; no SMA, no cycle bars.
+    const vals = m.close;
+    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+    const pad = (hi - lo) * 0.10 || 1; lo -= pad; hi += pad;
+    const y = (v) => top + (1 - (v - lo) / (hi - lo)) * (H - top - bot);
+    const g = el("g", { class: "grid" }, svg);
+    monthTicks(dom, W).forEach((t) => el("line", { x1: x(t), x2: x(t), y1: 0, y2: H }, g));
+    const y0 = y(0);
+    const ts = m.dates.map(toT);
+    const pts = ts.map((t, i) => [x(t), y(m.close[i]), m.close[i]]);
+    const fid = "glow-" + m.id;
+    const defs = el("defs", {}, svg);
+    const f = el("filter", { id: fid, x: "-5%", y: "-30%", width: "110%", height: "160%" }, defs);
+    el("feGaussianBlur", { stdDeviation: "4" }, f);
+    // Split the path at 0 so positive (funding stress) is red and negative (easy funding) is green.
+    const segs = { pos: [], neg: [] };
+    const areas = { pos: [], neg: [] };
+    const pushPt = (bucket, px, py, v) => {
+      const arr = segs[bucket];
+      if (!arr.length || arr[arr.length - 1].done) arr.push({ pts: [[px, py]], done: false });
+      else arr[arr.length - 1].pts.push([px, py]);
+    };
+    const endSeg = (bucket) => { const arr = segs[bucket]; if (arr.length && !arr[arr.length - 1].done) arr[arr.length - 1].done = true; };
+    const cross = (x1, y1, v1, x2, y2, v2) => {
+      const t = v1 / (v1 - v2);
+      return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
+    };
+    for (let i = 0; i < pts.length; i++) {
+      const [px, py, v] = pts[i];
+      const side = v > 0 ? "pos" : v < 0 ? "neg" : null;
+      if (i > 0) {
+        const [qx, qy, u] = pts[i - 1];
+        if ((u > 0 && v < 0) || (u < 0 && v > 0)) {
+          const [zx, zy] = cross(qx, qy, u, px, py, v);
+          const from = u > 0 ? "pos" : "neg";
+          pushPt(from, zx, zy, 0); endSeg("pos"); endSeg("neg");
+          const to = v > 0 ? "pos" : "neg";
+          if (to) pushPt(to, zx, zy, 0);
+        } else if (u === 0 && side) {
+          endSeg("pos"); endSeg("neg");
+        } else if (v === 0) {
+          const from = u > 0 ? "pos" : u < 0 ? "neg" : null;
+          if (from) { pushPt(from, px, py, 0); endSeg("pos"); endSeg("neg"); }
+        }
+      }
+      if (side) pushPt(side, px, py, v);
+      else { endSeg("pos"); endSeg("neg"); }
+    }
+    const areaPath = (sp) => {
+      const a = sp.pts;
+      if (a.length < 2) return "";
+      return "M" + a[0][0].toFixed(1) + "," + y0.toFixed(1) +
+        " L" + a.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L") +
+        " L" + a[a.length - 1][0].toFixed(1) + "," + y0.toFixed(1) + " Z";
+    };
+    const linePath = (sp) => "M" + sp.pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
+    ["pos", "neg"].forEach((k) => {
+      segs[k].forEach((sp) => {
+        if (sp.pts.length < 2) return;
+        const ad = areaPath(sp);
+        if (ad) el("path", { d: ad, class: k === "pos" ? "spread-fill-stress" : "spread-fill-ease" }, svg);
+      });
+    });
+    el("line", { x1: 0, x2: W, y1: y0, y2: y0, class: "zero-line" }, svg);
+    const zl = el("text", { x: 3, y: y0 + (y0 > H - bot - 14 ? -5 : 13), class: "zero-label" }, svg);
+    zl.textContent = "0 bp";
+    ["pos", "neg"].forEach((k) => {
+      const color = k === "pos" ? COLORS.bearish : COLORS.bullish;
+      segs[k].forEach((sp) => {
+        if (sp.pts.length < 2) return;
+        const d = linePath(sp);
+        el("path", { d, fill: "none", stroke: color, "stroke-width": 6, opacity: 0.55, filter: `url(#${fid})`, "stroke-linejoin": "round" }, svg);
+        el("path", { d, fill: "none", stroke: color, "stroke-width": 1.8, "stroke-linejoin": "round" }, svg);
+      });
+    });
+    const lastP = pts[pts.length - 1];
+    const lastC = lastP[2] > 0 ? COLORS.bearish : lastP[2] < 0 ? COLORS.bullish : COLORS.mixed;
+    el("circle", { cx: lastP[0], cy: lastP[1], r: 3.5, fill: lastC }, svg);
+    const lab = el("text", {
+      x: (lastP[0] - 8).toFixed(1), y: (lastP[1] + (lastP[2] >= 0 ? -8 : 14)).toFixed(1),
+      "text-anchor": "end", class: "spread-last " + (lastP[2] > 0 ? "stress" : lastP[2] < 0 ? "ease" : "flat"),
+    }, svg);
+    lab.textContent = fmtBp(m.close[m.close.length - 1]);
+    drawVolume(svg, null, x, H - STRIP, STRIP, W, dom.N, srcNote(m));
+    addGuides(svg, m, x, ts, m.dates, W, H, 2, H - 2, (i) => {
+      const v = m.close[i];
+      const so = m.sofr ? m.sofr[i] : null, ef = m.effr ? m.effr[i] : null;
+      return `<span>${esc(dateLbl(ts[i]))}</span><b class="${v > 0 ? "down" : v < 0 ? "up" : ""}">${fmtBp(v)}</b>` +
+        (so != null && ef != null ? `<span>SOFR ${so.toFixed(2)}% · EFFR ${ef.toFixed(2)}%</span>` : "");
+    });
+  }
+
   function drawChart(svg, m, dom) {
     const W = Math.max(svg.clientWidth || svg.parentNode.clientWidth, 120);
     const H = Math.max(svg.clientHeight, 110);
@@ -159,6 +257,10 @@
     const top = window.matchMedia("(max-width:760px)").matches ? 10 : 50;
     const STRIP = Math.round(Math.min(64, Math.max(46, H * 0.27))), GAP = 14;
     const bot = STRIP + GAP;
+    if (m.spread) {
+      const x = xScale(dom, W);
+      return drawSpread(svg, m, dom, x, W, H, top, bot, STRIP);
+    }
     const vals = m.close.concat(m.sma150);
     let lo = Math.min(...vals), hi = Math.max(...vals);
     const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
@@ -256,6 +358,7 @@
   }
   // Global Liquidity (v1.17) has no volume; its strip names the FRED source and the latest weekly/monthly prints.
   function srcNote(m) {
+    if (m.sourceNote) return m.sourceNote;
     const o = m.latestObs; if (!o) return "";
     const md = (iso) => iso ? new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "?";
     return `Source: FRED · WALCL − WTREGEN − RRPONTSYD + ECBASSETSW × DEXUSEU + JPNASSETS ÷ DEXJPUS · updates weekly ` +
@@ -324,9 +427,31 @@
       const card = document.createElement("article");
       card.className = "card " + (m.above ? "p-above" : "p-below") + (collapsed.has(m.id) ? " collapsed" : "");
       card.dataset.id = m.id;
-      const pv = (m.last / m.smaLast - 1) * 100;
-      const pct = (pv >= 0 ? "+" : "−") + Math.abs(pv).toFixed(1) + "%";
-      card.innerHTML = `
+      let cardBody;
+      if (m.spread) {
+        const stress = m.last > 0, pillCls = stress ? "down" : "up";
+        const pillTxt = stress ? "Funding stress" : m.last < 0 ? "Easy funding" : "At 0 bp";
+        const tone = m.trend === "stress" ? "bearish" : m.trend === "ease" ? "bullish" : "mixed";
+        card.className = "card " + (stress ? "p-below" : "p-above") + (collapsed.has(m.id) ? " collapsed" : "");
+        cardBody = `
+        <div class="info">
+          <div class="head" role="button" tabindex="0" aria-expanded="${!collapsed.has(m.id)}" aria-controls="chart-${m.id}" data-panel="${m.id}"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="name">${esc(m.name)}</span>
+            <span class="pill mini ${pillCls}">${pillTxt}<span class="pct">${fmtBp(m.last)}</span></span></div>
+          <div class="sub">${esc(m.subtitle)} · ${esc(m.symbol)}</div>
+          ${laggers[m.id] ? `<span class="lag">Last bar ${esc(laggers[m.id])} · lags other markets</span>` : ""}
+          <div class="vals"><span>Last</span><b>${fmtBp(m.last)}</b>
+            <span>SOFR</span><b>${m.lastSofr != null ? m.lastSofr.toFixed(2) + "%" : "—"}</b>
+            <span>EFFR</span><b>${m.lastEffr != null ? m.lastEffr.toFixed(2) + "%" : "—"}</b></div>
+        </div>
+        <div class="chart" id="chart-${m.id}">
+          <span class="pill ${pillCls}">${pillTxt}<span class="pct">${fmtBp(m.last)}</span></span>
+          <span class="trend ${tone}">${esc(m.trend)} · ${esc(m.smaSlope)}</span>
+          <svg role="img" aria-label="${esc(m.name)} daily spread in basis points"></svg>
+        </div>`;
+      } else {
+        const pv = (m.last / m.smaLast - 1) * 100;
+        const pct = (pv >= 0 ? "+" : "−") + Math.abs(pv).toFixed(1) + "%";
+        cardBody = `
         <div class="info">
           <div class="head" role="button" tabindex="0" aria-expanded="${!collapsed.has(m.id)}" aria-controls="chart-${m.id}" data-panel="${m.id}"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="name">${esc(m.name)}</span>
             <span class="pill mini ${m.above ? "up" : "down"}">${m.above ? "Above" : "Below"} 150 SMA<span class="pct">${pct}</span></span></div>
@@ -340,6 +465,8 @@
           <span class="trend ${m.trend}">${m.trend} · SMA ${m.smaSlope}</span>
           <svg role="img" aria-label="${esc(m.name)} daily close and 150-day SMA"></svg>
         </div>`;
+      }
+      card.innerHTML = cardBody;
       frag.appendChild(card);
     });
     panelsEl.replaceChildren(frag);
@@ -674,7 +801,7 @@
       return `Typical: day ${s.age} of a usual ${s.lo}–${s.hi}`;
     };
     const rows = ORDER.map((id) => {
-      const m = byId[id]; if (!m) return "";
+      const m = byId[id]; if (!m || m.spread) return "";
       const s = swingFor(m, lastStock);
       const name = RULES[id] ? RULES[id].label : m.name;
       if (!s) return `<tr><th scope="row">${esc(name)}</th><td colspan="6" class="muted">not enough swings yet</td></tr>`;

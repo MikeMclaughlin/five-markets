@@ -2,6 +2,8 @@
   "use strict";
 
   const LS_TAB = "fm.tab";
+  const LS_RANGE = "fm.dxyRange", RANGES = [6, 12, 18, 24, 30, 36]; // months, same options as the Markets page
+  let RANGE = 36;
   const DATA_URL = "data/dxy-gold.json";
   const MARKETS_URL = "data/markets.json";
   const WINDOW_START = "2023-12-01";
@@ -67,6 +69,7 @@
   function writeStore(k, v) {
     try { window.localStorage.setItem(k, v); } catch (_) {}
   }
+  { const r = parseInt(readStore(LS_RANGE), 10); if (RANGES.includes(r)) RANGE = r; }
   function hashTab() {
     const h = (location.hash || "").replace(/^#/, "").toLowerCase();
     if (!h) return null;
@@ -231,6 +234,46 @@
     };
   }
 
+  // ---------- duration window (v1.19) ----------
+  // The last RANGE months, measured back from the newest bar (same rule as the Markets page). 36 months = the full data.
+  // Cumulative central-bank tonnes are rebased to 0 t at the start of a shorter window (net purchases since then);
+  // the 3-year view keeps the original cumulative-since-30-Sep-2023 series. Annotations are the extremes of what is
+  // on screen, so they never point at a date outside the window.
+  function windowView(payload) {
+    const dxy = payload.dxy, gc = payload.gold, cb = payload.cbGold;
+    const end = payload.end || dxy.lastDate;
+    let start = WINDOW_START;
+    if (RANGE < 36) {
+      const d = new Date(toT(end)); d.setUTCMonth(d.getUTCMonth() - RANGE);
+      start = iso(d.getTime());
+      if (start < WINDOW_START) start = WINDOW_START;
+    }
+    const cut = (o, keys) => {
+      let i = o.dates.findIndex((d) => d >= start);
+      if (i < 0) i = 0;
+      const c = { ...o };
+      keys.forEach((k) => { c[k] = o[k].slice(i); });
+      return c;
+    };
+    const wd = cut(dxy, ["dates", "close"]), wg = cut(gc, ["dates", "close"]);
+    let wc = cut(cb, ["dates", "cumulative"]);
+    const rebased = RANGE < 36;
+    if (rebased) {
+      const base = wc.cumulative[0];
+      wc = { ...wc, cumulative: wc.cumulative.map((v) => Math.round((v - base) * 10) / 10) };
+      const lq = wc.dates.indexOf(cb.lastQuarter);
+      wc.cumulativeLast = lq >= 0 ? wc.cumulative[lq] : wc.cumulative[wc.cumulative.length - 1];
+    }
+    return { dxy: wd, gold: wg, cb: wc, start, rebased, months: RANGE };
+  }
+  // month numbers that get a tick/gridline: every month up to 6M, every 2nd up to 12M, otherwise quarterly (as before)
+  function tickMonths(months) {
+    return months <= 6 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : months <= 12 ? [2, 4, 6, 8, 10, 12] : [3, 6, 9, 12];
+  }
+  function pickStep(span, steps, maxTicks) {
+    return steps.find((st) => span / st <= maxTicks) || steps[steps.length - 1];
+  }
+
   // ---------- svg helpers ----------
   function el(name, attrs, parent) {
     const e = document.createElementNS(NS, name);
@@ -274,17 +317,19 @@
     return (v) => top + (max - v) / span * (bot - top);
   }
 
-  function writeSources(payload) {
+  function writeSources(payload, viewStart, rebased) {
     const end = payload.end || payload.dxy.lastDate;
     const lastQ = payload.cbGold.lastQuarter;
     const lq = fmtLong(lastQ);
     sourcesEl.innerHTML =
-      `Sources: ICE U.S. Dollar Index (DXY), daily closes via Yahoo Finance (DX-Y.NYB), ${fmtLong(WINDOW_START)}–${fmtLong(end)}. ` +
+      `Sources: ICE U.S. Dollar Index (DXY), daily closes via Yahoo Finance (DX-Y.NYB), ${fmtLong(viewStart)}–${fmtLong(end)}. ` +
       `Gold price: COMEX front-month futures, daily closes via Yahoo Finance (GC=F), US dollars per troy ounce, same dates. ` +
       `Central-bank gold: ${payload.cbGold.source}, quarterly net purchases by central banks and other official institutions. ` +
-      `The area series is cumulative from 0 t at 30 September 2023 (the start of Q4 2023), with a linear path between quarter-ends, ` +
-      `and is held flat after ${lq}. Q4 2026 has not been published (expected around early February 2027).`;
-    rangeEl.textContent = `${fmtLong(WINDOW_START)}  –  ${fmtLong(end)}`;
+      (rebased
+        ? `The area series shows net purchases since ${fmtLong(viewStart)} (0 t at the start of the selected window), `
+        : `The area series is cumulative from 0 t at 30 September 2023 (the start of Q4 2023), `) +
+      `with a linear path between quarter-ends, and is held flat after ${lq}. Q4 2026 has not been published (expected around early February 2027).`;
+    rangeEl.textContent = `${fmtLong(viewStart)}  –  ${fmtLong(end)}`;
   }
 
   function draw(payload) {
@@ -296,8 +341,9 @@
     const L = m.left, R = width - m.right, T = m.top, B = height - m.bottom;
     const plotW = R - L, plotH = B - T;
 
-    const dxy = payload.dxy, gc = payload.gold, cb = payload.cbGold;
-    const x0 = toT(WINDOW_START);
+    const view = windowView(payload);
+    const dxy = view.dxy, gc = view.gold, cb = view.cb, rebased = view.rebased, viewStart = view.start;
+    const x0 = toT(viewStart);
     const x1 = toT(payload.end || dxy.lastDate) + 10 * 86400000; // a little room on the right, like the reference
     const x = (d) => L + (toT(d) - x0) / (x1 - x0) * plotW;
 
@@ -307,7 +353,13 @@
     const gcMin = Math.min(...gc.close), gcMax = Math.max(...gc.close);
     const gcSpan = gcMax - gcMin || 1;
     const gcLo = gcMin - gcSpan * 0.14, gcHi = gcMax + gcSpan * 0.16;
-    const tLo = 0, tHi = 3450;
+    const tLo = 0;
+    const cbMax = Math.max(...cb.cumulative, 1);
+    const tStep = rebased ? pickStep(cbMax * 1.2, [50, 100, 200, 250, 500, 1000], 6) : 500;
+    const tHi = rebased ? Math.ceil(cbMax * 1.22 / tStep) * tStep : 3450;
+    const dxySpan = dxyHi - dxyLo, dxyStep = pickStep(dxySpan, [0.5, 1, 2, 5], 9);
+    const gcSpanV = gcHi - gcLo, gcStep = pickStep(gcSpanV, [50, 100, 200, 250, 500, 1000], 7);
+    const tickMo = tickMonths(view.months);
 
     const yD = scaleY(dxyLo, dxyHi, T, B);
     const yG = scaleY(gcLo, gcHi, T, B);
@@ -318,20 +370,20 @@
       width: String(width),
       height: String(height),
       role: "img",
-      "aria-label": "US Dollar Index, gold price, and cumulative central-bank gold purchases, December 2023 to present",
+      "aria-label": `US Dollar Index, gold price, and central-bank gold purchases, ${fmtLong(viewStart)} to present`,
     });
 
     // panel
     el("rect", { x: L, y: T, width: plotW, height: plotH, fill: C.panel, rx: "0" }, svg);
 
     // grid
-    niceTicks(dxyLo, dxyHi, 7, 2).forEach((v) => {
+    niceTicks(dxyLo, dxyHi, 7, dxyStep).forEach((v) => {
       const yy = yD(v);
       el("line", { x1: L, x2: R, y1: yy, y2: yy, stroke: C.grid, "stroke-width": "1" }, svg);
     });
     // vertical at quarter-ish months
     for (let y = 2023; y <= 2027; y++) {
-      [3, 6, 9, 12].forEach((mo) => {
+      tickMo.forEach((mo) => {
         const d = `${y}-${String(mo).padStart(2, "0")}-01`;
         if (toT(d) < x0 || toT(d) > x1) return;
         const xx = x(d);
@@ -371,17 +423,17 @@
     el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis, "stroke-width": "0.8" }, svg);
 
     const tickFont = { "font-family": "Inter,system-ui,sans-serif", "font-size": "11px" };
-    niceTicks(dxyLo, dxyHi, 7, 2).forEach((v) => {
+    niceTicks(dxyLo, dxyHi, 7, dxyStep).forEach((v) => {
       const yy = yD(v);
       el("line", { x1: L - 4, x2: L, y1: yy, y2: yy, stroke: C.dxy, "stroke-width": "0.8" }, svg);
-      textEl({ x: L - 8, y: yy + 3.5, fill: C.dxy, "text-anchor": "end", ...tickFont }, String(Math.round(v)), svg);
+      textEl({ x: L - 8, y: yy + 3.5, fill: C.dxy, "text-anchor": "end", ...tickFont }, dxyStep < 1 ? v.toFixed(1) : String(Math.round(v)), svg);
     });
-    niceTicks(tLo, tHi, 7, 500).forEach((v) => {
+    niceTicks(tLo, tHi, 7, tStep).forEach((v) => {
       const yy = yT(v);
       el("line", { x1: R, x2: R + 4, y1: yy, y2: yy, stroke: C.areaEdge, "stroke-width": "0.8" }, svg);
       textEl({ x: R + 8, y: yy + 3.5, fill: C.areaEdge, "text-anchor": "start", ...tickFont }, v.toLocaleString("en-US"), svg);
     });
-    niceTicks(gcLo, gcHi, 6, 1000).forEach((v) => {
+    niceTicks(gcLo, gcHi, 6, gcStep).forEach((v) => {
       const yy = yG(v);
       el("line", { x1: r2, x2: r2 + 4, y1: yy, y2: yy, stroke: C.gold, "stroke-width": "0.8" }, svg);
       textEl({ x: r2 + 8, y: yy + 3.5, fill: C.gold, "text-anchor": "start", ...tickFont }, "$" + Math.round(v).toLocaleString("en-US"), svg);
@@ -389,7 +441,7 @@
 
     // x ticks
     for (let y = 2023; y <= 2027; y++) {
-      [3, 6, 9, 12].forEach((mo) => {
+      tickMo.forEach((mo) => {
         const d = `${y}-${String(mo).padStart(2, "0")}-01`;
         if (toT(d) < x0 || toT(d) > toT(payload.end || dxy.lastDate) + 20 * 86400000) return;
         const xx = x(d);
@@ -402,7 +454,7 @@
     const titleFont = { "font-family": "Inter,system-ui,sans-serif", "font-size": "11px", "font-weight": "600" };
     const midY = (T + B) / 2;
     const yl = textEl({ x: 16, y: midY, fill: C.dxy, "text-anchor": "middle", ...titleFont, transform: `rotate(-90 16 ${midY})` }, "US Dollar Index  (DXY)", svg);
-    textEl({ x: R + 52, y: midY, fill: C.areaEdge, "text-anchor": "middle", ...titleFont, transform: `rotate(90 ${R + 52} ${midY})` }, "Cumulative net purchases  (tonnes)", svg);
+    textEl({ x: R + 52, y: midY, fill: C.areaEdge, "text-anchor": "middle", ...titleFont, transform: `rotate(90 ${R + 52} ${midY})` }, (rebased ? "Net purchases in window  (tonnes)" : "Cumulative net purchases  (tonnes)"), svg);
     textEl({ x: r2 + 52, y: midY, fill: C.gold, "text-anchor": "middle", ...titleFont, transform: `rotate(90 ${r2 + 52} ${midY})` }, "Gold price  (USD/troy oz)", svg);
     void yl;
 
@@ -411,7 +463,7 @@
     const legend = [
       { color: C.dxy, label: "US Dollar Index (DXY)", kind: "line" },
       { color: C.gold, label: "Gold price (COMEX front-month)", kind: "line" },
-      { color: C.areaFill, edge: C.areaEdge, label: "Cumulative central-bank net gold purchases", kind: "swatch" },
+      { color: C.areaFill, edge: C.areaEdge, label: rebased ? `Central-bank net gold purchases since ${fmtShort(viewStart)}` : "Cumulative central-bank net gold purchases", kind: "swatch" },
     ];
     legend.forEach((item, i) => {
       const y = ly + i * 18;
@@ -431,21 +483,29 @@
       const ha = opts.ha || "left";
       const color = opts.color || C.label;
       const dxOff = opts.dx || 12, dyOff = opts.dy || 14;
-      const tx = px + dxOff, ty = py + dyOff;
+      let tx = px + dxOff, ty = py + dyOff;
+      const w = 112; // keep the label inside the plot when an extreme sits near an edge
+      let ha2 = ha;
+      if (ha2 === "left" && tx + w > R) { ha2 = "right"; tx = px - Math.abs(dxOff); }
+      else if (ha2 === "right" && tx - w < L) { ha2 = "left"; tx = px + Math.abs(dxOff); }
+      ty = Math.min(Math.max(ty, T + 14), B - 22);
       el("line", { x1: px, y1: py, x2: tx, y2: ty, stroke: "#6A707A", "stroke-width": "0.7" }, svg);
       lines.forEach((line, i) => {
         textEl({
-          x: tx + (ha === "right" ? -2 : 2),
+          x: tx + (ha2 === "right" ? -2 : 2),
           y: ty + i * 13 + (opts.va === "top" ? -2 : 4),
           fill: color,
-          "text-anchor": ha === "right" ? "end" : "start",
+          "text-anchor": ha2 === "right" ? "end" : "start",
           "font-family": "Inter,system-ui,sans-serif",
           "font-size": "11px",
         }, line, svg);
       });
     }
 
-    callout(x(peakD.date), yD(peakD.value), [`DXY peak  ${fmtDxy(peakD.value)}`, fmtShort(peakD.date)], { dx: 12, dy: -16 });
+    // a peak on the very last bar would sit under the last-value label, so lift its callout clear of it
+    const peakIsLast = peakD.date === dxy.dates[dxy.dates.length - 1];
+    callout(x(peakD.date), yD(peakD.value), [`DXY peak  ${fmtDxy(peakD.value)}`, fmtShort(peakD.date)],
+      peakIsLast ? { dx: -10, dy: -44, ha: "right" } : { dx: 12, dy: -16 });
     callout(x(troughD.date), yD(troughD.value), [`DXY trough  ${fmtDxy(troughD.value)}`, fmtShort(troughD.date)], { dx: 16, dy: 22 });
     callout(x(peakG.date), yG(peakG.value), [`Gold peak  ${fmtGold(peakG.value)}`, fmtShort(peakG.date)], { dx: -14, dy: -16, ha: "right", color: C.gold });
 
@@ -489,7 +549,7 @@
         `<div class="dxy-tip-date">${fmtShort(day)}</div>` +
         `<div class="row"><span>DXY</span><span class="c-dxy">${fmtDxy(dxyV)}</span></div>` +
         `<div class="row"><span>Gold</span><span class="c-gold">${fmtGold(gcV)}</span></div>` +
-        `<div class="row"><span>CB gold</span><span class="c-tonnes">${fmtTonnes(tV)}</span></div>`;
+        `<div class="row"><span>${rebased ? "CB gold (window)" : "CB gold"}</span><span class="c-tonnes">${fmtTonnes(tV)}</span></div>`;
     }
     function placeTip(clientX, clientY) {
       const box = host.getBoundingClientRect();
@@ -530,7 +590,7 @@
     host.classList.add("has-chart");
     if (prev) host.replaceChild(svg, prev);
     else host.insertBefore(svg, host.firstChild);
-    writeSources(payload);
+    writeSources(payload, viewStart, rebased);
   }
 
   // ---------- data load (never blank a drawn chart) ----------
@@ -568,6 +628,18 @@
     clearTimeout(rt);
     rt = setTimeout(() => { if (data && document.body.classList.contains("tab-dxy")) draw(data); }, 120);
   });
+
+  const rangeSel = document.getElementById("dxyRangeSelect");
+  if (rangeSel) {
+    rangeSel.value = String(RANGE);
+    rangeSel.addEventListener("change", () => {
+      const r = parseInt(rangeSel.value, 10);
+      if (!RANGES.includes(r)) return;
+      RANGE = r;
+      writeStore(LS_RANGE, String(r));
+      if (data) draw(data);
+    });
+  }
 
   setTab(currentTab(), false);
   load();
