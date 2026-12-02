@@ -22,11 +22,18 @@
   const LS_RANGE = "fm.range", RANGES = [6, 12, 18, 24, 30, 36];
   let RANGE = 36;
   { const r = parseInt(store.get(LS_RANGE), 10); if (RANGES.includes(r)) RANGE = r; }
+  // Per-panel pin (v1.18): { [marketId]: "YYYY-MM-DD" }. A click pins only that chart.
+  // The old v1.17 value was a single date string (global pin); that format is ignored.
   const LS_PIN = "fm.pin";
-  let PIN = "";
-  { const p = store.get(LS_PIN); if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) PIN = p; }
-  const pinSyncs = [];
-  function syncPins() { pinSyncs.forEach((fn) => fn()); }
+  let PINS = {};
+  try {
+    const raw = store.get(LS_PIN);
+    const j = raw ? JSON.parse(raw) : null;
+    if (j && typeof j === "object" && !Array.isArray(j)) {
+      Object.keys(j).forEach((id) => { if (/^\d{4}-\d{2}-\d{2}$/.test(j[id])) PINS[id] = j[id]; });
+    }
+  } catch (_) {}
+  function savePins() { store.set(LS_PIN, JSON.stringify(PINS)); }
   function sliceSeries(m, cutoff) {
     const i0 = m.dates.findIndex((d) => d >= cutoff);
     const cut = (o, keys) => { const i = o.dates.findIndex((d) => d >= cutoff); if (i <= 0) return o;
@@ -307,7 +314,6 @@
 
   function render() {
     if (!data) return;
-    pinSyncs.length = 0;
     const full = ORDER.map((id) => data.markets.find((m) => m.id === id)).filter(Boolean);
     const ms = windowed(full); // pills, values and Outlook come from the newest bar, so they don't change with range
     const dom = domain(ms);
@@ -506,7 +512,7 @@
       `<span class="chip ${c.pts > 0 ? "pos" : c.pts < 0 ? "neg" : "zero"}">${c.label} <span class="st">${c.id === "tnx" && c.trend !== "mixed" ? (c.trend === "bullish" ? "rising" : "falling") : c.trend}</span> <b>${fmtScore(c.pts)}</b></span>`).join("");
   }
 
-  // ---------- swing report (v1.15; v1.16: age vs usual length; v1.17: cycles = confirmed 150 SMA crosses) ----------
+  // ---------- swing report (v1.15–v1.16: age vs usual length; v1.18: every 5-bar reversal of % from 150 SMA) ----------
   // Uses cycleTurns() over the full history in markets.json (not the display range). Lengths are trading days (bars).
   function dateLbl(t) {
     return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -515,36 +521,43 @@
     const st = data && data.markets.find((z) => z.id === "stocks");
     return st ? st.dates[st.dates.length - 1] : "";
   }
-  // Cycle turns (v1.17): the cycle changes only when the close crosses the 150-day SMA and stays on the new side
-  // for at least HOLD consecutive trading days (~1 month). Shorter crosses are ignored. On a confirmed cross up the
-  // cycle LOW is the lowest close since the previous confirmed turn (the prior below-SMA phase, before the cross);
-  // on a confirmed cross down the cycle HIGH is the highest close since then. For the first confirmed cross the
-  // phase before it starts at the data start; its extreme counts unless it is the very first bar (then the real
-  // extreme lies before the data and no turn is recorded).
-  const HOLD = 21;
+  // Cycle turns (v1.18): every reversal of the plotted % from 150 SMA, no size threshold.
+  // A high is a bar where % stops rising and starts falling; a low is the reverse. Raw day-to-day
+  // extrema are unreadable (~370–400 turns / 3 years), so we use the smallest smoothing that still
+  // reads as "every swing": a 5-bar pivot (the bar is the unique extreme of an 11-trading-day window
+  // and strictly beyond both window edges). 2- and 3-bar windows were still a thicket of bars. Same-kind neighbors keep the more extreme bar. Flat
+  // stretches (e.g. a held weekly print) don't emit a turn until the value actually turns.
+  // The series is % rather than close (Mike's request); close is noted in the write-up as often a
+  // slightly cleaner "price action" series, especially for liquidity (SMA and FX still wiggle %
+  // when the close is unchanged).
+  const PIVOT = 5;
   function cycleTurns(m, cut) {
     let n = m.dates.length;
     while (n > 0 && m.dates[n - 1] > cut) n--; // trailing partial-day bar after the latest Stocks bar
-    if (n < 2) return [];
-    const runs = []; // consecutive bars on the same side of the SMA
-    for (let i = 0; i < n; i++) {
-      const side = m.close[i] >= m.sma150[i] ? 1 : -1;
-      const r = runs[runs.length - 1];
-      if (r && r.side === side) r.end = i; else runs.push({ side, start: i, end: i });
-    }
-    const turns = []; let side = 0, bound = 0;
-    runs.forEach((r) => {
-      if (r.end - r.start + 1 < HOLD) return; // brief cross: doesn't change the cycle
-      if (side === 0) { side = r.side; return; } // starting side
-      if (r.side === side) return;
-      // confirmed cross: extreme of the phase that just ended
-      let k = bound;
-      for (let i = bound; i < r.start; i++) {
-        if (r.side === 1 ? m.close[i] < m.close[k] : m.close[i] > m.close[k]) k = i;
+    if (n < 2 * PIVOT + 1) return [];
+    const P = new Array(n);
+    for (let i = 0; i < n; i++) P[i] = (m.close[i] / m.sma150[i] - 1) * 100;
+    const raw = [];
+    for (let i = PIVOT; i < n - PIVOT; i++) {
+      let mx = -Infinity, mn = Infinity, nMx = 0, nMn = 0;
+      for (let j = i - PIVOT; j <= i + PIVOT; j++) {
+        if (P[j] > mx) mx = P[j];
+        if (P[j] < mn) mn = P[j];
       }
-      if (turns.length === 0 && k === 0) bound = r.start; // cut off by the data start
-      else { turns.push({ k: r.side === 1 ? "T" : "P", i: k, date: m.dates[k] }); bound = k; }
-      side = r.side;
+      for (let j = i - PIVOT; j <= i + PIVOT; j++) {
+        if (P[j] === mx) nMx++;
+        if (P[j] === mn) nMn++;
+      }
+      if (P[i] === mx && P[i] > P[i - PIVOT] && P[i] > P[i + PIVOT] && nMx === 1)
+        raw.push({ k: "P", i, date: m.dates[i] });
+      else if (P[i] === mn && P[i] < P[i - PIVOT] && P[i] < P[i + PIVOT] && nMn === 1)
+        raw.push({ k: "T", i, date: m.dates[i] });
+    }
+    const turns = [];
+    raw.forEach((t) => {
+      const last = turns[turns.length - 1];
+      if (!last || last.k !== t.k) turns.push(t);
+      else if (t.k === "P" ? P[t.i] >= P[last.i] : P[t.i] <= P[last.i]) turns[turns.length - 1] = t;
     });
     return turns;
   }
@@ -553,16 +566,19 @@
     const full = data.markets.find((z) => z.id === m.id) || m;
     const vis = new Set(m.dates);
     const g = el("g", { class: "turns", "pointer-events": "none" }, svg);
+    const W = (svg.viewBox.baseVal && svg.viewBox.baseVal.width) || svg.clientWidth || 0;
+    let lastLabX = -999;
     cycleTurns(full, lastStockDate()).forEach((t) => {
       if (!vis.has(t.date)) return;
-      const xx = x(toT(t.date)).toFixed(1), peak = t.k === "P";
-      el("line", { x1: xx, x2: xx, y1: y1, y2: y2, class: peak ? "turn-hi" : "turn-lo" }, g);
-      const W = (svg.viewBox.baseVal && svg.viewBox.baseVal.width) || svg.clientWidth || 0;
-      // Keep the label out from under the top-right pill + trend
-      let lx = +xx, ly = y1 + 9, anchor = "middle";
+      const xx = x(toT(t.date)), peak = t.k === "P";
+      el("line", { x1: xx.toFixed(1), x2: xx.toFixed(1), y1: y1, y2: y2, class: peak ? "turn-hi" : "turn-lo" }, g);
+      // Keep the label out from under the top-right pill + trend; skip if it would overlap the previous one
+      let lx = xx, ly = y1 + 9, anchor = "middle";
       if (lx > W - 200) { lx = W - 200; anchor = "end"; }
       else if (lx < 40) anchor = "start";
       else if (lx > W - 40) anchor = "end";
+      if (Math.abs(lx - lastLabX) < 36) return;
+      lastLabX = lx;
       const lab = el("text", { x: lx.toFixed(1), y: ly, "text-anchor": anchor, class: "turn-mark " + (peak ? "hi" : "lo") }, g);
       lab.textContent = fmtNum(full.close[t.i], full.decimals, full.unit, full.prefix);
     });
@@ -586,8 +602,9 @@
       return ((ev.clientX - r.left) / r.width) * W;
     };
     const showPin = () => {
-      if (!PIN) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
-      const t = toT(PIN);
+      const d = PINS[m.id];
+      if (!d) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
+      const t = toT(d);
       if (t < ts[0] || t > ts[ts.length - 1]) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
       const xx = x(t);
       pin.setAttribute("x1", xx); pin.setAttribute("x2", xx); pin.setAttribute("visibility", "visible");
@@ -596,7 +613,6 @@
       pinLab.setAttribute("x", Math.min(Math.max(xx, edge), W - edge));
       pinLab.setAttribute("visibility", "visible");
     };
-    pinSyncs.push(showPin);
     showPin();
     const showHover = (ev) => {
       const i = atPx(evX(ev)), xx = xs[i];
@@ -610,18 +626,26 @@
     };
     let hideTimer = null;
     const hideHover = () => { hover.setAttribute("visibility", "hidden"); tip.hidden = true; };
-    svg.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") showHover(ev); });
+    // Root cause (live v1.17): drawChart/addGuides is also called on the same <svg> when a panel is
+    // expanded (or Expand all), and it added a new pointerdown/move/leave listener each time without
+    // removing the old one. A later click then toggled the pin twice (on, then immediately off), so
+    // only the hover dash was visible — and that disappears when the mouse moves. Abort prior listeners.
+    if (svg._fmGuides) svg._fmGuides.abort();
+    const ac = new AbortController();
+    svg._fmGuides = ac;
+    const on = { signal: ac.signal };
+    svg.addEventListener("pointermove", (ev) => { if (ev.pointerType === "mouse") { showHover(ev); showPin(); } }, on);
     svg.addEventListener("pointerdown", (ev) => {
       if (ev.button && ev.button !== 0) return;
       const d = dates[atPx(evX(ev))];
-      PIN = PIN === d ? "" : d;
-      store.set(LS_PIN, PIN);
-      syncPins();
+      if (PINS[m.id] === d) delete PINS[m.id]; else PINS[m.id] = d;
+      savePins();
+      showPin();
       showHover(ev);
       clearTimeout(hideTimer);
       if (ev.pointerType !== "mouse") hideTimer = setTimeout(hideHover, 3500);
-    });
-    svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hideHover(); });
+    }, on);
+    svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") hideHover(); }, on);
   }
   function quantile(arr, p) { // linear interpolation between order statistics (inclusive)
     const a = [...arr].sort((x, y) => x - y), k = (a.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
@@ -669,10 +693,10 @@
         `<td class="num">${s.lo}–${s.hi}d</td>` +
         `<td>${statusCell(s)}${tags}</td></tr>`;
     }).join("");
-    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between 150 SMA crosses</span></div>
+    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· % from 150 SMA reversals</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>
       <th class="num">% from SMA</th><th class="num">Usual length</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="sw-note">A cycle changes only after price crosses the 150 SMA and holds 21 trading days. Usual length is the middle half of past cycles (last 3 years), not a forecast.</div>`;
+      <div class="sw-note">Turns are every 5-bar reversal of % from the 150 SMA (no size threshold). Usual length is the middle half of past swings (last 3 years), not a forecast.</div>`;
     box.hidden = false;
     swingCacheFor = data;
   }
