@@ -85,11 +85,11 @@ button:disabled{opacity:.6;cursor:progress}
 .pct-guide,.hover-guide{stroke:rgba(235,240,255,.7);stroke-width:1.2;stroke-dasharray:3 3}
 .pin-guide{stroke:#e8edff;stroke-width:1.7}
 .pin-label{font-size:10px;fill:#e8edff;font-weight:600;paint-order:stroke;stroke:#0b1226;stroke-width:3px;stroke-linejoin:round}
-.turn-hi{stroke:rgba(255,77,106,.4);stroke-width:1}
-.turn-lo{stroke:rgba(46,230,160,.4);stroke-width:1}
+.turn-hi{stroke:rgba(46,230,160,.4);stroke-width:1}
+.turn-lo{stroke:rgba(255,77,106,.4);stroke-width:1}
 .turn-mark{font-size:9px;font-weight:700;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#0b1226;stroke-width:3px;stroke-linejoin:round}
-.turn-mark.hi{fill:rgba(255,77,106,.8)}
-.turn-mark.lo{fill:rgba(46,230,160,.8)}
+.turn-mark.hi{fill:rgba(46,230,160,.8)}
+.turn-mark.lo{fill:rgba(255,77,106,.8)}
 .chart svg{touch-action:pan-y}
 .tip{position:absolute;z-index:5;pointer-events:none;display:flex;gap:8px;align-items:baseline;white-space:nowrap;font-size:12px;
   padding:5px 9px;border-radius:8px;background:rgba(11,18,38,.92);border:1px solid #2a3966;color:var(--muted);box-shadow:0 4px 14px rgba(0,0,0,.4)}
@@ -218,7 +218,7 @@ body.all-collapsed .axis-row{visibility:hidden;height:0;overflow:hidden;margin:0
 .pct-neg,.sw-table td.pct-neg{color:var(--red)}
 
 .k-hi,.k-lo{width:2px!important;height:12px!important;border-radius:1px}
-.k-hi{background:rgba(255,77,106,.85)}
-.k-lo{background:rgba(46,230,160,.85)}
+.k-hi{background:rgba(46,230,160,.85)}
+.k-lo{background:rgba(255,77,106,.85)}
 .k-pin{width:2px!important;height:12px!important;border-radius:1px;background:#e8edff}
 .k-hover{width:10px!important;height:0!important;border-top:2px dashed rgba(235,240,255,.7);background:transparent!important;box-shadow:none!important}

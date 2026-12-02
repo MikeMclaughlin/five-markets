@@ -51,7 +51,7 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - Cycles change only when the close crosses the 150-day SMA and stays on the new side for at least 21 trading days
   (same rule for all six markets; shorter crosses are ignored). A confirmed cross up marks the cycle LOW (lowest
   close since the previous confirmed turn); a confirmed cross down marks the cycle HIGH. Each is a vertical bar
-  on every chart (subtle red for highs, subtle green for lows), labeled with the close at that turn
+  on every chart (subtle green for highs, subtle red for lows; v1.18), labeled with the close at that turn
   (liquidity in $T, 10-year yield as %). The Swing report uses the same turns: swing, since, age, usual
   length (middle half of past cycles over the 3-year data), status and the Few-swings tag. For the first confirmed
   cross the prior phase starts at the data start; its extreme counts unless it is the very first bar.
@@ -186,4 +186,4 @@ python3 scripts/fetch_markets.py   # writes data/markets.json
 python3 -m http.server 8000        # open http://localhost:8000
 ```
 
-v1.17
+v1.18
