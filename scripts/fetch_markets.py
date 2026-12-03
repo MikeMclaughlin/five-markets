@@ -279,64 +279,101 @@ def place_liquidity(liq, axis):
 
 
 
-# ---------- SOFR − EFFR spread (v1.19) ----------
-# Official daily SOFR and effective federal funds rate from FRED, in percent.
-# The panel plots (SOFR − EFFR) in basis points. A widening positive spread is a
-# funding-stress signal (SOFR trading above the funds rate). No 150 SMA and no
-# cycle bars — this is a spread around 0, not a price. Placed on the shared
-# trading-day axis after Global Liquidity; a FRED failure keeps the previous series.
+# ---------- SOFR (v1.20) ----------
+# A standard chart: the daily Secured Overnight Financing Rate (%) from FRED with its 150-day SMA, plus the NY Fed's
+# daily SOFR transaction volume ($ billions) as the volume strip. Only real print dates are kept (no forward-fill),
+# restricted to the shared trading-day axis. Keeps last good data if FRED fails; keeps last good volume if the NY Fed fails.
 SOFR_META = {
-    "id": "sofr", "name": "SOFR − EFFR", "symbol": "FRED",
-    "subtitle": "Overnight funding spread (SOFR minus effective fed funds), basis points",
-    "decimals": 1, "unit": " bp", "spread": True,
+    "id": "sofr", "name": "SOFR", "symbol": "FRED",
+    "subtitle": "Secured Overnight Financing Rate, %",
+    "decimals": 2, "unit": "%",
 }
-
-def build_sofr_spread(start_date, end_date):
-    """Daily SOFR, EFFR and spread in basis points, on dates both series printed."""
-    since = (datetime.strptime(start_date, "%Y-%m-%d") - timedelta(days=40)).strftime("%Y-%m-%d")
-    sofr_pts = fetch_fred("SOFR", since)
-    effr_pts = fetch_fred("EFFR", since)
-    sofr = dict(sofr_pts)
-    effr = dict(effr_pts)
-    dates = [d for d in sorted(set(sofr) & set(effr)) if start_date <= d <= end_date]
-    if len(dates) < 20:
-        raise RuntimeError(f"sofr-effr: not enough overlapping prints ({len(dates)})")
-    close = [round((sofr[d] - effr[d]) * 100, 2) for d in dates]  # percent * 100 = bp
-    sofr_v = [round(sofr[d], 4) for d in dates]
-    effr_v = [round(effr[d], 4) for d in dates]
-    return {**SOFR_META, "dates": dates, "close": close, "sofr": sofr_v, "effr": effr_v,
-            "volume": None, "source": "FRED: SOFR, EFFR",
-            "sourceNote": "Source: FRED · SOFR − EFFR, official daily rates, basis points",
-            "latestObs": {"SOFR": sofr_pts[-1][0], "EFFR": effr_pts[-1][0]}}
+NYFED_SOFR = "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate={a}&endDate={b}"
 
 
-def place_sofr_spread(series, axis):
-    """Keep prints that fall on the shared trading-day axis. No forward-fill: a missing
-    official rate should not look like a new day's print. lastDate is the last actual print."""
-    by = {d: (c, so, ef) for d, c, so, ef in zip(series["dates"], series["close"], series["sofr"], series["effr"])}
-    out_d, out_c, out_so, out_ef = [], [], [], []
-    for d in axis:
-        row = by.get(d)
-        if not row:
-            continue
-        out_d.append(d); out_c.append(row[0]); out_so.append(row[1]); out_ef.append(row[2])
-    if len(out_d) < 10:
-        raise RuntimeError("sofr-effr: too few prints on the shared axis")
-    last, look = out_c[-1], out_c[max(0, len(out_c) - 1 - SLOPE_LOOKBACK)]
-    delta = last - look
-    if delta > 0.5:
-        slope = "widening"
-    elif delta < -0.5:
-        slope = "narrowing"
-    else:
-        slope = "steady"
-    # Card tone: positive spread = funding stress (red / below-style), negative = ease (green).
-    series = dict(series, dates=out_d, close=out_c, sofr=out_so, effr=out_ef)
-    series.update(last=last, lastDate=out_d[-1], lastSofr=out_so[-1], lastEffr=out_ef[-1],
-                  smaLast=None, sma150=None, above=last <= 0, smaSlope=slope,
-                  trend="stress" if last > 0 else "ease" if last < 0 else "flat",
-                  pctFromSma=None)
-    return series
+def fetch_nyfed_sofr(start, end):
+    last_err = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(NYFED_SOFR.format(a=start, b=end),
+                                         headers={"User-Agent": "five-markets/1.19 (github.com/MikeMclaughlin/five-markets)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                rows = json.load(r)["refRates"]
+            vol = {x["effectiveDate"]: float(x["volumeInBillions"]) for x in rows
+                   if x.get("volumeInBillions") is not None}
+            if len(vol) < 10:
+                raise RuntimeError("too few observations")
+            return vol
+        except Exception as e:  # noqa
+            last_err = e
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"NY Fed SOFR volume: {last_err}")
+
+
+def build_sofr(start_date, end_date, old_volume=None):
+    d0 = datetime.strptime(start_date, "%Y-%m-%d")
+    since = (d0 - timedelta(days=SMA_N * 7 // 5 + 60)).strftime("%Y-%m-%d")  # SMA warm-up
+    pts = [(d, v) for d, v in fetch_fred("SOFR", since) if d <= end_date]
+    dates, vals = [d for d, _ in pts], [v for _, v in pts]
+    if len(vals) < SMA_N + 50:
+        raise RuntimeError(f"sofr: not enough history ({len(vals)})")
+    sma = [None] * len(vals)
+    run = sum(vals[:SMA_N]); sma[SMA_N - 1] = run / SMA_N
+    for i in range(SMA_N, len(vals)):
+        run += vals[i] - vals[i - SMA_N]; sma[i] = run / SMA_N
+    # volume strip (dollars) on the same print dates
+    volume = None
+    try:
+        vb = fetch_nyfed_sofr(since, end_date)
+        dv = [vb[d] * 1e9 if d in vb else None for d in dates]
+        axis_ok = [d in vb for d in dates]
+        i0v = next(i for i, d in enumerate(dates) if d >= start_date)
+        vd, vv, up, avg = [], [], [], []
+        for i in range(i0v, len(dates)):
+            if not axis_ok[i]:
+                continue
+            win = [x for x in dv[max(0, i - DV_AVG_N + 1):i + 1] if x]
+            vd.append(dates[i]); vv.append(round(dv[i]))
+            up.append(1 if i > 0 and vals[i] >= vals[i - 1] else 0)
+            avg.append(round(sum(win) / len(win)) if win else None)
+        volume = {"symbol": "SOFR", "kind": "rate", "multiplier": 1, "note": "NY Fed SOFR transaction volume",
+                  "dates": vd, "dv": vv, "up": up, "avg50": avg, "last": vv[-1], "lastDate": vd[-1],
+                  "skipped": [], "partial": False}
+        print("ok NY Fed SOFR volume", vd[-1], round(vv[-1] / 1e9), "B")
+    except Exception as e:
+        print("FAIL NY Fed SOFR volume", e, file=sys.stderr)
+        volume = old_volume
+    i0 = max(next(i for i, d in enumerate(dates) if d >= start_date), SMA_N - 1)
+    return {**SOFR_META, "dates": dates[i0:], "close": [round(v, 4) for v in vals[i0:]],
+            "sma150": [round(v, 4) for v in sma[i0:]], "volume": volume,
+            "source": "FRED: SOFR; NY Fed: SOFR volume", "latestObs": {"SOFR": dates[-1]}}
+
+
+def place_sofr(series, axis):
+    """Keep only print dates that are on the shared axis and recompute the summary fields.
+    Also used for last-good data when FRED fails."""
+    ax = set(axis)
+    keep = [i for i, d in enumerate(series["dates"]) if d in ax]
+    if len(keep) < SLOPE_LOOKBACK + 2:
+        raise RuntimeError("sofr: too few prints on the shared axis")
+    d = [series["dates"][i] for i in keep]
+    c = [series["close"][i] for i in keep]
+    sm = [series["sma150"][i] for i in keep]
+    out = dict(series, dates=d, close=c, sma150=sm)
+    v = series.get("volume")
+    if v:
+        k = [i for i, x in enumerate(v["dates"]) if x in ax]
+        v = dict(v, dates=[v["dates"][i] for i in k], dv=[v["dv"][i] for i in k],
+                 up=[v["up"][i] for i in k], avg50=[v["avg50"][i] for i in k])
+        v.update(last=v["dv"][-1], lastDate=v["dates"][-1])
+        out["volume"] = v
+    last, last_sma, prev_sma = c[-1], sm[-1], sm[-1 - SLOPE_LOOKBACK]
+    above, up = last > last_sma, last_sma > prev_sma
+    out.update(last=last, lastDate=d[-1], smaLast=last_sma,
+               pctFromSma=round((last / last_sma - 1) * 100, 2), above=above,
+               smaSlope="up" if up else "down",
+               trend="bullish" if (above and up) else "bearish" if (not above and not up) else "mixed")
+    return out
 
 
 def align(markets):
@@ -391,19 +428,19 @@ def main():
         liq = old.get(LIQ["id"])
     if liq:
         out["markets"].append(place_liquidity(liq, axis))
-    # SOFR − EFFR spread: not part of align(); placed on the shared axis. Keeps last good data if FRED fails.
+    # SOFR: not part of align(); placed on the shared axis. Keeps last good data if FRED fails.
+    prev = old.get(SOFR_META["id"])
+    if prev and (prev.get("spread") or "sma150" not in prev):
+        prev = None  # an older SOFR − EFFR spread entry is not a rate chart; ignore it
     try:
-        sofr = build_sofr_spread(axis[0], axis[-1])
-        placed = place_sofr_spread(sofr, axis)
-        print("ok FRED SOFR-EFFR", placed["lastDate"], placed["last"], "bp",
-              "SOFR", placed["lastSofr"], "EFFR", placed["lastEffr"])
+        placed = place_sofr(build_sofr(axis[0], axis[-1], prev and prev.get("volume")), axis)
+        print("ok FRED SOFR", placed["lastDate"], placed["last"], "%")
         out["markets"].append(placed)
     except Exception as e:
-        print("FAIL FRED SOFR-EFFR", e, file=sys.stderr)
-        prev = old.get(SOFR_META["id"])
+        print("FAIL FRED SOFR", e, file=sys.stderr)
         if prev:
             try:
-                out["markets"].append(place_sofr_spread(prev, axis))
+                out["markets"].append(place_sofr(prev, axis))
             except Exception:
                 out["markets"].append(prev)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)

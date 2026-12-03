@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data/markets.json";
   const LS_ON = "fm.autoUpdate", LS_PERIOD = "fm.period", LS_CUSTOM = "fm.customMinutes", LS_VIEW = "fm.view";
-  let VIEW = "price", lastMs = null, lastDom = null;
+  let VIEW = "pct", lastMs = null, lastDom = null;
   // Settings store (v1.12.1): stable keys (never tied to build/version), every access guarded, and an
   // in-memory copy so the page keeps working (and remembers within the visit) if storage is blocked or full.
   const store = (() => {
@@ -17,21 +17,27 @@
   const LS_COLLAPSED = "fm.collapsed";
   const collapsed = new Set();
   try { (JSON.parse(store.get(LS_COLLAPSED) || "[]") || []).forEach((id) => typeof id === "string" && collapsed.add(id)); } catch (_) {}
-  if (store.get(LS_VIEW) === "pct") VIEW = "pct";
+  if (store.get(LS_VIEW) === "price") VIEW = "price";
   // chart duration (v1.14): months shown, cut from the 3-year data on the client; SMA stays full-history
   const LS_RANGE = "fm.range", RANGES = [6, 12, 18, 24, 30, 36];
   let RANGE = 36;
   { const r = parseInt(store.get(LS_RANGE), 10); if (RANGES.includes(r)) RANGE = r; }
-  // Per-panel pin (v1.18): { [marketId]: "YYYY-MM-DD" }. A click pins only that chart.
-  // The old v1.17 value was a single date string (global pin); that format is ignored.
+  // Pins: { [marketId]: ["YYYY-MM-DD", ...] }. Each click adds a bar on that chart only; clicking an existing bar removes it.
+  // v1.18 stored one date per chart ({ id: "YYYY-MM-DD" }); those values are migrated to one-item lists.
   const LS_PIN = "fm.pin";
   let PINS = {};
   try {
     const raw = store.get(LS_PIN);
     const j = raw ? JSON.parse(raw) : null;
+    let migrated = false;
     if (j && typeof j === "object" && !Array.isArray(j)) {
-      Object.keys(j).forEach((id) => { if (/^\d{4}-\d{2}-\d{2}$/.test(j[id])) PINS[id] = j[id]; });
+      Object.keys(j).forEach((id) => {
+        if (!Array.isArray(j[id])) migrated = true;
+        const arr = (Array.isArray(j[id]) ? j[id] : [j[id]]).filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d));
+        if (arr.length) PINS[id] = [...new Set(arr)].sort();
+      });
     }
+    if (migrated) store.set(LS_PIN, JSON.stringify(PINS));
   } catch (_) {}
   function savePins() { store.set(LS_PIN, JSON.stringify(PINS)); }
   function sliceSeries(m, cutoff) {
@@ -39,11 +45,7 @@
     const cut = (o, keys) => { const i = o.dates.findIndex((d) => d >= cutoff); if (i <= 0) return o;
       const c = { ...o }; keys.forEach((k) => { c[k] = o[k].slice(i); }); return c; };
     if (i0 <= 0 && !(m.volume && m.volume.dates && m.volume.dates[0] < cutoff)) return m;
-    const keys = ["dates", "close"];
-    if (m.sma150) keys.push("sma150");
-    if (m.sofr) keys.push("sofr");
-    if (m.effr) keys.push("effr");
-    const c = cut(m, keys);
+    const c = cut(m, ["dates", "close", "sma150"]);
     if (m.volume && m.volume.dates) c.volume = cut(m.volume, ["dates", "dv", "up", "avg50"]);
     return c;
   }
@@ -54,7 +56,7 @@
     const cutoff = d.toISOString().slice(0, 10);
     return ms.map((m) => sliceSeries(m, cutoff));
   }
-  const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold", "liquidity", "sofr"]; // liquidity and the SOFR−EFFR spread are not in the Outlook score
+  const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold", "liquidity", "sofr"]; // liquidity and SOFR are not in the Outlook score
   const PLACEHOLDER = [
     ["Stocks", "S&P 500 Equal Weight"], ["QQQ", "Invesco QQQ (Nasdaq-100)"], ["10-Year Yield", "US Treasury yield"],
     ["Bonds", "30-Year Treasury bond futures"], ["US Dollar", "Dollar index"], ["Gold", "Gold futures"]];
@@ -77,7 +79,6 @@
     const n = unit === "%" || Math.abs(v) <= 100 ? d : 0;
     return (prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n }) + (unit || "");
   };
-  const fmtBp = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " bp";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const toT = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
 
@@ -156,95 +157,6 @@
     return out;
   }
 
-  function drawSpread(svg, m, dom, x, W, H, top, bot, STRIP) {
-    // SOFR − EFFR in basis points. Always include 0 in the scale; no SMA, no cycle bars.
-    const vals = m.close;
-    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
-    const pad = (hi - lo) * 0.10 || 1; lo -= pad; hi += pad;
-    const y = (v) => top + (1 - (v - lo) / (hi - lo)) * (H - top - bot);
-    const g = el("g", { class: "grid" }, svg);
-    monthTicks(dom, W).forEach((t) => el("line", { x1: x(t), x2: x(t), y1: 0, y2: H }, g));
-    const y0 = y(0);
-    const ts = m.dates.map(toT);
-    const pts = ts.map((t, i) => [x(t), y(m.close[i]), m.close[i]]);
-    // No glow/blur: Mike didn't ask for one, and the thin daily spread line looked neon with the price-line halo.
-    // Split the path at 0 so positive (funding stress) is red and negative (easy funding) is green.
-    const segs = { pos: [], neg: [] };
-    const areas = { pos: [], neg: [] };
-    const pushPt = (bucket, px, py, v) => {
-      const arr = segs[bucket];
-      if (!arr.length || arr[arr.length - 1].done) arr.push({ pts: [[px, py]], done: false });
-      else arr[arr.length - 1].pts.push([px, py]);
-    };
-    const endSeg = (bucket) => { const arr = segs[bucket]; if (arr.length && !arr[arr.length - 1].done) arr[arr.length - 1].done = true; };
-    const cross = (x1, y1, v1, x2, y2, v2) => {
-      const t = v1 / (v1 - v2);
-      return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
-    };
-    for (let i = 0; i < pts.length; i++) {
-      const [px, py, v] = pts[i];
-      const side = v > 0 ? "pos" : v < 0 ? "neg" : null;
-      if (i > 0) {
-        const [qx, qy, u] = pts[i - 1];
-        if ((u > 0 && v < 0) || (u < 0 && v > 0)) {
-          const [zx, zy] = cross(qx, qy, u, px, py, v);
-          const from = u > 0 ? "pos" : "neg";
-          pushPt(from, zx, zy, 0); endSeg("pos"); endSeg("neg");
-          const to = v > 0 ? "pos" : "neg";
-          if (to) pushPt(to, zx, zy, 0);
-        } else if (u === 0 && side) {
-          endSeg("pos"); endSeg("neg");
-        } else if (v === 0) {
-          const from = u > 0 ? "pos" : u < 0 ? "neg" : null;
-          if (from) { pushPt(from, px, py, 0); endSeg("pos"); endSeg("neg"); }
-        }
-      }
-      if (side) pushPt(side, px, py, v);
-      else { endSeg("pos"); endSeg("neg"); }
-    }
-    const areaPath = (sp) => {
-      const a = sp.pts;
-      if (a.length < 2) return "";
-      return "M" + a[0][0].toFixed(1) + "," + y0.toFixed(1) +
-        " L" + a.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L") +
-        " L" + a[a.length - 1][0].toFixed(1) + "," + y0.toFixed(1) + " Z";
-    };
-    const linePath = (sp) => "M" + sp.pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
-    ["pos", "neg"].forEach((k) => {
-      segs[k].forEach((sp) => {
-        if (sp.pts.length < 2) return;
-        const ad = areaPath(sp);
-        if (ad) el("path", { d: ad, class: k === "pos" ? "spread-fill-stress" : "spread-fill-ease" }, svg);
-      });
-    });
-    el("line", { x1: 0, x2: W, y1: y0, y2: y0, class: "zero-line" }, svg);
-    const zl = el("text", { x: 3, y: y0 + (y0 > H - bot - 14 ? -5 : 13), class: "zero-label" }, svg);
-    zl.textContent = "0 bp";
-    ["pos", "neg"].forEach((k) => {
-      const color = k === "pos" ? COLORS.bearish : COLORS.bullish;
-      segs[k].forEach((sp) => {
-        if (sp.pts.length < 2) return;
-        const d = linePath(sp);
-        el("path", { d, fill: "none", stroke: color, "stroke-width": 1.8, "stroke-linejoin": "round" }, svg);
-      });
-    });
-    const lastP = pts[pts.length - 1];
-    const lastC = lastP[2] > 0 ? COLORS.bearish : lastP[2] < 0 ? COLORS.bullish : COLORS.mixed;
-    el("circle", { cx: lastP[0], cy: lastP[1], r: 3.5, fill: lastC }, svg);
-    const lab = el("text", {
-      x: (lastP[0] - 8).toFixed(1), y: (lastP[1] + (lastP[2] >= 0 ? -8 : 14)).toFixed(1),
-      "text-anchor": "end", class: "spread-last " + (lastP[2] > 0 ? "stress" : lastP[2] < 0 ? "ease" : "flat"),
-    }, svg);
-    lab.textContent = fmtBp(m.close[m.close.length - 1]);
-    drawVolume(svg, null, x, H - STRIP, STRIP, W, dom.N, srcNote(m));
-    addGuides(svg, m, x, ts, m.dates, W, H, 2, H - 2, (i) => {
-      const v = m.close[i];
-      const so = m.sofr ? m.sofr[i] : null, ef = m.effr ? m.effr[i] : null;
-      return `<span>${esc(dateLbl(ts[i]))}</span><b class="${v > 0 ? "down" : v < 0 ? "up" : ""}">${fmtBp(v)}</b>` +
-        (so != null && ef != null ? `<span>SOFR ${so.toFixed(2)}% · EFFR ${ef.toFixed(2)}%</span>` : "");
-    });
-  }
-
   function drawChart(svg, m, dom) {
     const W = Math.max(svg.clientWidth || svg.parentNode.clientWidth, 120);
     const H = Math.max(svg.clientHeight, 110);
@@ -253,10 +165,6 @@
     const top = window.matchMedia("(max-width:760px)").matches ? 10 : 50;
     const STRIP = Math.round(Math.min(64, Math.max(46, H * 0.27))), GAP = 14;
     const bot = STRIP + GAP;
-    if (m.spread) {
-      const x = xScale(dom, W);
-      return drawSpread(svg, m, dom, x, W, H, top, bot, STRIP);
-    }
     const vals = m.close.concat(m.sma150);
     let lo = Math.min(...vals), hi = Math.max(...vals);
     const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
@@ -354,7 +262,6 @@
   }
   // Global Liquidity (v1.17) has no volume; its strip names the FRED source and the latest weekly/monthly prints.
   function srcNote(m) {
-    if (m.sourceNote) return m.sourceNote;
     const o = m.latestObs; if (!o) return "";
     const md = (iso) => iso ? new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "?";
     return `Source: FRED · WALCL − WTREGEN − RRPONTSYD + ECBASSETSW × DEXUSEU + JPNASSETS ÷ DEXJPUS · updates weekly ` +
@@ -423,31 +330,9 @@
       const card = document.createElement("article");
       card.className = "card " + (m.above ? "p-above" : "p-below") + (collapsed.has(m.id) ? " collapsed" : "");
       card.dataset.id = m.id;
-      let cardBody;
-      if (m.spread) {
-        const stress = m.last > 0, pillCls = stress ? "down" : "up";
-        const pillTxt = stress ? "Funding stress" : m.last < 0 ? "Easy funding" : "At 0 bp";
-        const tone = m.trend === "stress" ? "bearish" : m.trend === "ease" ? "bullish" : "mixed";
-        card.className = "card " + (stress ? "p-below" : "p-above") + (collapsed.has(m.id) ? " collapsed" : "");
-        cardBody = `
-        <div class="info">
-          <div class="head" role="button" tabindex="0" aria-expanded="${!collapsed.has(m.id)}" aria-controls="chart-${m.id}" data-panel="${m.id}"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="name">${esc(m.name)}</span>
-            <span class="pill mini ${pillCls}">${pillTxt}<span class="pct">${fmtBp(m.last)}</span></span></div>
-          <div class="sub">${esc(m.subtitle)} · ${esc(m.symbol)}</div>
-          ${laggers[m.id] ? `<span class="lag">Last bar ${esc(laggers[m.id])} · lags other markets</span>` : ""}
-          <div class="vals"><span>Last</span><b>${fmtBp(m.last)}</b>
-            <span>SOFR</span><b>${m.lastSofr != null ? m.lastSofr.toFixed(2) + "%" : "—"}</b>
-            <span>EFFR</span><b>${m.lastEffr != null ? m.lastEffr.toFixed(2) + "%" : "—"}</b></div>
-        </div>
-        <div class="chart" id="chart-${m.id}">
-          <span class="pill ${pillCls}">${pillTxt}<span class="pct">${fmtBp(m.last)}</span></span>
-          <span class="trend ${tone}">${esc(m.trend)} · ${esc(m.smaSlope)}</span>
-          <svg role="img" aria-label="${esc(m.name)} daily spread in basis points"></svg>
-        </div>`;
-      } else {
-        const pv = (m.last / m.smaLast - 1) * 100;
-        const pct = (pv >= 0 ? "+" : "−") + Math.abs(pv).toFixed(1) + "%";
-        cardBody = `
+      const pv = (m.last / m.smaLast - 1) * 100;
+      const pct = (pv >= 0 ? "+" : "−") + Math.abs(pv).toFixed(1) + "%";
+      card.innerHTML = `
         <div class="info">
           <div class="head" role="button" tabindex="0" aria-expanded="${!collapsed.has(m.id)}" aria-controls="chart-${m.id}" data-panel="${m.id}"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="name">${esc(m.name)}</span>
             <span class="pill mini ${m.above ? "up" : "down"}">${m.above ? "Above" : "Below"} 150 SMA<span class="pct">${pct}</span></span></div>
@@ -461,8 +346,6 @@
           <span class="trend ${m.trend}">${m.trend} · SMA ${m.smaSlope}</span>
           <svg role="img" aria-label="${esc(m.name)} daily close and 150-day SMA"></svg>
         </div>`;
-      }
-      card.innerHTML = cardBody;
       frag.appendChild(card);
     });
     panelsEl.replaceChildren(frag);
@@ -635,7 +518,7 @@
       `<span class="chip ${c.pts > 0 ? "pos" : c.pts < 0 ? "neg" : "zero"}">${c.label} <span class="st">${c.id === "tnx" && c.trend !== "mixed" ? (c.trend === "bullish" ? "rising" : "falling") : c.trend}</span> <b>${fmtScore(c.pts)}</b></span>`).join("");
   }
 
-  // ---------- swing report (v1.15–v1.16: age vs usual length; v1.18: cycles = 10-trading-day 150 SMA crosses) ----------
+  // ---------- swing report (v1.15–v1.16: age vs usual length; v1.20: cycles = turns in % from 150 SMA) ----------
   // Uses cycleTurns() over the full history in markets.json (not the display range). Lengths are trading days (bars).
   function dateLbl(t) {
     return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -644,37 +527,33 @@
     const st = data && data.markets.find((z) => z.id === "stocks");
     return st ? st.dates[st.dates.length - 1] : "";
   }
-  // Cycle turns (v1.18): the cycle changes only when the close crosses the 150-day SMA and stays on the
-  // new side for at least HOLD consecutive trading days (10; was 21 in v1.17). Shorter crosses are ignored.
-  // On a confirmed cross up the cycle LOW is the lowest close since the previous confirmed turn; on a
-  // confirmed cross down the cycle HIGH is the highest close since then. For the first confirmed cross the
-  // phase before it starts at the data start; its extreme counts unless it is the very first bar (then the
-  // real extreme lies before the data and no turn is recorded). Same rule for all markets.
-  const HOLD = 10;
+  // Cycle turns (v1.20): a HIGH is a peak in the % from 150 SMA line and a LOW is a trough, confirmed once % from SMA has
+  // reversed from that extreme by TURN_K x the chart's own typical deviation (RMS of its % from SMA over the full
+  // history in markets.json, so the threshold does not change with the duration selector). Same rule for all charts.
+  // An extreme on the very first bar is not marked (the real extreme lies before the data).
+  const TURN_K = 1.0;
+  function turnThreshold(m, cut) {
+    let n = m.dates.length;
+    while (n > 0 && m.dates[n - 1] > cut) n--;
+    let ss = 0;
+    for (let i = 0; i < n; i++) { const v = (m.close[i] / m.sma150[i] - 1) * 100; ss += v * v; }
+    return n ? TURN_K * Math.sqrt(ss / n) : 0;
+  }
   function cycleTurns(m, cut) {
     let n = m.dates.length;
     while (n > 0 && m.dates[n - 1] > cut) n--; // trailing partial-day bar after the latest Stocks bar
     if (n < 2) return [];
-    const runs = []; // consecutive bars on the same side of the SMA
+    const P = [];
+    for (let i = 0; i < n; i++) P.push((m.close[i] / m.sma150[i] - 1) * 100);
+    const th = turnThreshold(m, cut), turns = [];
+    let dir = 0, hi = P[0], lo = P[0], hiI = 0, loI = 0;
     for (let i = 0; i < n; i++) {
-      const side = m.close[i] >= m.sma150[i] ? 1 : -1;
-      const r = runs[runs.length - 1];
-      if (r && r.side === side) r.end = i; else runs.push({ side, start: i, end: i });
+      const v = P[i];
+      if (dir >= 0 && v > hi) { hi = v; hiI = i; }
+      if (dir <= 0 && v < lo) { lo = v; loI = i; }
+      if (dir >= 0 && hi - v >= th) { if (hiI > 0) turns.push({ k: "P", i: hiI, date: m.dates[hiI] }); dir = -1; lo = v; loI = i; }
+      else if (dir <= 0 && v - lo >= th) { if (loI > 0) turns.push({ k: "T", i: loI, date: m.dates[loI] }); dir = 1; hi = v; hiI = i; }
     }
-    const turns = []; let side = 0, bound = 0;
-    runs.forEach((r) => {
-      if (r.end - r.start + 1 < HOLD) return; // brief cross: doesn't change the cycle
-      if (side === 0) { side = r.side; return; } // starting side
-      if (r.side === side) return;
-      // confirmed cross: extreme of the phase that just ended
-      let k = bound;
-      for (let i = bound; i < r.start; i++) {
-        if (r.side === 1 ? m.close[i] < m.close[k] : m.close[i] > m.close[k]) k = i;
-      }
-      if (turns.length === 0 && k === 0) bound = r.start; // cut off by the data start
-      else { turns.push({ k: r.side === 1 ? "T" : "P", i: k, date: m.dates[k] }); bound = k; }
-      side = r.side;
-    });
     return turns;
   }
   function drawTurns(svg, m, x, y1, y2) {
@@ -683,26 +562,27 @@
     const vis = new Set(m.dates);
     const g = el("g", { class: "turns", "pointer-events": "none" }, svg);
     const W = (svg.viewBox.baseVal && svg.viewBox.baseVal.width) || svg.clientWidth || 0;
-    let lastLabX = -999;
+    let lastHiLabX = -999;
     cycleTurns(full, lastStockDate()).forEach((t) => {
       if (!vis.has(t.date)) return;
       const xx = x(toT(t.date)), peak = t.k === "P";
       el("line", { x1: xx.toFixed(1), x2: xx.toFixed(1), y1: y1, y2: y2, class: peak ? "turn-hi" : "turn-lo" }, g);
-      // Keep the label out from under the top-right pill + trend; skip if it would overlap the previous one
-      let lx = xx, ly = y1 + 9, anchor = "middle";
-      if (lx > W - 200) { lx = W - 200; anchor = "end"; }
+      // Highs stay at the top (skipped if they would overlap the previous high). Lows always show, in the lower part of the chart.
+      let lx = xx, ly = peak ? y1 + 9 : y2 - 9, anchor = "middle";
+      if (peak && lx > W - 200) { lx = W - 200; anchor = "end"; }
       else if (lx < 40) anchor = "start";
       else if (lx > W - 40) anchor = "end";
-      if (Math.abs(lx - lastLabX) < 36) return;
-      lastLabX = lx;
+      if (peak) {
+        if (Math.abs(lx - lastHiLabX) < 36) return;
+        lastHiLabX = lx;
+      }
       const lab = el("text", { x: lx.toFixed(1), y: ly, "text-anchor": anchor, class: "turn-mark " + (peak ? "hi" : "lo") }, g);
       lab.textContent = fmtNum(full.close[t.i], full.decimals, full.unit, full.prefix);
     });
   }
   function addGuides(svg, m, x, ts, dates, W, H, yTop, yBot, tipHTML) {
     const hover = el("line", { x1: 0, x2: 0, y1: yTop, y2: yBot, class: "hover-guide", visibility: "hidden", "pointer-events": "none" }, svg);
-    const pin = el("line", { x1: 0, x2: 0, y1: yTop, y2: yBot, class: "pin-guide", visibility: "hidden", "pointer-events": "none" }, svg);
-    const pinLab = el("text", { x: 0, y: 11, class: "pin-label", visibility: "hidden", "text-anchor": "middle", "pointer-events": "none" }, svg);
+    const pinsG = el("g", { class: "pins", "pointer-events": "none" }, svg);
     const wrap = svg.parentNode;
     let tip = wrap.querySelector(".tip");
     if (!tip) { tip = document.createElement("div"); tip.className = "tip"; wrap.appendChild(tip); }
@@ -718,16 +598,17 @@
       return ((ev.clientX - r.left) / r.width) * W;
     };
     const showPin = () => {
-      const d = PINS[m.id];
-      if (!d) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
-      const t = toT(d);
-      if (t < ts[0] || t > ts[ts.length - 1]) { pin.setAttribute("visibility", "hidden"); pinLab.setAttribute("visibility", "hidden"); return; }
-      const xx = x(t);
-      pin.setAttribute("x1", xx); pin.setAttribute("x2", xx); pin.setAttribute("visibility", "visible");
-      pinLab.textContent = new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-      const edge = pinLab.textContent.length * 3;
-      pinLab.setAttribute("x", Math.min(Math.max(xx, edge), W - edge));
-      pinLab.setAttribute("visibility", "visible");
+      pinsG.replaceChildren();
+      (PINS[m.id] || []).forEach((d) => {
+        const t = toT(d);
+        if (t < ts[0] || t > ts[ts.length - 1]) return;
+        const xx = x(t);
+        el("line", { x1: xx, x2: xx, y1: yTop, y2: yBot, class: "pin-guide" }, pinsG);
+        const lab = el("text", { x: 0, y: 11, class: "pin-label", "text-anchor": "middle" }, pinsG);
+        lab.textContent = new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+        const edge = lab.textContent.length * 3;
+        lab.setAttribute("x", Math.min(Math.max(xx, edge), W - edge));
+      });
     };
     showPin();
     const showHover = (ev) => {
@@ -754,7 +635,9 @@
     svg.addEventListener("pointerdown", (ev) => {
       if (ev.button && ev.button !== 0) return;
       const d = dates[atPx(evX(ev))];
-      if (PINS[m.id] === d) delete PINS[m.id]; else PINS[m.id] = d;
+      const arr = PINS[m.id] || [], k = arr.indexOf(d);
+      if (k >= 0) arr.splice(k, 1); else arr.push(d);
+      if (arr.length) PINS[m.id] = arr.sort(); else delete PINS[m.id];
       savePins();
       showPin();
       showHover(ev);
@@ -797,7 +680,7 @@
       return `Typical: day ${s.age} of a usual ${s.lo}–${s.hi}`;
     };
     const rows = ORDER.map((id) => {
-      const m = byId[id]; if (!m || m.spread) return "";
+      const m = byId[id]; if (!m) return "";
       const s = swingFor(m, lastStock);
       const name = RULES[id] ? RULES[id].label : m.name;
       if (!s) return `<tr><th scope="row">${esc(name)}</th><td colspan="6" class="muted">not enough swings yet</td></tr>`;
@@ -809,10 +692,10 @@
         `<td class="num">${s.lo}–${s.hi}d</td>` +
         `<td>${statusCell(s)}${tags}</td></tr>`;
     }).join("");
-    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between 150 SMA crosses</span></div>
+    box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between turns in % from 150 SMA</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>
       <th class="num">% from SMA</th><th class="num">Usual length</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="sw-note">A cycle changes only after price crosses the 150 SMA and holds 10 trading days. Usual length is the middle half of past cycles (last 3 years), not a forecast.</div>`;
+      <div class="sw-note">A turn is confirmed once % from the 150 SMA reverses from a peak or trough by 1.0× that chart\u2019s typical deviation. Usual length is the middle half of past cycles (last 3 years), not a forecast.</div>`;
     box.hidden = false;
     swingCacheFor = data;
   }

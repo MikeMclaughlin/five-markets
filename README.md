@@ -14,7 +14,7 @@ Live page: **https://mikemclaughlin.github.io/five-markets/**
 | US Dollar | US Dollar Index | `DX-Y.NYB` |
 | Gold | Gold futures | `GC=F` |
 | Global Liquidity | Fed − TGA − RRP + ECB + BoJ, USD trillions | FRED (see below) |
-| SOFR − EFFR | Overnight funding spread, basis points | FRED (SOFR, EFFR) |
+| SOFR | Secured Overnight Financing Rate, % | FRED (SOFR); volume: NY Fed |
 
 ## Reading it
 - **Yellow line** = 150-day SMA, computed from ~5 years of history so it covers the full visible window.
@@ -49,15 +49,14 @@ markets' trading dates), so weekends take no space and every chart, bar strip an
 - Every signed percentage is green when positive and red when negative (theme `--green` / `--red`): the panel
   Above/Below pills, the Swing report's % from SMA column, % view axis ticks and hover tooltips. Zero stays
   neutral. Prices, SMA values, day counts and the Outlook score are left alone.
-- Cycle bars (v1.18) change only when the close crosses the 150-day SMA and stays on the new side for at least
-  10 trading days (same rule for all markets; shorter crosses are ignored; v1.17 used 21 days). A confirmed
-  cross up marks the cycle LOW (lowest close since the previous confirmed turn); a confirmed cross down marks
-  the cycle HIGH. Highs are subtle green, lows subtle red, labeled with the close (liquidity in $T, 10-year
-  yield as %). The Swing report uses the same turns. A click pins a bar on that chart only (not every panel);
-  click the same date again to clear. The dashed hover bar still follows the pointer.
-- Click a chart to pin a solid vertical bar at that date on that panel only (saved as `fm.pin`, a map of market
-  id to date; click the same date again to clear, or another date to move it). The dashed hover bar still follows
-  the pointer, so both can show at once.
+- Cycle bars (v1.20) mark turns in the **% from 150 SMA** line, the same rule for
+  every chart: a HIGH is a peak in % from SMA and a LOW is a trough, confirmed once % from SMA has reversed from that
+  extreme by 1.0 × the chart's own typical deviation (RMS of its % from SMA over the full history). Highs are subtle
+  green, lows subtle red, labeled with the close (liquidity in $T, 10-year yield and SOFR as %). The Swing report
+  uses the same turns.
+- Click a chart to add a solid vertical bar at that date on that panel only; several bars per chart are allowed and
+  clicking an existing bar removes just that bar (saved as `fm.pin`, a map of market id to a list of dates; the v1.18
+  single-date value is migrated). The dashed hover bar still follows the pointer.
 
 ## Global Liquidity panel (v1.17)
 Seventh panel, drawn like the others (price line vs 150-day SMA, pill, cycle bars, pin/hover, Show range, collapsible).
@@ -79,12 +78,12 @@ FRED stalls browser-like "Mozilla/5.0" user agents, so the script sends a plain 
 It is in the Swing report but **not** in the Outlook score (the score is unchanged).
 
 
-## SOFR − EFFR spread (v1.19)
+## SOFR panel (v1.20)
 
-Daily official SOFR and effective federal funds rate from FRED, plotted as (SOFR − EFFR) in basis points
-on the Markets page after Global Liquidity. A widening positive spread is a funding-stress signal.
-The panel uses a 0 bp reference line (no 150 SMA, no cycle bars) and follows the page duration selector.
-On a FRED failure the previous series is kept.
+A standard chart after Global Liquidity: the daily Secured Overnight Financing Rate (%) from FRED (`SOFR`) with the
+150-day SMA, % from SMA view, cycle bars, pins, hover and the page duration selector. The volume strip is the NY Fed's
+daily SOFR transaction volume (`markets.newyorkfed.org/api/rates/secured/sofr`), shown as dollar volume like the
+other charts. Only real print dates are plotted (no forward-fill). On a failure the previous series is kept.
 
 ## DXY vs Gold & Central Banks tab (v1.18, duration v1.19)
 
@@ -200,4 +199,4 @@ python3 scripts/fetch_markets.py   # writes data/markets.json
 python3 -m http.server 8000        # open http://localhost:8000
 ```
 
-v1.19
+v1.20

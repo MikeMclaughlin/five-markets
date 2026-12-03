@@ -57,17 +57,6 @@ button:disabled{opacity:.6;cursor:progress}
 .trend{position:absolute;top:40px;right:14px;z-index:2;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .trend.bullish{color:var(--green)} .trend.bearish{color:var(--red)} .trend.mixed{color:var(--amber)}
 .sma-label{font-size:11px;fill:var(--sma);font-weight:600}
-.zero-line{stroke:rgba(235,240,255,.5);stroke-width:1.2;stroke-dasharray:4 3.5}
-.zero-label{font-size:10.5px;fill:rgba(235,240,255,.75);font-weight:600}
-.spread-fill-stress{fill:rgba(255,77,106,.16)}
-.spread-fill-ease{fill:rgba(46,230,160,.16)}
-.spread-last{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#0b1226;stroke-width:3.5px;stroke-linejoin:round}
-.spread-last.stress{fill:var(--red)}
-.spread-last.ease{fill:var(--green)}
-.spread-last.flat{fill:var(--muted)}
-/* SOFR−EFFR: no pill glow/blur — same type, border and colors as the other panels, without the halo. */
-.card[data-id="sofr"] .pill{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:none}
-.card[data-id="sofr"] .chart svg{filter:none}
 .grid line{stroke:#22305a;stroke-width:1;stroke-dasharray:2 4}
 
 .card.p-above{background:linear-gradient(180deg,#0f2e22,#0b2219);border-color:rgba(46,230,160,.32)}
@@ -147,9 +136,6 @@ body.scrolled .skeleton .info *,.skeleton .chart{opacity:.35}
 .k-dv{background:linear-gradient(90deg,rgba(46,230,160,.6) 50%,rgba(255,77,106,.6) 50%);height:8px!important;width:14px!important}
 .k-avg{background:rgba(235,240,255,.8);height:1.5px!important}
 .k-sma{background:var(--sma);height:4px!important;box-shadow:0 0 6px rgba(255,230,0,.6)}
-.k-zero{width:22px;height:0!important;border-top:2px dashed rgba(235,240,255,.7);background:transparent;border-radius:0}
-.k-stress{background:var(--red);box-shadow:0 0 6px var(--red)}
-.k-ease{background:var(--green);box-shadow:0 0 6px var(--green)}
 footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 24px;color:var(--muted);font-size:12.5px}
 footer b{color:var(--text);font-weight:500}
 footer span:last-child{margin-left:auto}
