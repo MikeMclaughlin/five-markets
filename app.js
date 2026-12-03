@@ -167,10 +167,7 @@
     const y0 = y(0);
     const ts = m.dates.map(toT);
     const pts = ts.map((t, i) => [x(t), y(m.close[i]), m.close[i]]);
-    const fid = "glow-" + m.id;
-    const defs = el("defs", {}, svg);
-    const f = el("filter", { id: fid, x: "-5%", y: "-30%", width: "110%", height: "160%" }, defs);
-    el("feGaussianBlur", { stdDeviation: "4" }, f);
+    // No glow/blur: Mike didn't ask for one, and the thin daily spread line looked neon with the price-line halo.
     // Split the path at 0 so positive (funding stress) is red and negative (easy funding) is green.
     const segs = { pos: [], neg: [] };
     const areas = { pos: [], neg: [] };
@@ -228,7 +225,6 @@
       segs[k].forEach((sp) => {
         if (sp.pts.length < 2) return;
         const d = linePath(sp);
-        el("path", { d, fill: "none", stroke: color, "stroke-width": 6, opacity: 0.55, filter: `url(#${fid})`, "stroke-linejoin": "round" }, svg);
         el("path", { d, fill: "none", stroke: color, "stroke-width": 1.8, "stroke-linejoin": "round" }, svg);
       });
     });
