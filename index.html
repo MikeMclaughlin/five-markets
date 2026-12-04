@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=__BUILD__">
 <link rel="stylesheet" href="dxy-tab.css?v=__BUILD__">
+<link rel="stylesheet" href="macro-tab.css?v=__BUILD__">
 </head>
 <body>
 <main class="wrap">
@@ -27,6 +28,8 @@
   <nav class="fm-tabs" role="tablist" aria-label="Site views">
     <button type="button" role="tab" id="tabBtnMarkets" data-tab="markets" aria-controls="tab-markets" aria-selected="true">Markets</button>
     <button type="button" role="tab" id="tabBtnDxy" data-tab="dxy" aria-controls="tab-dxy" aria-selected="false">DXY vs Gold &amp; Central Banks</button>
+    <button type="button" role="tab" id="tabBtnMacro" data-tab="macro" aria-controls="tab-macro" aria-selected="false">Global Macro</button>
+    <button type="button" role="tab" id="tabBtnIndicators" data-tab="indicators" aria-controls="tab-indicators" aria-selected="false">Macro Indicators</button>
   </nav>
 
   <div id="tab-markets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMarkets">
@@ -140,8 +143,133 @@
     </div>
     <p class="dxy-sources" id="dxySources"></p>
   </div>
+
+  <div id="tab-macro" class="tab-panel gm" role="tabpanel" aria-labelledby="tabBtnMacro" hidden>
+    <div class="gm-page">
+      <header class="header">
+        <div>
+          <h1>Global Macro: Dollar, Rates &amp; G10</h1>
+          <p class="subtitle">Is capital leaving the euro? · <span class="gm-updated">Updated …</span></p>
+        </div>
+        <label class="period">Chart period
+          <select class="gm-period" aria-label="Chart period">
+            <option value="30">30 days</option>
+            <option value="90" selected>90 days</option>
+            <option value="180">180 days</option>
+            <option value="365">365 days</option>
+          </select>
+        </label>
+      </header>
+
+      <div id="view-main">
+      <div class="stack">
+        <section class="grid-3" id="kpis"></section>
+        <article class="card kpi-wide" id="curve-card"></article>
+        <article class="card">
+          <h2>EUR/USD, with 200-day average</h2>
+          <p class="sub" id="eur-sub">falling price = euro weakening vs dollar</p>
+          <div class="chart tall" id="eur-chart"></div>
+        </article>
+        <article class="card">
+          <h2>G10 vs USD, % change</h2>
+          <p class="sub">Orange = weaker vs dollar · Blue = stronger</p>
+          <div class="heat-wrap" id="heat"></div>
+        </article>
+        <section class="grid-2">
+          <article class="card">
+            <h2>EUR net speculative positioning</h2>
+            <p class="sub" id="cftc-sub">CFTC legacy futures-only EURO FX (099741). Net = noncommercial long − short. Below zero = net short euro.</p>
+            <div class="chart mid" id="cftc-chart"></div>
+          </article>
+          <article class="card">
+            <h2>US–Germany 2Y yield gap</h2>
+            <p class="sub" id="gap-sub">Wider gap = rates pull toward the dollar</p>
+            <div class="chart mid" id="gap-chart"></div>
+          </article>
+        </section>
+        <article class="card">
+          <h2>Bund–Treasury 10Y spread</h2>
+          <p class="sub" id="bund-sub">More negative = Europe offers less yield vs US</p>
+          <div class="chart" id="bund-chart"></div>
+        </article>
+        <article class="card">
+          <h2>US Treasury yield curve</h2>
+          <p class="sub" id="curve-sub">Today vs 45d ago vs 90d ago</p>
+          <div class="chart" id="ust-chart"></div>
+          <div class="legend-row" id="ust-legend"></div>
+        </article>
+        <article class="card">
+          <h2>10Y government bond spread vs US Treasuries</h2>
+          <p class="sub">Basis points, latest. Bars left of the line yield less than the US. Each bar uses the US 10Y on or before its own date.</p>
+          <div class="chart tall" id="bond-chart"></div>
+        </article>
+      </div>
+      <footer class="foot">
+        <div class="gm-fresh"></div>
+      </footer>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-indicators" class="tab-panel gm" role="tabpanel" aria-labelledby="tabBtnIndicators" hidden>
+    <div class="gm-page">
+      <header class="header">
+        <div>
+          <h1>Global Macro: Dollar, Rates &amp; G10</h1>
+          <p class="subtitle">Is capital leaving the euro? · <span class="gm-updated">Updated …</span></p>
+        </div>
+        <label class="period">Chart period
+          <select class="gm-period" aria-label="Chart period">
+            <option value="30">30 days</option>
+            <option value="90" selected>90 days</option>
+            <option value="180">180 days</option>
+            <option value="365">365 days</option>
+          </select>
+        </label>
+      </header>
+
+      <div id="view-extra">
+      <div class="stack">
+        <article class="card">
+          <h2>Fed and ECB policy rates</h2>
+          <p class="sub" id="path-sub">Last 2 years of actual published rates. This chart does not follow the period selector.</p>
+          <div class="chart" id="path-chart"></div>
+          <div class="legend-row" id="path-legend"></div>
+        </article>
+        <section class="grid-2">
+          <article class="card">
+            <h2>US 10Y real yield (TIPS)</h2>
+            <p class="sub" id="real-sub">Higher real yields tend to support the dollar</p>
+            <div class="chart mid" id="real-chart"></div>
+          </article>
+          <article class="card">
+            <h2>Gold and oil in USD</h2>
+            <p class="sub" id="cmd-sub">Rebased to 100 · blue = gold · orange = oil</p>
+            <div class="chart mid" id="cmd-chart"></div>
+          </article>
+        </section>
+        <article class="card">
+          <h2>Treasury auction demand</h2>
+          <p class="sub" id="auc-sub">Bid-to-cover per auction. Notes and Bonds. Dashed line = average.</p>
+          <div class="chart mid" id="auc-chart"></div>
+        </article>
+        <article class="card">
+          <h2>Central bank calendar</h2>
+          <p class="sub">Next 90 days. Decision dates from the official Fed, ECB, BoJ and BoE schedules. Fed is blue.</p>
+          <div class="chart" id="cal-chart"></div>
+        </article>
+      </div>
+      <footer class="foot">
+        <div class="gm-fresh"></div>
+      </footer>
+      </div>
+    </div>
+  </div>
+  <div id="gmTip" class="tip"></div>
 </main>
 <script src="app.js?v=__BUILD__"></script>
 <script src="dxy-tab.js?v=__BUILD__"></script>
+<script src="macro-charts.js?v=__BUILD__"></script>
+<script src="macro-tab.js?v=__BUILD__"></script>
 </body>
 </html>

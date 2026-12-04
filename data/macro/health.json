@@ -1,0 +1,144 @@
+{
+  "version": "1.20-macro-mock",
+  "service": "five-markets-macro",
+  "generatedAt": "2026-12-04T17:09:50.890Z",
+  "status": "ok",
+  "series": {
+    "eurusd": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "ECB EXR D.USD.EUR.SP00.A",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:20.435Z"
+    },
+    "dxy": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "Yahoo DX-Y.NYB (ICE Dollar Index, unofficial)",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:26.963Z"
+    },
+    "treasury": {
+      "status": "ok",
+      "asOf": "2026-12-03",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "US Treasury daily yield curve CSV 2025-2026",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:17.743Z"
+    },
+    "fx": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "ECB EXR daily, D.USD+JPY+GBP+CHF+CAD+AUD+NZD+SEK+NOK.EUR.SP00.A",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:19.593Z"
+    },
+    "cftc": {
+      "status": "ok",
+      "asOf": "2026-11-24",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "CFTC Socrata 6dca-aqww",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:18.161Z"
+    },
+    "bunds": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "Bundesbank BBSIS Svensson daily, 2-year R02XX and 10-year R10XX",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:18.194Z"
+    },
+    "bonds": {
+      "status": "ok",
+      "asOf": "2026-12-03",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": null,
+      "error": null,
+      "fetchedAt": "2026-12-04T17:09:50.883Z"
+    },
+    "policy-rates": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "NY Fed EFFR (with target range); ECB \u20acSTR and deposit facility rate",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:30.639Z"
+    },
+    "real-yield": {
+      "status": "ok",
+      "asOf": "2026-12-03",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "US Treasury daily real yield curve, 10 YR",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:17.738Z"
+    },
+    "commodities": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": null,
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:27.139Z"
+    },
+    "auctions": {
+      "status": "ok",
+      "asOf": "2026-11-25",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "TreasuryDirect TA_WS securities/auctioned",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:09:46.949Z"
+    },
+    "fx-yahoo": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "Yahoo FX spot quotes",
+      "error": null,
+      "fetchedAt": "2026-12-04T17:08:27.767Z"
+    },
+    "meetings": {
+      "status": "ok",
+      "asOf": "2026-12-04",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": {
+        "fed": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "ecbCalendar": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+        "ecbDecisions": "https://www.ecb.europa.eu/press/govcdec/mopo",
+        "boe": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+        "boj": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+      },
+      "error": null,
+      "fetchedAt": "2026-12-04T17:15:58.323Z"
+    }
+  }
+}

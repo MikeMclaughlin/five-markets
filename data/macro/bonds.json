@@ -1,0 +1,107 @@
+{
+  "id": "bonds",
+  "name": "10Y government bond spread vs US Treasuries",
+  "unit": "basis points (country yield minus US 10Y)",
+  "asOf": "2026-12-03",
+  "us10ySource": "US Treasury daily yield curve, 10 Yr",
+  "note": "Each spread uses the US 10Y on the closest Treasury date on or before that country's own date. A country whose source fails keeps its previous yield and as-of date.",
+  "status": "ok",
+  "error": null,
+  "bars": [
+    {
+      "country": "Switzerland",
+      "yield": 0.51,
+      "asOf": "2026-10-31",
+      "frequency": "monthly",
+      "badges": [
+        "monthly",
+        "delayed"
+      ],
+      "source": "OECD SDMX DF_FINMARK IRLT monthly, Switzerland",
+      "us10y": 4.94,
+      "us10yDate": "2026-10-30",
+      "spreadBp": -443,
+      "status": "ok"
+    },
+    {
+      "country": "Japan",
+      "yield": 2.81,
+      "asOf": "2026-12-03",
+      "frequency": "daily",
+      "badges": [],
+      "source": "Japan MOF JGB yield curve, 10Y (English history + current-month Shift-JIS file)",
+      "us10y": 5.08,
+      "us10yDate": "2026-12-03",
+      "spreadBp": -227,
+      "status": "ok"
+    },
+    {
+      "country": "Germany",
+      "yield": 3.31,
+      "asOf": "2026-12-04",
+      "frequency": "daily",
+      "badges": [],
+      "source": "Bundesbank BBSIS 10-year",
+      "us10y": 5.08,
+      "us10yDate": "2026-12-03",
+      "spreadBp": -177,
+      "status": "ok"
+    },
+    {
+      "country": "France",
+      "yield": 4.89,
+      "asOf": "2026-10-31",
+      "frequency": "monthly",
+      "badges": [
+        "monthly",
+        "delayed"
+      ],
+      "source": "ECB Data Portal IRS, long-term interest rate for convergence purposes, France",
+      "us10y": 4.94,
+      "us10yDate": "2026-10-30",
+      "spreadBp": -5,
+      "status": "ok"
+    },
+    {
+      "country": "Italy",
+      "yield": 4.68,
+      "asOf": "2026-10-31",
+      "frequency": "monthly",
+      "badges": [
+        "monthly",
+        "delayed"
+      ],
+      "source": "ECB Data Portal IRS, long-term interest rate for convergence purposes, Italy",
+      "us10y": 4.94,
+      "us10yDate": "2026-10-30",
+      "spreadBp": -26,
+      "status": "ok"
+    },
+    {
+      "country": "Canada",
+      "yield": 3.84,
+      "asOf": "2026-12-03",
+      "frequency": "daily",
+      "badges": [],
+      "source": "Bank of Canada Valet BD.CDN.10YR.DQ.YLD",
+      "us10y": 5.08,
+      "us10yDate": "2026-12-03",
+      "spreadBp": -124,
+      "status": "ok"
+    },
+    {
+      "country": "Australia",
+      "yield": 4.917,
+      "asOf": "2026-12-02",
+      "frequency": "daily",
+      "badges": [],
+      "source": "RBA statistical table F2, Australian Government 10 year bond",
+      "us10y": 5.07,
+      "us10yDate": "2026-12-02",
+      "spreadBp": -15,
+      "status": "ok"
+    }
+  ],
+  "crosschecks": [],
+  "fetchedAt": "2026-12-04T17:09:50.883Z"
+}

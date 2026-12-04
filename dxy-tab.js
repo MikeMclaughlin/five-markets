@@ -45,13 +45,24 @@
   };
   const NS = "http://www.w3.org/2000/svg";
 
+  const TAB_IDS = ["markets", "dxy", "macro", "indicators"];
   const tabBtns = {
     markets: document.getElementById("tabBtnMarkets"),
     dxy: document.getElementById("tabBtnDxy"),
+    macro: document.getElementById("tabBtnMacro"),
+    indicators: document.getElementById("tabBtnIndicators"),
   };
   const panels = {
     markets: document.getElementById("tab-markets"),
     dxy: document.getElementById("tab-dxy"),
+    macro: document.getElementById("tab-macro"),
+    indicators: document.getElementById("tab-indicators"),
+  };
+  const TITLES = {
+    markets: "Markets",
+    dxy: "DXY vs Gold & Central Banks · Markets",
+    macro: "Global Macro · Markets",
+    indicators: "Macro Indicators · Markets",
   };
   const host = document.getElementById("dxyChart");
   const tip = document.getElementById("dxyTip");
@@ -75,24 +86,32 @@
     if (!h) return null;
     if (h === "markets") return "markets";
     if (h === "dxy" || h.indexOf("dxy") === 0 || h.indexOf("gold") !== -1) return "dxy";
+    if (h === "macro" || h === "global-macro" || h === "global") return "macro";
+    if (h === "indicators" || h === "macro-indicators") return "indicators";
     return null;
   }
   function currentTab() {
-    return hashTab() || (readStore(LS_TAB) === "dxy" ? "dxy" : "markets");
+    const fromHash = hashTab();
+    if (fromHash) return fromHash;
+    const stored = readStore(LS_TAB);
+    return TAB_IDS.includes(stored) ? stored : "markets";
   }
   function setTab(tab, persist) {
-    const next = tab === "dxy" ? "dxy" : "markets";
+    const next = TAB_IDS.includes(tab) ? tab : "markets";
     document.body.classList.toggle("tab-dxy", next === "dxy");
     document.body.classList.toggle("tab-markets", next === "markets");
-    tabBtns.markets.setAttribute("aria-selected", String(next === "markets"));
-    tabBtns.dxy.setAttribute("aria-selected", String(next === "dxy"));
-    tabBtns.markets.tabIndex = next === "markets" ? 0 : -1;
-    tabBtns.dxy.tabIndex = next === "dxy" ? 0 : -1;
-    if (next === "dxy") panels.dxy.removeAttribute("hidden");
-    else panels.dxy.setAttribute("hidden", "");
-    panels.markets.setAttribute("aria-hidden", String(next !== "markets"));
-    panels.dxy.setAttribute("aria-hidden", String(next !== "dxy"));
-    document.title = next === "dxy" ? "DXY vs Gold & Central Banks · Markets" : "Markets";
+    document.body.classList.toggle("tab-macro", next === "macro");
+    document.body.classList.toggle("tab-indicators", next === "indicators");
+    TAB_IDS.forEach((id) => {
+      if (!tabBtns[id] || !panels[id]) return;
+      tabBtns[id].setAttribute("aria-selected", String(next === id));
+      tabBtns[id].tabIndex = next === id ? 0 : -1;
+      panels[id].setAttribute("aria-hidden", String(next !== id));
+      if (id === "markets") return; // keep Markets in the layout so its charts don't remmeasure at 0px
+      if (next === id) panels[id].removeAttribute("hidden");
+      else panels[id].setAttribute("hidden", "");
+    });
+    document.title = TITLES[next] || "Markets";
     if (persist) {
       writeStore(LS_TAB, next);
       const want = "#" + next;
@@ -103,9 +122,10 @@
     }
     if (next === "markets") {
       window.dispatchEvent(new Event("resize"));
-    } else if (data) {
+    } else if (next === "dxy" && data) {
       draw(data);
     }
+    window.dispatchEvent(new CustomEvent("fm-tab-change", { detail: next }));
   }
 
   Object.values(tabBtns).forEach((btn) => {
@@ -114,7 +134,10 @@
   document.querySelector(".fm-tabs").addEventListener("keydown", (ev) => {
     if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
     ev.preventDefault();
-    const next = currentTab() === "markets" ? "dxy" : "markets";
+    const cur = currentTab();
+    const i = TAB_IDS.indexOf(cur);
+    const dir = ev.key === "ArrowRight" ? 1 : -1;
+    const next = TAB_IDS[(i + dir + TAB_IDS.length) % TAB_IDS.length];
     setTab(next, true);
     tabBtns[next].focus();
   });

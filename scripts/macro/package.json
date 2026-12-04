@@ -1,0 +1,12 @@
+{
+  "name": "five-markets-macro-fetch",
+  "private": true,
+  "type": "module",
+  "description": "Server-side fetch for the Global Macro tabs (no API keys).",
+  "scripts": {
+    "fetch": "node fetch-all.mjs"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.7.3"
+  }
+}
