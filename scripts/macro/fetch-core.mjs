@@ -195,7 +195,7 @@ async function fetchFx() {
     const series = levels[ccy];
     const last = series.at(-1);
     if (last.date < asOf) asOf = last.date;
-    const windows = { "1D": null, "1W": -7, "1M": -30, "90D": -90 };
+    const windows = { "1D": null, "1W": -7, "1M": -30 };
     const row = {};
     for (const [label, back] of Object.entries(windows)) {
       const then = label === "1D"
@@ -235,7 +235,7 @@ function validateFx(doc) {
   for (const ccy of order) {
     if (!doc.levels[ccy]?.length) throw new Error(`missing ${ccy}`);
     assertDates(doc.levels[ccy], ccy);
-    for (const label of ["1D", "1W", "1M", "90D"]) {
+    for (const label of ["1D", "1W", "1M"]) {
       const v = doc.changes[ccy][label];
       if (v == null || Math.abs(v) > 40) throw new Error(`${ccy} ${label} invalid`);
     }
@@ -401,12 +401,13 @@ function parseBoc(text) {
   return sortUnique(points);
 }
 
-async function fetchOecdOne(area) {
+async function fetchOecdOne(area, patient = false) {
   const key = `${area}.M.IRLT.PA._Z._Z._Z._Z.N`;
   const url = `https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/${key}?startPeriod=2024-01`;
   let text = "";
   let lastErr = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < (patient ? 3 : 2); attempt++) {
+    if (patient && attempt) await new Promise((resolve) => setTimeout(resolve, attempt * 4000));
     try {
       text = await fetchText(url, { headers: { Accept: "application/vnd.sdmx.data+csv;version=1.0.0" } });
       lastErr = null;
@@ -498,7 +499,7 @@ function staleBar(prev, country, error) {
 
 async function loadSwitzerland(prev) {
   try {
-    const points = await fetchOecdOne("CHE");
+    const points = await fetchOecdOne("CHE", true);
     if (!points.length) throw new Error("OECD Switzerland returned no observations");
     return {
       points,
@@ -766,11 +767,11 @@ async function fetchRealYield() {
   inRange(points.at(-1).value, -3, 8, "US 10Y real");
   return {
     id: "real-yield",
-    name: "US 10Y real yield (Treasury)",
+    name: "US 10Y real yield (TIPS)",
     unit: "percent",
     source: "US Treasury daily real yield curve, 10 YR",
     sourceUrl: treasuryUrl(year, "daily_treasury_real_yield_curve"),
-    fallback: true,
+    fallback: false,
     delayed: false,
     asOf: points.at(-1).date,
     points: points.slice(-500),

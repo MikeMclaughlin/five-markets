@@ -8,7 +8,6 @@ const HEAT_COLS = [
   ["1D", "One-day percent change in the currency's value versus the US dollar. Positive (blue) means stronger versus the dollar; negative (orange) means weaker."],
   ["1W", "One-week percent change versus the US dollar, from the fixing on or before seven days earlier. Positive means the currency strengthened versus the dollar."],
   ["1M", "Thirty-day percent change versus the US dollar. Positive means the currency strengthened versus the dollar."],
-  ["90D", "Ninety-day percent change versus the US dollar. Positive means the currency strengthened versus the dollar."],
 ];
 
 let period = Number(localStorage.getItem("fm.macroPeriod") || 90);
