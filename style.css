@@ -222,3 +222,4 @@ body.all-collapsed .axis-row{visibility:hidden;height:0;overflow:hidden;margin:0
 .k-lo{background:rgba(255,77,106,.85)}
 .k-pin{width:2px!important;height:12px!important;border-radius:1px;background:#e8edff}
 .k-hover{width:10px!important;height:0!important;border-top:2px dashed rgba(235,240,255,.7);background:transparent!important;box-shadow:none!important}
+.font-size{display:flex;gap:6px;align-self:center}

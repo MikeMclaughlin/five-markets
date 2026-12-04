@@ -15,6 +15,16 @@
 <link rel="stylesheet" href="style.css?v=__BUILD__">
 <link rel="stylesheet" href="dxy-tab.css?v=__BUILD__">
 <link rel="stylesheet" href="macro-tab.css?v=__BUILD__">
+<script>
+/* Font size (v1.22): A− / A+ scale the whole site 10% per step from the default size; the step is kept in this browser. */
+(function () {
+  var step = parseInt(localStorage.getItem("fm.fontStep") || "0", 10);
+  if (!(step >= -3 && step <= 5)) step = 0;
+  document.documentElement.style.zoom = String(1 + step / 10);
+  // Pointer and box coordinates are in screen pixels; positions set in CSS are divided by this factor.
+  window.fmZoom = function () { return parseFloat(document.documentElement.style.zoom) || 1; };
+})();
+</script>
 </head>
 <body>
 <main class="wrap">
@@ -23,11 +33,15 @@
       <div class="kicker">DAILY · 150-DAY MOVING AVERAGE</div>
       <h1>Markets</h1>
     </div>
+    <div class="font-size" role="group" aria-label="Text size">
+      <button type="button" id="fontDown" aria-label="Smaller text">A−</button>
+      <button type="button" id="fontUp" aria-label="Larger text">A+</button>
+    </div>
   </header>
 
   <nav class="fm-tabs" role="tablist" aria-label="Site views">
     <button type="button" role="tab" id="tabBtnMarkets" data-tab="markets" aria-controls="tab-markets" aria-selected="true">Markets</button>
-    <button type="button" role="tab" id="tabBtnDxy" data-tab="dxy" aria-controls="tab-dxy" aria-selected="false">DXY vs Gold &amp; Central Banks</button>
+    <button type="button" role="tab" id="tabBtnDxy" data-tab="dxy" aria-controls="tab-dxy" aria-selected="false">Broad Dollar vs Gold &amp; Central Banks</button>
     <button type="button" role="tab" id="tabBtnMacro" data-tab="macro" aria-controls="tab-macro" aria-selected="false">Global Macro</button>
     <button type="button" role="tab" id="tabBtnIndicators" data-tab="indicators" aria-controls="tab-indicators" aria-selected="false">Macro Indicators</button>
   </nav>
@@ -111,7 +125,7 @@
   </div>
 
   <footer>
-    <span>Data: Yahoo Finance daily closes (^SPXEW, QQQ, ^TNX, ZB=F, DX-Y.NYB, GC=F) · Global Liquidity: FRED, updates weekly · SOFR: FRED rate, NY Fed volume</span>
+    <span>Data: Yahoo Finance daily closes (^SPXEW, QQQ, ^TNX, ZB=F, GC=F) · Broad Dollar Index: FRED DTWEXBGS, updates weekly · Global Liquidity: FRED, updates weekly · SOFR: FRED rate, NY Fed volume</span>
     <span>Data as of: <b id="lastUpdated">—</b></span>
     <span>v1.21</span>
   </footer>
@@ -119,10 +133,10 @@
 
   <div id="tab-dxy" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDxy" hidden>
     <header class="dxy-head">
-      <h2>US Dollar Index, Gold Price, and Central-Bank Gold Accumulation</h2>
+      <h2>Broad Dollar Index, Gold Price, and Central-Bank Gold Accumulation</h2>
       <p class="dxy-range" id="dxyRange">1 December 2023 – present</p>
     </header>
-    <section class="controls dxy-controls" aria-label="DXY chart controls">
+    <section class="controls dxy-controls" aria-label="Broad Dollar chart controls">
       <label class="period range">
         <span>Show</span>
         <select id="dxyRangeSelect" aria-label="Chart duration">
@@ -168,6 +182,7 @@
         <article class="card">
           <h2>EUR/USD, with 200-day average</h2>
           <p class="sub" id="eur-sub">falling price = euro weakening vs dollar</p>
+          <p class="sub" id="eur-chg"></p>
           <div class="chart tall" id="eur-chart"></div>
         </article>
         <article class="card">
@@ -179,17 +194,20 @@
           <article class="card">
             <h2>EUR net speculative positioning</h2>
             <p class="sub" id="cftc-sub">CFTC legacy futures-only EURO FX (099741). Net = noncommercial long − short. Below zero = net short euro.</p>
+          <p class="sub" id="cftc-chg"></p>
             <div class="chart mid" id="cftc-chart"></div>
           </article>
           <article class="card">
             <h2>US–Germany 2Y yield gap</h2>
             <p class="sub" id="gap-sub">Wider gap = rates pull toward the dollar</p>
+          <p class="sub" id="gap-chg"></p>
             <div class="chart mid" id="gap-chart"></div>
           </article>
         </section>
         <article class="card">
           <h2>Bund–Treasury 10Y spread</h2>
           <p class="sub" id="bund-sub">More negative = Europe offers less yield vs US</p>
+          <p class="sub" id="bund-chg"></p>
           <div class="chart" id="bund-chart"></div>
         </article>
         <article class="card">
@@ -267,6 +285,23 @@
   </div>
   <div id="gmTip" class="tip"></div>
 </main>
+<script>
+(function () {
+  var MIN = -3, MAX = 5;
+  function get() { var s = parseInt(localStorage.getItem("fm.fontStep") || "0", 10); return s >= MIN && s <= MAX ? s : 0; }
+  function apply(step) {
+    localStorage.setItem("fm.fontStep", String(step));
+    document.documentElement.style.zoom = String(1 + step / 10);
+    document.getElementById("fontDown").disabled = step <= MIN;
+    document.getElementById("fontUp").disabled = step >= MAX;
+    window.dispatchEvent(new Event("resize"));
+  }
+  document.getElementById("fontDown").addEventListener("click", function () { apply(Math.max(MIN, get() - 1)); });
+  document.getElementById("fontUp").addEventListener("click", function () { apply(Math.min(MAX, get() + 1)); });
+  document.getElementById("fontDown").disabled = get() <= MIN;
+  document.getElementById("fontUp").disabled = get() >= MAX;
+})();
+</script>
 <script src="app.js?v=__BUILD__"></script>
 <script src="dxy-tab.js?v=__BUILD__"></script>
 <script src="macro-charts.js?v=__BUILD__"></script>

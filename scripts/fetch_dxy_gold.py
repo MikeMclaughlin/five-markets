@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write data/dxy-gold.json for the DXY vs Gold & Central Banks tab.
 
-DXY and COMEX gold daily closes come from the same Yahoo Finance chart API
+The dollar line is the Fed Broad Dollar Index (FRED DTWEXBGS, v1.22); COMEX gold daily closes come from the same Yahoo Finance chart API
 used by fetch_markets.py. Central-bank gold is hardcoded from the World Gold
 Council and interpolated onto a daily series.
 
@@ -80,8 +80,9 @@ def interpolate_daily(quarters, start, end):
     return dates, values
 
 
-def write_dxy_gold(fetch_fn, out_path=None):
-    """fetch_fn(symbol) -> ([(date, close), ...], live_price_or_None)."""
+def write_dxy_gold(fetch_fn, out_path=None, dollar_fn=None):
+    """fetch_fn(symbol) -> ([(date, close), ...], live_price_or_None).
+    dollar_fn(since) -> [(date, value), ...] from FRED DTWEXBGS (Broad Dollar Index, v1.22)."""
     if out_path is None:
         out_path = os.path.join(os.path.dirname(__file__), "..", "data", "dxy-gold.json")
     out_path = os.path.abspath(out_path)
@@ -94,12 +95,14 @@ def write_dxy_gold(fetch_fn, out_path=None):
         old = None
 
     try:
-        dxy_pts, _dxy_live = fetch_fn("DX-Y.NYB")
+        if dollar_fn is None:
+            raise RuntimeError("no Broad Dollar Index source")
+        dxy_pts = dollar_fn(WINDOW_START)
         gc_pts, _gc_live = fetch_fn("GC=F")
         dxy_pts = [(d, c) for d, c in dxy_pts if d >= WINDOW_START]
         gc_pts = [(d, c) for d, c in gc_pts if d >= WINDOW_START]
         if len(dxy_pts) < 20 or len(gc_pts) < 20:
-            raise RuntimeError("too few DXY/gold bars")
+            raise RuntimeError("too few Broad Dollar/gold bars")
 
         # Daily series uses the Yahoo chart bars (last print on a date wins, including
         # today's in-progress bar). A separate live quote is ignored so this file
@@ -118,10 +121,10 @@ def write_dxy_gold(fetch_fn, out_path=None):
             "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "start": WINDOW_START,
             "end": end,
-            "source": "Yahoo Finance chart API (daily closes) + " + WGC_SOURCE,
+            "source": "FRED DTWEXBGS (Broad Dollar Index) + Yahoo Finance chart API (gold daily closes) + " + WGC_SOURCE,
             "dxy": {
-                "name": "US Dollar Index (DXY)",
-                "symbol": "DX-Y.NYB",
+                "name": "Broad Dollar Index",
+                "symbol": "DTWEXBGS",
                 "decimals": 2,
                 "dates": dxy_dates,
                 "close": dxy_closes,
@@ -159,7 +162,7 @@ def write_dxy_gold(fetch_fn, out_path=None):
         return out
     except Exception as e:
         print("FAIL dxy-gold", e, file=sys.stderr)
-        if old is not None:
+        if old is not None and (old.get("dxy") or {}).get("symbol") == "DTWEXBGS":
             print("keeping previous dxy-gold.json", file=sys.stderr)
             return old
         raise
@@ -168,8 +171,8 @@ def write_dxy_gold(fetch_fn, out_path=None):
 def main():
     # Allow a standalone run; reuse fetch() from fetch_markets when imported from there.
     sys.path.insert(0, os.path.dirname(__file__))
-    from fetch_markets import fetch
-    write_dxy_gold(fetch)
+    from fetch_markets import fetch, fetch_fred
+    write_dxy_gold(fetch, dollar_fn=lambda since: fetch_fred("DTWEXBGS", since))
 
 
 if __name__ == "__main__":

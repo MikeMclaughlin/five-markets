@@ -84,8 +84,9 @@ const Chart = (() => {
     const tip = document.getElementById("gmTip");
     if (!tip || !text) return;
     tip.style.display = "block";
-    tip.style.left = `${event.clientX + 12}px`;
-    tip.style.top = `${event.clientY + 12}px`;
+    const z = window.fmZoom ? window.fmZoom() : 1; // font-size step (v1.22): pointer is screen px, styles are CSS px
+    tip.style.left = `${event.clientX / z + 12}px`;
+    tip.style.top = `${event.clientY / z + 12}px`;
     tip.textContent = text;
   }
 
@@ -148,7 +149,7 @@ const Chart = (() => {
       const label = node("text", {
         x: pad.l - 8, y: y + 4, fill: MUTED, "font-size": "12", "text-anchor": "end",
       });
-      label.textContent = formatTick(yv, scale.step, suffix);
+      label.textContent = spec.yFormat ? spec.yFormat(yv, scale.step) : formatTick(yv, scale.step, suffix);
       root.appendChild(label);
     }
     series.forEach((s) => {
@@ -252,7 +253,7 @@ const Chart = (() => {
       const label = node("text", {
         x: pad.l - 6, y: y + 4, fill: MUTED, "font-size": "11", "text-anchor": "end",
       });
-      label.textContent = formatTick(yv, scale.step, spec.suffix || "");
+      label.textContent = spec.yFormat ? spec.yFormat(yv, scale.step) : formatTick(yv, scale.step, spec.suffix || "");
       root.appendChild(label);
     }
     if (crosses) {
@@ -322,7 +323,7 @@ const Chart = (() => {
     if (!box) return;
     const w = box.w;
     const padL = stacked ? 0 : Math.min(250, Math.max(156, Math.round(w * 0.36)));
-    const pad = { l: padL, r: 56, t: 6, b: 8 };
+    const pad = { l: padL, r: 72, t: 6, b: 8 };
     const root = svg(el, w, h);
     const vals = rows.map((r) => r.value);
     const min = Math.min(...vals, 0);

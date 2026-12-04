@@ -60,7 +60,7 @@
   };
   const TITLES = {
     markets: "Markets",
-    dxy: "DXY vs Gold & Central Banks · Markets",
+    dxy: "Broad Dollar vs Gold & Central Banks · Markets",
     macro: "Global Macro · Markets",
     indicators: "Macro Indicators · Markets",
   };
@@ -250,8 +250,8 @@
       generatedAt: j.generatedAt,
       start: WINDOW_START,
       end,
-      source: "Yahoo Finance chart API (daily closes) + " + WGC_SOURCE,
-      dxy: { name: "US Dollar Index (DXY)", symbol: "DX-Y.NYB", decimals: 2, ...dxy, last: dxy.close[dxy.close.length - 1], lastDate: dxy.dates[dxy.dates.length - 1] },
+      source: "FRED DTWEXBGS (Broad Dollar Index) + Yahoo Finance chart API (gold daily closes) + " + WGC_SOURCE,
+      dxy: { name: "Broad Dollar Index", symbol: "DTWEXBGS", decimals: 2, ...dxy, last: dxy.close[dxy.close.length - 1], lastDate: dxy.dates[dxy.dates.length - 1] },
       gold: { name: "Gold (COMEX front-month futures)", symbol: "GC=F", decimals: 0, unit: "USD/troy oz", ...gc, last: gc.close[gc.close.length - 1], lastDate: gc.dates[gc.dates.length - 1] },
       cbGold: interpolateWgc(WINDOW_START, end),
     };
@@ -345,8 +345,8 @@
     const lastQ = payload.cbGold.lastQuarter;
     const lq = fmtLong(lastQ);
     sourcesEl.innerHTML =
-      `Sources: ICE U.S. Dollar Index (DXY), daily closes via Yahoo Finance (DX-Y.NYB), ${fmtLong(viewStart)}–${fmtLong(end)}. ` +
-      `Gold price: COMEX front-month futures, daily closes via Yahoo Finance (GC=F), US dollars per troy ounce, same dates. ` +
+      `Sources: Broad Dollar Index, the Federal Reserve's nominal broad trade-weighted dollar index (goods and services, Jan 2006 = 100), via FRED (DTWEXBGS), published weekly with about a one-week lag, ${fmtLong(viewStart)}–${fmtLong(end)}. ` +
+      `Gold price: COMEX front-month futures, daily closes via Yahoo Finance (GC=F), US dollars per troy ounce. ` +
       `Central-bank gold: ${payload.cbGold.source}, quarterly net purchases by central banks and other official institutions. ` +
       (rebased
         ? `The area series shows net purchases since ${fmtLong(viewStart)} (0 t at the start of the selected window), `
@@ -393,7 +393,7 @@
       width: String(width),
       height: String(height),
       role: "img",
-      "aria-label": `US Dollar Index, gold price, and central-bank gold purchases, ${fmtLong(viewStart)} to present`,
+      "aria-label": `Broad Dollar Index, gold price, and central-bank gold purchases, ${fmtLong(viewStart)} to present`,
     });
 
     // panel
@@ -476,7 +476,7 @@
     // axis titles
     const titleFont = { "font-family": "Inter,system-ui,sans-serif", "font-size": "11px", "font-weight": "600" };
     const midY = (T + B) / 2;
-    const yl = textEl({ x: 16, y: midY, fill: C.dxy, "text-anchor": "middle", ...titleFont, transform: `rotate(-90 16 ${midY})` }, "US Dollar Index  (DXY)", svg);
+    const yl = textEl({ x: 16, y: midY, fill: C.dxy, "text-anchor": "middle", ...titleFont, transform: `rotate(-90 16 ${midY})` }, "Broad Dollar Index", svg);
     textEl({ x: R + 52, y: midY, fill: C.areaEdge, "text-anchor": "middle", ...titleFont, transform: `rotate(90 ${R + 52} ${midY})` }, (rebased ? "Net purchases in window  (tonnes)" : "Cumulative net purchases  (tonnes)"), svg);
     textEl({ x: r2 + 52, y: midY, fill: C.gold, "text-anchor": "middle", ...titleFont, transform: `rotate(90 ${r2 + 52} ${midY})` }, "Gold price  (USD/troy oz)", svg);
     void yl;
@@ -484,7 +484,7 @@
     // legend
     const lx = L + 10, ly = T + 14;
     const legend = [
-      { color: C.dxy, label: "US Dollar Index (DXY)", kind: "line" },
+      { color: C.dxy, label: "Broad Dollar Index", kind: "line" },
       { color: C.gold, label: "Gold price (COMEX front-month)", kind: "line" },
       { color: C.areaFill, edge: C.areaEdge, label: rebased ? `Central-bank net gold purchases since ${fmtShort(viewStart)}` : "Cumulative central-bank net gold purchases", kind: "swatch" },
     ];
@@ -527,9 +527,9 @@
 
     // a peak on the very last bar would sit under the last-value label, so lift its callout clear of it
     const peakIsLast = peakD.date === dxy.dates[dxy.dates.length - 1];
-    callout(x(peakD.date), yD(peakD.value), [`DXY peak  ${fmtDxy(peakD.value)}`, fmtShort(peakD.date)],
+    callout(x(peakD.date), yD(peakD.value), [`Broad Dollar peak  ${fmtDxy(peakD.value)}`, fmtShort(peakD.date)],
       peakIsLast ? { dx: -10, dy: -44, ha: "right" } : { dx: 12, dy: -16 });
-    callout(x(troughD.date), yD(troughD.value), [`DXY trough  ${fmtDxy(troughD.value)}`, fmtShort(troughD.date)], { dx: 16, dy: 22 });
+    callout(x(troughD.date), yD(troughD.value), [`Broad Dollar trough  ${fmtDxy(troughD.value)}`, fmtShort(troughD.date)], { dx: 16, dy: 22 });
     callout(x(peakG.date), yG(peakG.value), [`Gold peak  ${fmtGold(peakG.value)}`, fmtShort(peakG.date)], { dx: -14, dy: -16, ha: "right", color: C.gold });
 
     // last values and 2,828 t endpoint
@@ -570,22 +570,24 @@
       const tV = lookup(cb.dates, cb.cumulative, day);
       tip.innerHTML =
         `<div class="dxy-tip-date">${fmtShort(day)}</div>` +
-        `<div class="row"><span>DXY</span><span class="c-dxy">${fmtDxy(dxyV)}</span></div>` +
+        `<div class="row"><span>Broad Dollar</span><span class="c-dxy">${fmtDxy(dxyV)}</span></div>` +
         `<div class="row"><span>Gold</span><span class="c-gold">${fmtGold(gcV)}</span></div>` +
         `<div class="row"><span>${rebased ? "CB gold (window)" : "CB gold"}</span><span class="c-tonnes">${fmtTonnes(tV)}</span></div>`;
     }
     function placeTip(clientX, clientY) {
       const box = host.getBoundingClientRect();
+      const z = window.fmZoom ? window.fmZoom() : 1; // font-size step (v1.22): rects are screen px, styles are CSS px
+      const cx = (clientX - box.left) / z, cy = (clientY - box.top) / z, bw = box.width / z;
       const tw = tip.offsetWidth || 168, th = tip.offsetHeight || 80;
-      let left = clientX - box.left + 14, top = clientY - box.top - th - 10;
-      if (left + tw > box.width - 8) left = clientX - box.left - tw - 14;
-      if (top < 8) top = clientY - box.top + 16;
+      let left = cx + 14, top = cy - th - 10;
+      if (left + tw > bw - 8) left = cx - tw - 14;
+      if (top < 8) top = cy + 16;
       tip.style.left = left + "px";
       tip.style.top = top + "px";
     }
     function onMove(ev) {
       const box = host.getBoundingClientRect();
-      const px = ev.clientX - box.left;
+      const px = (ev.clientX - box.left) / (window.fmZoom ? window.fmZoom() : 1);
       // map px to date, snap to nearest trading day
       const t = x0 + (px - L) / plotW * (x1 - x0);
       const day = iso(t);
@@ -639,7 +641,7 @@
       .catch(() => {
         if (host && !host.querySelector("svg")) {
           const p = host.querySelector(".dxy-placeholder");
-          if (p) p.textContent = "Couldn't load DXY / gold data. Showing nothing new; try Refresh on the Markets tab after the next fetch.";
+          if (p) p.textContent = "Couldn't load Broad Dollar / gold data. Showing nothing new; try Refresh on the Markets tab after the next fetch.";
         }
       })
       .finally(() => { inflight = null; });

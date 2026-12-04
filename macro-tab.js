@@ -69,6 +69,50 @@ function xLabels(days) {
 function asof(date, extra = "") {
   return `as of ${pretty(date)}${extra}`;
 }
+// Period change (v1.22): first datapoint in the selected window to the last.
+// mode "pct" = percent change; "bp" = change in basis points for a series in percent / percentage points;
+// "bpRaw" = change for a series already in bp; "count" = change in contracts.
+function periodChange(points, mode, digits, unit = "") {
+  const pts = points.filter((p) => Number.isFinite(p.value));
+  if (pts.length < 2) return "";
+  const a = pts[0], b = pts.at(-1);
+  let chg, text;
+  if (mode === "pct") { chg = (b.value / a.value - 1) * 100; text = signed(chg, 2, "%"); }
+  else if (mode === "bp") { chg = (b.value - a.value) * 100; text = signed(Math.round(chg), 0, " bp"); }
+  else if (mode === "bpRaw") { chg = b.value - a.value; text = signed(Math.round(chg), 0, " bp"); }
+  else { chg = b.value - a.value; text = `${chg > 0 ? "+" : chg < 0 ? "−" : ""}${Math.abs(Math.round(chg)).toLocaleString("en-US")} contracts`; }
+  const v = (x) => `${x < 0 ? "−" : ""}${mode === "count" ? Math.abs(Math.round(x)).toLocaleString("en-US") : fmt(Math.abs(x), digits)}${mode === "count" ? "" : unit}`;
+  return `${period}d change: <b class="${cls(chg)}">${text}</b> (${v(a.value)} on ${pretty(a.date)} → ${v(b.value)} on ${pretty(b.date)})`;
+}
+// Axis labels (v1.22, Global Macro tab): round tick values with units, and real dates on the time axis.
+function stepDecimals(step) {
+  const t = String(Number(step.toPrecision(6)));
+  return t.includes(".") ? t.split(".")[1].length : 0;
+}
+function tickFmt(prefix = "", suffix = "") {
+  return (v, step) => `${v < 0 ? "−" : ""}${prefix}${Math.abs(v).toFixed(stepDecimals(step))}${suffix}`;
+}
+function tickK(v, step) {
+  if (v === 0) return "0";
+  const k = Math.abs(v) / 1000;
+  return `${v < 0 ? "−" : ""}${k.toFixed(stepDecimals(step / 1000))}k`;
+}
+function dateLabels(points) {
+  const n = points.length;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const short = (iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d} ${months[m - 1]}${period >= 180 ? ` ’${String(y).slice(2)}` : ""}`;
+  };
+  return [0, 1 / 3, 2 / 3, 1].map((frac) => {
+    const i = Math.round(frac * (n - 1));
+    return { at: n > 1 ? i / (n - 1) : 1, text: short(points[i].date) };
+  });
+}
+function setChange(id, html) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+}
 function empty(el, message) {
   el.innerHTML = `<div class="empty">${message}</div>`;
 }
@@ -116,12 +160,13 @@ function lockDates(root) {
   });
 }
 
-function kpi(label, value, change, changeText, sparkValues, sparkColor, dateLine) {
+function kpi(label, value, change, changeText, sparkValues, sparkColor, dateLine, perf = "") {
   return `<article class="card">
     <div class="k-label">${label}</div>
     <div class="k-value">${value}</div>
     <div class="k-change ${cls(change)}">${changeText}</div>
     <div class="k-asof">${dateLine}</div>
+    ${perf ? `<div class="k-asof">${perf}</div>` : ""}
     <div class="spark" data-spark="${sparkColor}">${sparkValues.join(",")}</div>
   </article>`;
 }
@@ -138,7 +183,7 @@ function renderKpis() {
     const last = eur.at(-1);
     const prev = eur.at(-2);
     const pct = (last.value / prev.value - 1) * 100;
-    cards.push(kpi("EUR/USD", fmt(last.value, 4), pct, `${signed(pct, 2, "%")} <span>today</span>`, w.map((p) => p.value), pct < 0 ? Chart.ORANGE : Chart.BLUE, asof(last.date)));
+    cards.push(kpi("EUR/USD", fmt(last.value, 4), pct, `${signed(pct, 2, "%")} <span>today</span>`, w.map((p) => p.value), pct < 0 ? Chart.ORANGE : Chart.BLUE, asof(last.date), periodChange(w, "pct", 4)));
   } else cards.push(kpi("EUR/USD", "—", 0, "Unavailable", [], Chart.BLUE, data.eurusd?.error || "No print yet"));
   if (dxy.length > 1) {
     const last = dxy.at(-1);
@@ -146,13 +191,13 @@ function renderKpis() {
     const pct = (last.value / prev.value - 1) * 100;
     const name = dxyDoc.name || "Dollar Index (DXY)";
     const badge = dxyDoc.fallback ? `<span class="badge">Fed broad</span>` : "";
-    cards.push(kpi(`${name}${badge}`, fmt(last.value, 1), pct, `${signed(pct, 2, "%")} <span>today</span>`, windowOf(dxy, period).map((p) => p.value), pct < 0 ? Chart.ORANGE : Chart.BLUE, asof(last.date, dxyDoc.fallback ? " · not ICE DXY" : "")));
+    cards.push(kpi(`${name}${badge}`, fmt(last.value, 1), pct, `${signed(pct, 2, "%")} <span>today</span>`, windowOf(dxy, period).map((p) => p.value), pct < 0 ? Chart.ORANGE : Chart.BLUE, asof(last.date, dxyDoc.fallback ? " · not ICE DXY" : ""), periodChange(windowOf(dxy, period), "pct", 2)));
   } else cards.push(kpi("Dollar Index (DXY)", "—", 0, "Unavailable", [], Chart.BLUE, data.dxy?.error || "No print yet"));
   if (ust.length > 1 && ust.at(-1)["10yr"] != null) {
     const last = ust.at(-1);
     const prev = ust.at(-2);
     const bp = (last["10yr"] - prev["10yr"]) * 100;
-    cards.push(kpi("US 10Y Treasury", `${fmt(last["10yr"], 2)}%`, bp, `${signed(Math.round(bp), 0, " bp")} <span>today</span>`, windowOf(ust, period).map((p) => p["10yr"]).filter(Number.isFinite), bp < 0 ? Chart.ORANGE : Chart.BLUE, asof(last.date)));
+    cards.push(kpi("US 10Y Treasury", `${fmt(last["10yr"], 2)}%`, bp, `${signed(Math.round(bp), 0, " bp")} <span>today</span>`, windowOf(ust, period).map((p) => p["10yr"]).filter(Number.isFinite), bp < 0 ? Chart.ORANGE : Chart.BLUE, asof(last.date), periodChange(windowOf(ust, period).filter((p) => p["10yr"] != null).map((p) => ({ date: p.date, value: p["10yr"] })), "bp", 2, "%")));
   } else cards.push(kpi("US 10Y Treasury", "—", 0, "Unavailable", [], Chart.BLUE, data.treasury?.error || "No print yet"));
   host.innerHTML = cards.join("");
   host.querySelectorAll(".spark").forEach((el) => {
@@ -172,6 +217,7 @@ function renderKpis() {
       <div class="k-value">${signed(Math.round(last.value), 0, " bp")}</div>
       <div class="k-change ${cls(chg)}">${signed(Math.round(chg), 0, " bp")} <span>today</span></div>
       <div class="k-asof">${asof(last.date)} · 10Y minus 2Y</div>
+      <div class="k-asof">${periodChange(w, "bpRaw", 0, " bp")}</div>
     </div><div class="spark" id="curve-spark"></div>`;
     Chart.sparkline(document.getElementById("curve-spark"), w.map((p) => p.value), chg < 0 ? Chart.ORANGE : Chart.BLUE);
   } else {
@@ -185,6 +231,7 @@ function renderEur() {
   const el = document.getElementById("eur-chart");
   if (points.length < 2) return empty(el, data.eurusd?.error || "EUR/USD is not available yet");
   sub.textContent = `Last ${period} days · falling price = euro weakening vs dollar · ${asof(points.at(-1).date)}`;
+  setChange("eur-chg", periodChange(points, "pct", 4));
   const maMap = new Map((data.eurusd.ma200 || []).map((p) => [p.date, p.value]));
   const ma = points.filter((p) => maMap.has(p.date));
   const decision = (data.meetings?.meetings || [])
@@ -198,7 +245,9 @@ function renderEur() {
     marker = { x: at, label: "ECB decision", color: Chart.BLUE };
   }
   Chart.lineChart(el, {
-    xLabels: xLabels(period),
+    xLabels: dateLabels(points),
+    yFormat: tickFmt("$"),
+    ticks: 5,
     marker,
     series: [
       {
@@ -261,13 +310,16 @@ function renderCftc() {
   const el = document.getElementById("cftc-chart");
   document.getElementById("cftc-sub").textContent = `Last ${period} days, weekly · CFTC legacy futures-only EURO FX (099741). Net = noncommercial long − short. Below zero = net short euro. ${asof(data.cftc?.asOf)}`;
   if (points.length < 2) return empty(el, data.cftc?.error || "CFTC positioning is not available yet");
+  setChange("cftc-chg", periodChange(points.map((p) => ({ date: p.date, value: p.net })), "count", 0));
   Chart.columnBars(el, {
     bars: points.map((p) => ({
       value: p.net,
       color: p.net < 0 ? Chart.ORANGE : Chart.BLUE,
       title: `${pretty(p.date)} · net ${p.net.toLocaleString("en-US")} · long ${p.long.toLocaleString("en-US")} · short ${p.short.toLocaleString("en-US")} · open interest ${p.openInterest.toLocaleString("en-US")}`,
     })),
-    xLabels: [{ at: 0, text: `${period}d ago` }, { at: 1, text: "Latest" }],
+    xLabels: [{ at: 0, text: dateLabels(points)[0].text }, { at: 1, text: dateLabels(points)[3].text }],
+    yFormat: tickK,
+    ticks: 4,
   });
 }
 
@@ -291,8 +343,11 @@ function renderGap() {
   const el = document.getElementById("gap-chart");
   document.getElementById("gap-sub").textContent = `Last ${period} days · wider gap = rates pull toward the dollar · US 2Y minus German 2Y, percentage points. ${asof(points.at(-1)?.date || data.bunds?.asOf)}`;
   if (points.length < 2) return empty(el, "No overlapping US and German 2Y dates in this period");
+  setChange("gap-chg", periodChange(points, "bp", 2, " pp"));
   Chart.lineChart(el, {
-    xLabels: xLabels(period),
+    xLabels: dateLabels(points),
+    yFormat: tickFmt("", " pp"),
+    ticks: 5,
     series: [{
       name: "US−DE 2Y",
       color: Chart.BLUE,
@@ -307,8 +362,11 @@ function renderBund() {
   const el = document.getElementById("bund-chart");
   document.getElementById("bund-sub").textContent = `Last ${period} days · more negative = Europe offers less yield vs US · German 10Y minus US 10Y. ${asof(points.at(-1)?.date || data.bunds?.asOf)}`;
   if (points.length < 2) return empty(el, "No overlapping Bund and Treasury 10Y dates in this period");
+  setChange("bund-chg", periodChange(points, "bp", 2, " pp"));
   Chart.lineChart(el, {
-    xLabels: xLabels(period),
+    xLabels: dateLabels(points),
+    yFormat: tickFmt("", " pp"),
+    ticks: 5,
     series: [{
       name: "Bund−UST",
       color: Chart.ORANGE,
@@ -333,6 +391,7 @@ function renderCurve() {
   Chart.lineChart(el, {
     tickMode: "half",
     suffix: "%",
+    yFormat: tickFmt("", "%"),
     xLabels: tenors.map(([, label], i) => ({ at: i / (tenors.length - 1), text: label })),
     series: snaps.filter((s) => s.row).map((s) => ({
       name: s.name,
@@ -359,7 +418,7 @@ function renderBonds() {
     sub: `${bar.badges.length ? `${bar.badges.join(" · ")} · ` : ""}as of ${pretty(bar.asOf)}`,
     value: bar.spreadBp,
     color: bar.spreadBp < 0 ? Chart.ORANGE : Chart.BLUE,
-    display: signed(bar.spreadBp, 0),
+    display: signed(bar.spreadBp, 0, " bp"),
     title: `${bar.country} 10Y ${fmt(bar.yield, 2)}% on ${pretty(bar.asOf)} minus US 10Y ${fmt(bar.us10y, 2)}% on ${pretty(bar.us10yDate)} = ${bar.spreadBp} bp. ${bar.source}`,
   })));
 }

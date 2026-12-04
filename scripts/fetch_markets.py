@@ -17,7 +17,6 @@ MARKETS = [
     {"id": "qqq", "name": "QQQ", "subtitle": "Invesco QQQ (Nasdaq-100)", "symbol": "QQQ", "decimals": 2, "unit": ""},
     {"id": "tnx", "name": "10-Year Yield", "subtitle": "US Treasury yield", "symbol": "^TNX", "decimals": 3, "unit": "%"},
     {"id": "bonds", "name": "Bonds", "subtitle": "30-Year Treasury bond futures", "symbol": "ZB=F", "decimals": 3, "unit": ""},
-    {"id": "dollar", "name": "US Dollar", "subtitle": "Dollar index", "symbol": "DX-Y.NYB", "decimals": 2, "unit": ""},
     {"id": "gold", "name": "Gold", "subtitle": "Gold futures", "symbol": "GC=F", "decimals": 1, "unit": ""},
 ]
 
@@ -376,6 +375,35 @@ def place_sofr(series, axis):
     return out
 
 
+# ---------- Broad Dollar Index (v1.22) ----------
+# The Dollar panel uses the Fed's nominal broad trade-weighted dollar index (goods and services, Jan 2006 = 100)
+# from FRED DTWEXBGS. It is a daily series published weekly (about a one-week lag). Only real print dates on the
+# shared axis are kept (no forward-fill), like SOFR. The volume strip stays traded dollar volume (DX futures, else
+# UUP), since the broad index itself is not traded. Keeps last good data if FRED fails.
+DOLLAR_META = {
+    "id": "dollar", "name": "Broad Dollar Index", "symbol": "DTWEXBGS",
+    "subtitle": "Fed nominal broad dollar index (FRED), updates weekly",
+    "decimals": 2, "unit": "",
+}
+
+
+def build_broad_dollar(start_date, end_date):
+    d0 = datetime.strptime(start_date, "%Y-%m-%d")
+    since = (d0 - timedelta(days=SMA_N * 7 // 5 + 60)).strftime("%Y-%m-%d")  # SMA warm-up
+    pts = [(d, v) for d, v in fetch_fred("DTWEXBGS", since) if d <= end_date]
+    dates, vals = [d for d, _ in pts], [v for _, v in pts]
+    if len(vals) < SMA_N + 50:
+        raise RuntimeError(f"dollar: not enough history ({len(vals)})")
+    sma = [None] * len(vals)
+    run = sum(vals[:SMA_N]); sma[SMA_N - 1] = run / SMA_N
+    for i in range(SMA_N, len(vals)):
+        run += vals[i] - vals[i - SMA_N]; sma[i] = run / SMA_N
+    i0 = max(next(i for i, d in enumerate(dates) if d >= start_date), SMA_N - 1)
+    return {**DOLLAR_META, "dates": dates[i0:], "close": [round(v, 4) for v in vals[i0:]],
+            "sma150": [round(v, 4) for v in sma[i0:]], "volume": build_volume("dollar", dates[i0]),
+            "source": "FRED: DTWEXBGS", "latestObs": {"DTWEXBGS": dates[-1]}}
+
+
 def align(markets):
     """Shared calendar (v1.12): keep a date only if at least half the panels traded it, and start every
     panel on the same first day. Drops lone holiday stubs (e.g. futures/ICE bars on Jul 4 or Memorial
@@ -428,6 +456,21 @@ def main():
         liq = old.get(LIQ["id"])
     if liq:
         out["markets"].append(place_liquidity(liq, axis))
+    # Broad Dollar (v1.22): not part of align(); placed on the shared axis. Keeps last good data if FRED fails.
+    prev_d = old.get("dollar")
+    if prev_d and prev_d.get("symbol") != DOLLAR_META["symbol"]:
+        prev_d = None  # an older Yahoo DXY entry is not the broad index; ignore it
+    try:
+        placed = place_sofr(build_broad_dollar(axis[0], axis[-1]), axis)
+        print("ok FRED DTWEXBGS", placed["lastDate"], placed["last"])
+        out["markets"].append(placed)
+    except Exception as e:
+        print("FAIL FRED DTWEXBGS", e, file=sys.stderr)
+        if prev_d:
+            try:
+                out["markets"].append(place_sofr(prev_d, axis))
+            except Exception:
+                out["markets"].append(prev_d)
     # SOFR: not part of align(); placed on the shared axis. Keeps last good data if FRED fails.
     prev = old.get(SOFR_META["id"])
     if prev and (prev.get("spread") or "sma150" not in prev):
@@ -450,7 +493,7 @@ def main():
 
     try:
         from fetch_dxy_gold import write_dxy_gold
-        write_dxy_gold(fetch)
+        write_dxy_gold(fetch, dollar_fn=lambda since: fetch_fred("DTWEXBGS", since))
     except Exception as e:
         # Sibling series for the DXY tab; a failure must not block markets.json.
         print("FAIL dxy-gold", e, file=sys.stderr)

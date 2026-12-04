@@ -59,7 +59,7 @@
   const ORDER = ["stocks", "qqq", "tnx", "bonds", "dollar", "gold", "liquidity", "sofr"]; // liquidity and SOFR are not in the Outlook score
   const PLACEHOLDER = [
     ["Stocks", "S&P 500 Equal Weight"], ["QQQ", "Invesco QQQ (Nasdaq-100)"], ["10-Year Yield", "US Treasury yield"],
-    ["Bonds", "30-Year Treasury bond futures"], ["US Dollar", "Dollar index"], ["Gold", "Gold futures"]];
+    ["Bonds", "30-Year Treasury bond futures"], ["Broad Dollar Index", "Fed nominal broad dollar index (FRED), updates weekly"], ["Gold", "Gold futures"]];
   const COLORS = { bullish: "#2ee6a0", bearish: "#ff4d6a", mixed: "#ff8a2b" };
   const NS = "http://www.w3.org/2000/svg";
 
@@ -618,8 +618,9 @@
       tip.hidden = false;
       const r = svg.getBoundingClientRect(), pr = (tip.offsetParent || wrap).getBoundingClientRect();
       const tw = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(r.left - pr.left + (xx / W) * r.width - tw / 2, 4), pr.width - tw - 4) + "px";
-      tip.style.top = Math.max(4, r.top - pr.top + 8) + "px";
+      const z = window.fmZoom ? window.fmZoom() : 1; // font-size step (v1.22): rects are screen px, styles are CSS px
+      tip.style.left = Math.min(Math.max((r.left - pr.left + (xx / W) * r.width) / z - tw / 2, 4), pr.width / z - tw - 4) + "px";
+      tip.style.top = Math.max(4, (r.top - pr.top) / z + 8) + "px";
     };
     let hideTimer = null;
     const hideHover = () => { hover.setAttribute("visibility", "hidden"); tip.hidden = true; };
