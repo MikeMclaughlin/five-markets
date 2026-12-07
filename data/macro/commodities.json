@@ -7,7 +7,7 @@
     "source": "Yahoo GC=F",
     "fallback": false,
     "delayed": false,
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-07",
     "points": [
       {
         "date": "2024-12-06",
@@ -2016,6 +2016,10 @@
       {
         "date": "2026-12-04",
         "value": 3783.300048828125
+      },
+      {
+        "date": "2026-12-07",
+        "value": 3835.89990234375
       }
     ]
   },
@@ -2024,7 +2028,7 @@
     "source": "Yahoo CL=F",
     "fallback": false,
     "delayed": false,
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-07",
     "points": [
       {
         "date": "2024-12-06",
@@ -4033,12 +4037,16 @@
       {
         "date": "2026-12-04",
         "value": 83.1500015258789
+      },
+      {
+        "date": "2026-12-07",
+        "value": 83.08999633789062
       }
     ]
   },
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-07",
   "fallback": false,
   "delayed": false,
   "status": "ok",
-  "fetchedAt": "2026-12-06T23:07:29.599Z"
+  "fetchedAt": "2026-12-07T00:12:06.411Z"
 }
