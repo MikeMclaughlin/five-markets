@@ -1,7 +1,7 @@
 {
   "version": "1.22",
   "service": "five-markets-macro",
-  "generatedAt": "2026-12-07T12:11:18.161Z",
+  "generatedAt": "2026-12-07T13:07:31.725Z",
   "status": "ok",
   "series": {
     "eurusd": {
@@ -12,7 +12,7 @@
       "delayed": false,
       "source": "ECB EXR D.USD.EUR.SP00.A",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:05.815Z"
+      "fetchedAt": "2026-12-07T13:06:51.600Z"
     },
     "dxy": {
       "status": "ok",
@@ -22,7 +22,7 @@
       "delayed": false,
       "source": "Yahoo DX-Y.NYB (ICE Dollar Index, unofficial)",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:13.597Z"
+      "fetchedAt": "2026-12-07T13:07:07.211Z"
     },
     "treasury": {
       "status": "ok",
@@ -32,7 +32,7 @@
       "delayed": false,
       "source": "US Treasury daily yield curve CSV 2025-2026",
       "error": null,
-      "fetchedAt": "2026-12-07T12:10:59.367Z"
+      "fetchedAt": "2026-12-07T13:06:45.953Z"
     },
     "fx": {
       "status": "ok",
@@ -42,7 +42,7 @@
       "delayed": false,
       "source": "ECB EXR daily, D.USD+JPY+GBP+CHF+CAD+AUD+NZD+SEK+NOK.EUR.SP00.A",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:07.879Z"
+      "fetchedAt": "2026-12-07T13:06:51.512Z"
     },
     "cftc": {
       "status": "ok",
@@ -52,7 +52,7 @@
       "delayed": false,
       "source": "CFTC Socrata 6dca-aqww",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:00.448Z"
+      "fetchedAt": "2026-12-07T13:06:47.015Z"
     },
     "bunds": {
       "status": "ok",
@@ -62,7 +62,7 @@
       "delayed": false,
       "source": "Bundesbank BBSIS Svensson daily, 2-year R02XX and 10-year R10XX",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:00.546Z"
+      "fetchedAt": "2026-12-07T13:06:46.668Z"
     },
     "bonds": {
       "status": "stale",
@@ -71,8 +71,8 @@
       "proxy": false,
       "delayed": false,
       "source": null,
-      "error": "France: HTTP 503 for https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?format=csvdata&startPeriod=2024-01; Italy: HTTP 503 for https://data-api.ecb.europa.eu/service/data/IRS/M.IT.L.L40.CI.0000.EUR.N.Z?format=csvdata&startPeriod=2024-01",
-      "fetchedAt": "2026-12-07T12:11:13.364Z"
+      "error": "Switzerland: OECD: HTTP 500 for https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHE.M.IRLT.PA._Z._Z._Z._Z.N?startPeriod=2024-01; SNB: SNB 10-year ends 2025-07-31, older than the stored print 2026-10-31; France: HTTP 503 for https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?format=csvdata&startPeriod=2024-01; Italy: HTTP 503 for https://data-api.ecb.europa.eu/service/data/IRS/M.IT.L.L40.CI.0000.EUR.N.Z?format=csvdata&startPeriod=2024-01",
+      "fetchedAt": "2026-12-07T13:07:07.014Z"
     },
     "policy-rates": {
       "status": "ok",
@@ -82,7 +82,7 @@
       "delayed": false,
       "source": "NY Fed EFFR (with target range); ECB €STR and deposit facility rate",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:18.150Z"
+      "fetchedAt": "2026-12-07T13:07:31.704Z"
     },
     "real-yield": {
       "status": "ok",
@@ -92,7 +92,7 @@
       "delayed": false,
       "source": "US Treasury daily real yield curve, 10 YR",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:00.103Z"
+      "fetchedAt": "2026-12-07T13:06:46.179Z"
     },
     "commodities": {
       "status": "ok",
@@ -102,7 +102,7 @@
       "delayed": false,
       "source": null,
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:13.814Z"
+      "fetchedAt": "2026-12-07T13:07:07.336Z"
     },
     "auctions": {
       "status": "ok",
@@ -112,7 +112,7 @@
       "delayed": false,
       "source": "TreasuryDirect TA_WS securities/auctioned",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:00.342Z"
+      "fetchedAt": "2026-12-07T13:06:46.230Z"
     },
     "fx-yahoo": {
       "status": "ok",
@@ -122,7 +122,7 @@
       "delayed": false,
       "source": "Yahoo FX spot quotes",
       "error": null,
-      "fetchedAt": "2026-12-07T12:11:14.772Z"
+      "fetchedAt": "2026-12-07T13:07:07.832Z"
     },
     "meetings": {
       "status": "ok",
