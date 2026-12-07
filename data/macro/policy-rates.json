@@ -2994,13 +2994,19 @@
         "value": 3.89,
         "targetFrom": 3.75,
         "targetTo": 4
+      },
+      {
+        "date": "2026-12-04",
+        "value": 3.89,
+        "targetFrom": 3.75,
+        "targetTo": 4
       }
     ],
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "source": "NY Fed Markets Data API, unsecured EFFR (percentRate, targetRateFrom, targetRateTo)",
     "sourceUrl": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-09-28&endDate=2026-12-07",
     "last": {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "value": 3.89,
       "targetFrom": 3.75,
       "targetTo": 4
@@ -22496,6 +22502,6 @@
       "value": 2.5
     }
   },
-  "fetchedAt": "2026-12-07T13:07:31.704Z",
+  "fetchedAt": "2026-12-07T14:16:38.643Z",
   "status": "ok"
 }
