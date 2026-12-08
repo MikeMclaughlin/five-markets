@@ -18084,6 +18084,7 @@
       }
     ]
   },
-  "fetchedAt": "2026-12-08T13:15:03.575Z",
-  "status": "ok"
+  "fetchedAt": "2026-12-08T14:15:59.063Z",
+  "status": "stale",
+  "error": "HTTP 503 for https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CHF+CAD+AUD+NZD+SEK+NOK.EUR.SP00.A?format=csvdata&startPeriod=2024-01-01"
 }

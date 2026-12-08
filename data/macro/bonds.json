@@ -85,14 +85,14 @@
     },
     {
       "country": "Canada",
-      "yield": 3.77,
-      "asOf": "2026-12-04",
+      "yield": 3.75,
+      "asOf": "2026-12-07",
       "frequency": "daily",
       "badges": [],
       "source": "Bank of Canada Valet BD.CDN.10YR.DQ.YLD",
       "us10y": 5.01,
-      "us10yDate": "2026-12-04",
-      "spreadBp": -124,
+      "us10yDate": "2026-12-07",
+      "spreadBp": -126,
       "status": "ok"
     },
     {
@@ -111,5 +111,5 @@
     }
   ],
   "crosschecks": [],
-  "fetchedAt": "2026-12-08T13:15:18.789Z"
+  "fetchedAt": "2026-12-08T14:16:17.277Z"
 }
