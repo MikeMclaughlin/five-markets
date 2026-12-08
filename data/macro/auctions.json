@@ -5,8 +5,8 @@
   "definition": "TreasuryDirect auctioned securities. Includes Notes and Bonds only (bills excluded). TIPS are included when TreasuryDirect classifies them as a Note or Bond.",
   "source": "TreasuryDirect TA_WS securities/auctioned",
   "sourceUrl": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=420",
-  "asOf": "2026-12-07",
-  "average": 2.561,
+  "asOf": "2026-12-08",
+  "average": 2.563,
   "auctions": [
     {
       "cusip": "912810UN6",
@@ -684,15 +684,6 @@
       "highYield": 4.627
     },
     {
-      "cusip": "91282CRX1",
-      "date": "2026-11-10",
-      "securityType": "Note",
-      "securityTerm": "10-Year",
-      "tips": false,
-      "bidToCover": 2.46,
-      "highYield": 5.02
-    },
-    {
       "cusip": "912810UY2",
       "date": "2026-11-12",
       "securityType": "Bond",
@@ -763,8 +754,17 @@
       "tips": false,
       "bidToCover": 2.74,
       "highYield": 4.819
+    },
+    {
+      "cusip": "91282CRX1",
+      "date": "2026-12-08",
+      "securityType": "Note",
+      "securityTerm": "9-Year 11-Month",
+      "tips": false,
+      "bidToCover": 2.64,
+      "highYield": 4.977
     }
   ],
-  "fetchedAt": "2026-12-08T17:06:43.304Z",
+  "fetchedAt": "2026-12-08T18:07:04.356Z",
   "status": "ok"
 }

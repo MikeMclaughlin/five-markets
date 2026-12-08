@@ -2,6 +2,6 @@
   "id": "policy-rates",
   "status": "error",
   "error": "HTTP 503 for https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata&startPeriod=2020-01-01",
-  "fetchedAt": "2026-12-08T17:07:10.418Z",
+  "fetchedAt": "2026-12-08T18:07:33.667Z",
   "points": []
 }
