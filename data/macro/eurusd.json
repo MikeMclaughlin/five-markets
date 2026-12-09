@@ -7213,7 +7213,6 @@
       "value": 1.145147
     }
   ],
-  "fetchedAt": "2026-12-09T06:13:18.369Z",
-  "status": "stale",
-  "error": "HTTP 503 for https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=1999-01-01"
+  "fetchedAt": "2026-12-09T07:06:25.062Z",
+  "status": "ok"
 }
