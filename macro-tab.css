@@ -177,7 +177,7 @@
   position: fixed; z-index: 40; display: none;
   max-width: 280px; padding: 8px 10px; border-radius: 8px;
   background: #0e1524; color: #f4f7fb; border: 1px solid rgba(148,163,184,.3);
-  font-size: 12px; line-height: 1.35; pointer-events: none;
+  font-size: 12px; line-height: 1.35; pointer-events: none; white-space: pre-line;
   box-shadow: 0 8px 24px rgba(0,0,0,.35);
 }
 
@@ -203,3 +203,6 @@
 .gm .chart svg{min-height:0;width:100%;height:100%;display:block;}
 .gm .kpi-wide{display:grid;}
 .gm .spark svg{min-height:0;}
+
+/* G7 Yield Curves legend: one wrapped row, country plus its as-of date */
+.gm .card #g7-legend.legend-row{display:flex;flex-wrap:wrap;gap:6px 18px;}

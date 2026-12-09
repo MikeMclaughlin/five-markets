@@ -44,6 +44,7 @@
     <button type="button" role="tab" id="tabBtnDxy" data-tab="dxy" aria-controls="tab-dxy" aria-selected="false">Broad Dollar vs Gold &amp; Central Banks</button>
     <button type="button" role="tab" id="tabBtnMacro" data-tab="macro" aria-controls="tab-macro" aria-selected="false">Global Macro</button>
     <button type="button" role="tab" id="tabBtnIndicators" data-tab="indicators" aria-controls="tab-indicators" aria-selected="false">Macro Indicators</button>
+    <button type="button" role="tab" id="tabBtnCurves" data-tab="curves" aria-controls="tab-curves" aria-selected="false">G7 Yield Curves</button>
   </nav>
 
   <div id="tab-markets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMarkets">
@@ -127,7 +128,7 @@
   <footer>
     <span>Data: Yahoo Finance daily closes (^SPXEW, QQQ, ^TNX, ZB=F, GC=F) · Broad Dollar Index: FRED DTWEXBGS, updates weekly · Global Liquidity: FRED, updates weekly · SOFR: FRED rate, NY Fed volume</span>
     <span>Data as of: <b id="lastUpdated">—</b></span>
-    <span>v1.22</span>
+    <span>v1.23</span>
   </footer>
   </div><!-- #tab-markets -->
 
@@ -281,6 +282,26 @@
         <div class="gm-fresh"></div>
       </footer>
       </div>
+    </div>
+  </div>
+  <div id="tab-curves" class="tab-panel gm" role="tabpanel" aria-labelledby="tabBtnCurves" hidden>
+    <div class="gm-page">
+      <header class="header">
+        <div>
+          <h1>G7 Yield Curves</h1>
+          <p class="subtitle">Government bond yields by maturity: US, Canada, UK, Germany, France, Italy, Japan · <span class="gm-updated">Updated …</span></p>
+        </div>
+      </header>
+      <article class="card">
+        <h2>Sovereign yield curves</h2>
+        <p class="sub" id="g7-sub">Yield (%) against maturity. Hover a maturity to see each country's yield and its as-of date.</p>
+        <div class="chart tall" id="g7-chart"></div>
+        <div class="legend-row" id="g7-legend"></div>
+        <div class="sub" id="g7-sources"></div>
+      </article>
+      <footer class="foot">
+        <div class="gm-fresh"></div>
+      </footer>
     </div>
   </div>
   <div id="gmTip" class="tip"></div>
