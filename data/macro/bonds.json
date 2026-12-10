@@ -27,14 +27,14 @@
     },
     {
       "country": "Japan",
-      "yield": 2.72,
-      "asOf": "2026-12-08",
+      "yield": 2.694,
+      "asOf": "2026-12-09",
       "frequency": "daily",
       "badges": [],
       "source": "Japan MOF JGB yield curve, 10Y (English history + current-month Shift-JIS file)",
-      "us10y": 5.01,
-      "us10yDate": "2026-12-08",
-      "spreadBp": -229,
+      "us10y": 4.92,
+      "us10yDate": "2026-12-09",
+      "spreadBp": -223,
       "status": "ok"
     },
     {
@@ -107,5 +107,5 @@
     }
   ],
   "crosschecks": [],
-  "fetchedAt": "2026-12-10T00:15:34.307Z"
+  "fetchedAt": "2026-12-10T01:07:24.883Z"
 }
