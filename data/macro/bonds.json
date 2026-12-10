@@ -5,8 +5,8 @@
   "asOf": "2026-12-09",
   "us10ySource": "US Treasury daily yield curve, 10 Yr",
   "note": "Each spread uses the US 10Y on the closest Treasury date on or before that country's own date. A country whose source fails keeps its previous yield and as-of date.",
-  "status": "stale",
-  "error": "Switzerland: OECD: HTTP 500 for https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHE.M.IRLT.PA._Z._Z._Z._Z.N?startPeriod=2024-01; SNB: SNB 10-year ends 2025-07-31, older than the stored print 2026-10-31",
+  "status": "ok",
+  "error": null,
   "bars": [
     {
       "country": "Switzerland",
@@ -15,15 +15,13 @@
       "frequency": "monthly",
       "badges": [
         "monthly",
-        "delayed",
-        "stale"
+        "delayed"
       ],
       "source": "OECD SDMX DF_FINMARK IRLT monthly, Switzerland",
       "us10y": 4.94,
       "us10yDate": "2026-10-30",
       "spreadBp": -443,
-      "status": "stale",
-      "error": "OECD: HTTP 500 for https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHE.M.IRLT.PA._Z._Z._Z._Z.N?startPeriod=2024-01; SNB: SNB 10-year ends 2025-07-31, older than the stored print 2026-10-31"
+      "status": "ok"
     },
     {
       "country": "Japan",
@@ -107,5 +105,5 @@
     }
   ],
   "crosschecks": [],
-  "fetchedAt": "2026-12-10T18:08:57.479Z"
+  "fetchedAt": "2026-12-10T19:16:35.825Z"
 }
