@@ -219,7 +219,7 @@
 .gm .liq-cls{display:grid;grid-template-columns:repeat(8,1fr);margin-top:6px;}
 .gm .liq-cl{text-align:center;color:#e6e8ec;font-size:12.5px;}
 .gm .liq-bar{position:relative;flex:0 0 auto;width:92px;height:416px;}
-.gm .liq-bar-fill{position:absolute;left:0;top:0;width:16px;height:416px;background:linear-gradient(to bottom,#67001f,#b2182b,#d6604d,#f4a582,#fddbc7,#f7f7f7,#d1e5f0,#92c5de,#4393c3,#2166ac,#053061);}
+.gm .liq-bar-fill{position:absolute;left:0;top:0;width:16px;height:416px;background:linear-gradient(to bottom,#a52f3a,#25324f,#2f6fb8);}
 .gm .liq-bar-ticks{position:absolute;left:22px;top:0;height:416px;display:flex;flex-direction:column;justify-content:space-between;margin:-7px 0;font-size:11px;color:var(--muted);}
 .gm .liq-bar-title{position:absolute;left:68px;top:208px;transform:translate(-50%,-50%) rotate(90deg);color:var(--muted);font-size:12px;}
 .gm #liq-corr{margin-top:12px;}
