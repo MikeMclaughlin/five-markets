@@ -93,19 +93,17 @@
     },
     {
       "country": "Australia",
-      "yield": 4.917,
-      "asOf": "2026-12-02",
+      "yield": 4.762,
+      "asOf": "2026-12-09",
       "frequency": "daily",
-      "badges": [
-        "delayed"
-      ],
+      "badges": [],
       "source": "RBA statistical table F2, Australian Government 10 year bond",
-      "us10y": 5.07,
-      "us10yDate": "2026-12-02",
-      "spreadBp": -15,
+      "us10y": 4.92,
+      "us10yDate": "2026-12-09",
+      "spreadBp": -16,
       "status": "ok"
     }
   ],
   "crosschecks": [],
-  "fetchedAt": "2026-12-11T02:16:59.147Z"
+  "fetchedAt": "2026-12-11T03:08:21.290Z"
 }
