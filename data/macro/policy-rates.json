@@ -8,12 +8,6 @@
   "effr": {
     "points": [
       {
-        "date": "2024-12-10",
-        "value": 4.58,
-        "targetFrom": 4.5,
-        "targetTo": 4.75
-      },
-      {
         "date": "2024-12-11",
         "value": 4.58,
         "targetFrom": 4.5,
@@ -3016,7 +3010,7 @@
     ],
     "asOf": "2026-12-09",
     "source": "NY Fed Markets Data API, unsecured EFFR (percentRate, targetRateFrom, targetRateTo)",
-    "sourceUrl": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-10-01&endDate=2026-12-10",
+    "sourceUrl": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-10-02&endDate=2026-12-11",
     "last": {
       "date": "2026-12-09",
       "value": 3.89,
@@ -3026,10 +3020,6 @@
   },
   "estr": {
     "points": [
-      {
-        "date": "2024-12-10",
-        "value": 3.163
-      },
       {
         "date": "2024-12-11",
         "value": 3.164
@@ -22534,6 +22524,6 @@
       "value": 2.5
     }
   },
-  "fetchedAt": "2026-12-10T23:08:15.737Z",
+  "fetchedAt": "2026-12-11T00:09:45.079Z",
   "status": "ok"
 }
