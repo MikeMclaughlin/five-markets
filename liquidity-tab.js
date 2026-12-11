@@ -198,7 +198,9 @@
     if (!host || !doc) return;
     const { labels, matrix } = doc.corr;
     const cells = matrix.map((row, i) => row.map((v, j) =>
-      i === j
+      j > i
+        ? `<div class="liq-cell liq-blank"></div>`
+        : i === j
         ? `<div class="liq-cell" data-i="${i}" data-j="${j}" style="background:#25324f;color:#fff">–</div>`
         : `<div class="liq-cell" data-i="${i}" data-j="${j}" style="background:${scale(v)};color:#fff">${minus(v.toFixed(2))}</div>`).join("")).join("");
     const rowLabels = labels.map((l) => `<div class="liq-rl">${l}</div>`).join("");
