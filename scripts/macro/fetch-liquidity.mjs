@@ -175,6 +175,22 @@ export function buildLiquidity(raw, endIso) {
     weeks.map((_, i) => (i ? diff(L.UST10Y, i) : null)),
   ].map((a) => view.map((i) => a[i]));
   const matrix = chg.map((a) => chg.map((b) => Math.round(corr(a, b) * 10000) / 10000));
+
+  // Rolling 52-week correlations of weekly changes (same weekly changes as the grid)
+  const rollCorr = (a, b) => chg[0].map((_, j) => {
+    if (j < 51) return null;
+    const x = a.slice(j - 51, j + 1), y = b.slice(j - 51, j + 1);
+    if (x.some((v) => v == null) || y.some((v) => v == null)) return null;
+    return Math.round(corr(x, y) * 10000) / 10000;
+  });
+  const ci = Object.fromEntries(CORR_LABELS.map((l, i) => [l, i]));
+  const rolling = {
+    window: 52,
+    pairs: [
+      { id: "SPX_10Y", label: "S&P 500 vs 10Y yield", values: rollCorr(chg[ci["S&P 500"]], chg[ci["10Y yield"]]) },
+      { id: "DXY_GOLD", label: "Dollar (DXY) vs Gold", values: rollCorr(chg[ci.DXY], chg[ci.Gold]) },
+    ],
+  };
   const n = view.filter((_, j) => chg.every((a) => a[j] != null)).length;
 
   // daily rate levels for the bottom panel
@@ -203,6 +219,7 @@ export function buildLiquidity(raw, endIso) {
     latest,
     globalLiquidity: { value: Math.round(glob.at(-1) * 100) / 100, date: toIso(endDay), unit: "USD bn" },
     corr: { labels: CORR_LABELS, matrix, n },
+    rolling,
     policy: POLICY,
     sources: asOf,
     source: "FRED (WALCL, WTREGEN, RRPONTSYD, ECBASSETSW, JPNASSETS, DEXUSEU, DEXJPUS, SOFR, DGS10) and Yahoo Finance (^GSPC, QQQ, TLT, DX-Y.NYB, GC=F, ^TNX fallback)",

@@ -214,6 +214,86 @@
     });
   }
 
+
+  // Rolling 52-week correlations (v1.23 mockup)
+  const ROLL = [
+    { id: "SPX_10Y", label: "S&P 500 vs 10Y yield", color: "#4aa3ff" },
+    { id: "DXY_GOLD", label: "Dollar (DXY) vs Gold", color: "#ff9f4a" },
+  ];
+  const corrTxt = (v) => minus(`${v > 0 ? "+" : ""}${v.toFixed(2)}`);
+  function drawRolling() {
+    const host = document.getElementById("liq-roll");
+    if (!host || !doc) return;
+    const W = Math.floor(host.clientWidth);
+    if (W < 320) return;
+    const pairs = ROLL.map((r) => ({ ...r, values: doc.rolling?.pairs?.find((p) => p.id === r.id)?.values }));
+    if (pairs.some((p) => !p.values)) { host.innerHTML = `<div class="empty">Rolling correlations are not available yet</div>`; return; }
+    const narrow = W < 640;
+    const padL = 52, padR = narrow ? 118 : 176, top = 8, plotH = narrow ? 240 : 320, axisH = 28;
+    const H = top + plotH + axisH, plotW = W - padL - padR;
+    const x0 = day(doc.view.start), x1 = day(doc.view.end);
+    const xOf = (iso) => padL + ((day(iso) - x0) / (x1 - x0)) * plotW;
+    const yOf = (v) => top + ((1.08 - v) / 2.16) * plotH;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img" });
+    svg.style.display = "block";
+    svg.setAttribute("aria-label", "Rolling 52-week correlations");
+    const endIso = doc.view.end;
+    for (const b of doc.policy.map((b) => ({ ...b, to: b.to || endIso })).filter((b) => b.to > doc.view.start)) {
+      const a = Math.max(xOf(b.from), padL), z = Math.min(xOf(b.to), padL + plotW);
+      svg.appendChild(el("rect", { x: a, y: top, width: Math.max(0, z - a), height: plotH, fill: BAND[b.kind] }));
+    }
+    for (const t of [-1, -0.5, 0, 0.5, 1]) {
+      svg.appendChild(el("line", { x1: padL, x2: padL + plotW, y1: yOf(t), y2: yOf(t), stroke: GRID }));
+      svg.appendChild(el("text", { x: padL - 8, y: yOf(t) + 4, fill: MUTED, "font-size": 12, "text-anchor": "end" }, minus(t.toFixed(1))));
+    }
+    svg.appendChild(el("line", { x1: padL, x2: padL + plotW, y1: yOf(0), y2: yOf(0), stroke: "rgba(226,232,236,0.38)" }));
+    svg.appendChild(el("text", { x: 14, y: top + plotH / 2, fill: MUTED, "font-size": 12, "font-weight": 600, "text-anchor": "middle", transform: `rotate(-90 14 ${top + plotH / 2})` }, "Correlation"));
+    for (let y = Number(doc.view.start.slice(0, 4)); y <= Number(doc.view.end.slice(0, 4)) + 1; y++) {
+      const iso = `${y}-01-01`;
+      if (iso < doc.view.start || iso > doc.view.end) continue;
+      svg.appendChild(el("line", { x1: xOf(iso), x2: xOf(iso), y1: top + plotH, y2: top + plotH + 4, stroke: MUTED }));
+      svg.appendChild(el("text", { x: xOf(iso), y: top + plotH + 19, fill: MUTED, "font-size": 12, "text-anchor": "middle" }, String(y)));
+    }
+    const weekX = doc.weeks.map(xOf);
+    const ends = [];
+    for (const p of pairs) {
+      let d = "", pen = false;
+      p.values.forEach((v, i) => {
+        if (v == null) { pen = false; return; }
+        d += `${pen ? "L" : "M"}${weekX[i].toFixed(1)},${yOf(v).toFixed(1)}`;
+        pen = true;
+      });
+      svg.appendChild(el("path", { d, fill: "none", stroke: p.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      const li = p.values.map((v, i) => (v == null ? -1 : i)).filter((i) => i >= 0).at(-1);
+      ends.push({ p, v: p.values[li], i: li });
+    }
+    const items = ends.map((e) => ({ ...e, y: yOf(e.v) }));
+    spread(items, 16, top + 8, top + plotH - 6);
+    for (const it of items) {
+      const xr = weekX[it.i];
+      svg.appendChild(el("circle", { cx: xr, cy: it.y, r: 4.5, fill: it.p.color }));
+      if (Math.abs(it.ly - it.y) > 3) svg.appendChild(el("line", { x1: xr, y1: it.y, x2: padL + plotW + 10, y2: it.ly, stroke: it.p.color, "stroke-width": 0.8 }));
+      svg.appendChild(el("text", { x: padL + plotW + 12, y: it.ly + 4, fill: it.p.color, "font-size": 12, "font-weight": 600 }, `${it.p.label}  ${corrTxt(it.v)}`));
+    }
+    document.getElementById("liq-roll-sub").textContent = `${monYear(doc.view.start)} – ${long(doc.asOf)}`;
+    const cross = el("line", { y1: top, y2: top + plotH, stroke: "rgba(230,232,236,0.55)", "stroke-dasharray": "3 3", visibility: "hidden" });
+    svg.appendChild(cross);
+    const overlay = el("rect", { x: padL, y: top, width: plotW, height: plotH, fill: "transparent" });
+    overlay.addEventListener("mousemove", (event) => {
+      const rect = svg.getBoundingClientRect();
+      const px = ((event.clientX - rect.left) / rect.width) * W;
+      let best = 0;
+      for (let i = 1; i < weekX.length; i++) if (Math.abs(weekX[i] - px) < Math.abs(weekX[best] - px)) best = i;
+      cross.setAttribute("x1", weekX[best]); cross.setAttribute("x2", weekX[best]); cross.setAttribute("visibility", "visible");
+      const rows = pairs.map((p) => `${p.label}: ${p.values[best] == null ? "—" : corrTxt(p.values[best])}`);
+      showTip(event, `Week ending ${pretty(doc.weeks[best])}\n${rows.join("\n")}`);
+    });
+    overlay.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+    svg.appendChild(overlay);
+    host.innerHTML = "";
+    host.appendChild(svg);
+  }
+
   function groupedSources() {
     const s = doc.sources;
     const groups = new Map();
@@ -248,6 +328,7 @@
     drawText();
     drawMain();
     drawCorr();
+    drawRolling();
   }
 
   async function load() {
