@@ -214,6 +214,7 @@ function hasPayload(doc) {
   if (Array.isArray(doc.bars) && doc.bars.length) return true;
   if (Array.isArray(doc.auctions) && doc.auctions.length) return true;
   if (Array.isArray(doc.countries) && doc.countries.length) return true;
+  if (Array.isArray(doc.weeks) && doc.weeks.length) return true;
   if (doc.levels && Object.keys(doc.levels).length) return true;
   if (doc.fed?.points?.length || doc.ecb?.points?.length) return true;
   if (doc.effr?.length || doc.estr?.length || doc.dfr?.length) return true;
@@ -252,6 +253,7 @@ export function rebuildHealth(extra = {}) {
     "fx-yahoo",
     "meetings",
     "g7-curves",
+    "liquidity",
   ];
   const series = {};
   for (const name of files) {
