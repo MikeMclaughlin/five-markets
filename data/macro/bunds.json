@@ -5,7 +5,7 @@
   "source": "Bundesbank BBSIS Svensson daily, 2-year R02XX and 10-year R10XX",
   "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&startPeriod=2024-01-01",
   "note": "Published the next business day. Comma decimals in the source CSV.",
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "de2y": [
     {
       "date": "2024-01-02",
@@ -3002,6 +3002,10 @@
     {
       "date": "2026-12-10",
       "value": 3.03
+    },
+    {
+      "date": "2026-12-11",
+      "value": 2.97
     }
   ],
   "de10y": [
@@ -6000,8 +6004,12 @@
     {
       "date": "2026-12-10",
       "value": 3.24
+    },
+    {
+      "date": "2026-12-11",
+      "value": 3.2
     }
   ],
-  "fetchedAt": "2026-12-11T11:15:29.750Z",
+  "fetchedAt": "2026-12-11T12:10:05.133Z",
   "status": "ok"
 }
