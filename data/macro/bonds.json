@@ -2,7 +2,7 @@
   "id": "bonds",
   "name": "10Y government bond spread vs US Treasuries",
   "unit": "basis points (country yield minus US 10Y)",
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-14",
   "us10ySource": "US Treasury daily yield curve, 10 Yr",
   "note": "Each spread uses the US 10Y on the closest Treasury date on or before that country's own date. A country whose source fails keeps its previous yield and as-of date.",
   "status": "stale",
@@ -44,9 +44,9 @@
       "frequency": "daily",
       "badges": [],
       "source": "Bundesbank BBSIS 10-year",
-      "us10y": 4.88,
-      "us10yDate": "2026-12-11",
-      "spreadBp": -170,
+      "us10y": 4.86,
+      "us10yDate": "2026-12-14",
+      "spreadBp": -168,
       "status": "ok"
     },
     {
@@ -96,7 +96,9 @@
       "yield": 4.762,
       "asOf": "2026-12-09",
       "frequency": "daily",
-      "badges": [],
+      "badges": [
+        "delayed"
+      ],
       "source": "RBA statistical table F2, Australian Government 10 year bond",
       "us10y": 4.92,
       "us10yDate": "2026-12-09",
@@ -105,5 +107,5 @@
     }
   ],
   "crosschecks": [],
-  "fetchedAt": "2026-12-14T20:08:36.089Z"
+  "fetchedAt": "2026-12-14T21:09:24.952Z"
 }

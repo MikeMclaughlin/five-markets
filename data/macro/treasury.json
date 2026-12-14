@@ -5,7 +5,7 @@
   "source": "US Treasury daily yield curve CSV 2025-2026",
   "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
   "fallback": false,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-14",
   "tenors": {
     "3mo": "3M",
     "6mo": "6M",
@@ -4875,8 +4875,18 @@
       "5yr": 4.73,
       "10yr": 4.88,
       "30yr": 5.26
+    },
+    {
+      "date": "2026-12-14",
+      "3mo": 4.39,
+      "6mo": 4.58,
+      "1yr": 4.69,
+      "2yr": 4.72,
+      "5yr": 4.7,
+      "10yr": 4.86,
+      "30yr": 5.24
     }
   ],
-  "fetchedAt": "2026-12-14T20:08:11.278Z",
+  "fetchedAt": "2026-12-14T21:09:08.132Z",
   "status": "ok"
 }
