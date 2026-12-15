@@ -74,19 +74,23 @@ body.tab-dxy #tab-dxy{display:block}
 body.tab-macro #tab-markets,
 body.tab-indicators #tab-markets,
 body.tab-curves #tab-markets,
-body.tab-liquidity #tab-markets{
+body.tab-liquidity #tab-markets,
+body.tab-policybonds #tab-markets{
   height:0!important;overflow:hidden!important;visibility:hidden;
   margin:0!important;padding:0!important;border:0!important;
 }
 body.tab-macro .kicker,
 body.tab-indicators .kicker,
 body.tab-curves .kicker,
-body.tab-liquidity .kicker{display:none}
+body.tab-liquidity .kicker,
+body.tab-policybonds .kicker{display:none}
 body.tab-macro #tab-macro,
 body.tab-indicators #tab-indicators,
 body.tab-curves #tab-curves,
-body.tab-liquidity #tab-liquidity{display:block}
+body.tab-liquidity #tab-liquidity,
+body.tab-policybonds #tab-policybonds{display:block}
 #tab-macro[hidden],
 #tab-indicators[hidden],
 #tab-curves[hidden],
-#tab-liquidity[hidden]{display:none!important}
+#tab-liquidity[hidden],
+#tab-policybonds[hidden]{display:none!important}

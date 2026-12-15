@@ -223,3 +223,13 @@
 .gm .liq-bar-ticks{position:absolute;left:22px;top:0;height:416px;display:flex;flex-direction:column;justify-content:space-between;margin:-7px 0;font-size:11px;color:var(--muted);}
 .gm .liq-bar-title{position:absolute;left:68px;top:208px;transform:translate(-50%,-50%) rotate(90deg);color:var(--muted);font-size:12px;}
 .gm #liq-corr{margin-top:12px;}
+
+/* Policy vs Bonds tab */
+.gm .pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:10px;}
+.gm .pb-cell h3{margin:0 0 4px;font-size:13.5px;font-weight:600;color:#e6e8ec;}
+.gm .pb-mini{width:100%;min-width:0;}
+.gm .pb-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}
+.gm .pb-table th,.gm .pb-table td{text-align:right;padding:5px 8px;border-top:1px solid var(--card-border);}
+.gm .pb-table th:first-child,.gm .pb-table td:first-child{text-align:left;}
+.gm .pb-table th{color:var(--muted);font-weight:500;}
+@media (max-width:900px){.gm .pb-grid{grid-template-columns:1fr;}}

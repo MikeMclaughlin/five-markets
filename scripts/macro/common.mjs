@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import iconv from "iconv-lite";
 
-export const APP_VERSION = "1.23";
+export const APP_VERSION = "1.24";
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const DATA = path.join(ROOT, "data", "macro");
 
@@ -215,6 +215,7 @@ function hasPayload(doc) {
   if (Array.isArray(doc.auctions) && doc.auctions.length) return true;
   if (Array.isArray(doc.countries) && doc.countries.length) return true;
   if (Array.isArray(doc.weeks) && doc.weeks.length) return true;
+  if (doc.macro?.weeks?.length) return true;
   if (doc.levels && Object.keys(doc.levels).length) return true;
   if (doc.fed?.points?.length || doc.ecb?.points?.length) return true;
   if (doc.effr?.length || doc.estr?.length || doc.dfr?.length) return true;
@@ -254,6 +255,7 @@ export function rebuildHealth(extra = {}) {
     "meetings",
     "g7-curves",
     "liquidity",
+    "policy-bonds",
   ];
   const series = {};
   for (const name of files) {

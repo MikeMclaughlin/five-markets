@@ -42,8 +42,8 @@ async function retry(fn, tries = 3) {
   throw err;
 }
 
-async function fetchFred(id) {
-  const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=2019-01-01`;
+export async function fetchFred(id, cosd = "2019-01-01") {
+  const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${cosd}`;
   return retry(async () => {
     const rows = parseCsv(await fetchText(url, { headers: { "User-Agent": FRED_UA }, timeout: 40000 }));
     if (!rows.length || rows[0][1] !== id) throw new Error(`FRED ${id}: unexpected CSV header`);
@@ -57,7 +57,7 @@ async function fetchFred(id) {
   });
 }
 
-async function fetchYahoo({ symbol, adjusted }) {
+export async function fetchYahoo({ symbol, adjusted }) {
   const p1 = Math.floor(Date.parse("2020-06-01T00:00:00Z") / 1000);
   const p2 = Math.floor(Date.now() / 1000) + 2 * 86400;
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?period1=${p1}&period2=${p2}&interval=1d`;
@@ -79,12 +79,12 @@ async function fetchYahoo({ symbol, adjusted }) {
 
 // ---------- date helpers (days since epoch) ----------
 const DAY = 86400000;
-const toDay = (iso) => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY);
-const toIso = (day) => new Date(day * DAY).toISOString().slice(0, 10);
-const fridayOnOrAfter = (day) => day + ((5 - new Date(day * DAY).getUTCDay() + 7) % 7);
+export const toDay = (iso) => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY);
+export const toIso = (day) => new Date(day * DAY).toISOString().slice(0, 10);
+export const fridayOnOrAfter = (day) => day + ((5 - new Date(day * DAY).getUTCDay() + 7) % 7);
 
 // weekly last value per W-FRI bucket; the final (possibly partial) bucket is labelled `endDay`
-function weeklyLast(points, endDay, firstWeek, lastWeek) {
+export function weeklyLast(points, endDay, firstWeek, lastWeek) {
   const byWeek = new Map();
   for (const [d, v] of points) {
     const day = toDay(d);
@@ -111,7 +111,7 @@ function ffillDaily(points, startDay, endDay) {
   return arr;
 }
 
-function pct(arr, i, lag) {
+export function pct(arr, i, lag) {
   const a = arr[i], b = arr[i - lag];
   return a != null && b != null && b !== 0 ? (a / b - 1) * 100 : null;
 }
