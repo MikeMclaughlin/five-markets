@@ -174,6 +174,9 @@ const Chart = (() => {
           "stroke-linejoin": "round", "stroke-linecap": "round",
         }));
       }
+      if (s.markers) {
+        for (const p of pts) root.appendChild(node("circle", { cx: xOf(p.x), cy: yOf(p.y), r: 3, fill: s.color }));
+      }
       if (s.dot !== false) {
         const last = pts.at(-1);
         root.appendChild(node("circle", { cx: xOf(last.x), cy: yOf(last.y), r: 7, fill: s.color, opacity: "0.25" }));
@@ -211,6 +214,10 @@ const Chart = (() => {
     root.addEventListener("mousemove", (event) => {
       const rect = root.getBoundingClientRect();
       const px = ((event.clientX - rect.left) / rect.width) * w;
+      if (spec.hoverTip) {
+        const text = px < pad.l - 8 || px > w - pad.r + 8 ? null : spec.hoverTip((px - pad.l) / plotW);
+        return text ? tipAt(event, text) : hideTip();
+      }
       let best = null;
       for (const s of series) {
         for (const p of s.points) {

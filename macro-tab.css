@@ -177,7 +177,7 @@
   position: fixed; z-index: 40; display: none;
   max-width: 280px; padding: 8px 10px; border-radius: 8px;
   background: #0e1524; color: #f4f7fb; border: 1px solid rgba(148,163,184,.3);
-  font-size: 12px; line-height: 1.35; pointer-events: none;
+  font-size: 12px; line-height: 1.35; pointer-events: none; white-space: pre-line;
   box-shadow: 0 8px 24px rgba(0,0,0,.35);
 }
 
@@ -203,3 +203,33 @@
 .gm .chart svg{min-height:0;width:100%;height:100%;display:block;}
 .gm .kpi-wide{display:grid;}
 .gm .spark svg{min-height:0;}
+
+/* G7 Yield Curves legend: one wrapped row, country plus its as-of date */
+.gm .card #g7-legend.legend-row{display:flex;flex-wrap:wrap;gap:6px 18px;}
+
+/* Liquidity Cycle tab */
+.gm .liq-chart{width:100%;min-width:0;}
+.gm .liq-notes p{margin:6px 0;}
+.gm .liq-corr-wrap{display:flex;gap:28px;align-items:flex-start;max-width:900px;}
+.gm .liq-corr-grid{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto;}
+.gm .liq-rls{display:grid;grid-template-rows:repeat(8,52px);}
+.gm .liq-rl{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#e6e8ec;font-size:12.5px;}
+.gm .liq-cells{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,52px);}
+.gm .liq-cell{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:500;}
+.gm .liq-cls{display:grid;grid-template-columns:repeat(8,1fr);margin-top:6px;}
+.gm .liq-cl{text-align:center;color:#e6e8ec;font-size:12.5px;}
+.gm .liq-bar{position:relative;flex:0 0 auto;width:92px;height:416px;}
+.gm .liq-bar-fill{position:absolute;left:0;top:0;width:16px;height:416px;background:linear-gradient(to bottom,#2f9e5b,#25324f,#a52f3a);}
+.gm .liq-bar-ticks{position:absolute;left:22px;top:0;height:416px;display:flex;flex-direction:column;justify-content:space-between;margin:-7px 0;font-size:11px;color:var(--muted);}
+.gm .liq-bar-title{position:absolute;left:68px;top:208px;transform:translate(-50%,-50%) rotate(90deg);color:var(--muted);font-size:12px;}
+.gm #liq-corr{margin-top:12px;}
+
+/* Policy vs Bonds tab */
+.gm .pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:10px;}
+.gm .pb-cell h3{margin:0 0 4px;font-size:13.5px;font-weight:600;color:#e6e8ec;}
+.gm .pb-mini{width:100%;min-width:0;}
+.gm .pb-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px;}
+.gm .pb-table th,.gm .pb-table td{text-align:right;padding:5px 8px;border-top:1px solid var(--card-border);}
+.gm .pb-table th:first-child,.gm .pb-table td:first-child{text-align:left;}
+.gm .pb-table th{color:var(--muted);font-weight:500;}
+@media (max-width:900px){.gm .pb-grid{grid-template-columns:1fr;}}

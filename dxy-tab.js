@@ -45,24 +45,33 @@
   };
   const NS = "http://www.w3.org/2000/svg";
 
-  const TAB_IDS = ["markets", "dxy", "macro", "indicators"];
+  const TAB_IDS = ["markets", "dxy", "macro", "indicators", "curves", "liquidity", "policybonds"];
   const tabBtns = {
     markets: document.getElementById("tabBtnMarkets"),
     dxy: document.getElementById("tabBtnDxy"),
     macro: document.getElementById("tabBtnMacro"),
     indicators: document.getElementById("tabBtnIndicators"),
+    curves: document.getElementById("tabBtnCurves"),
+    liquidity: document.getElementById("tabBtnLiquidity"),
+    policybonds: document.getElementById("tabBtnPolicyBonds"),
   };
   const panels = {
     markets: document.getElementById("tab-markets"),
     dxy: document.getElementById("tab-dxy"),
     macro: document.getElementById("tab-macro"),
     indicators: document.getElementById("tab-indicators"),
+    curves: document.getElementById("tab-curves"),
+    liquidity: document.getElementById("tab-liquidity"),
+    policybonds: document.getElementById("tab-policybonds"),
   };
   const TITLES = {
     markets: "Markets",
     dxy: "Broad Dollar vs Gold & Central Banks · Markets",
     macro: "Global Macro · Markets",
     indicators: "Macro Indicators · Markets",
+    curves: "G7 Yield Curves · Markets",
+    liquidity: "Liquidity Cycle · Markets",
+    policybonds: "Policy vs Bonds · Markets",
   };
   const host = document.getElementById("dxyChart");
   const tip = document.getElementById("dxyTip");
@@ -88,6 +97,9 @@
     if (h === "dxy" || h.indexOf("dxy") === 0 || h.indexOf("gold") !== -1) return "dxy";
     if (h === "macro" || h === "global-macro" || h === "global") return "macro";
     if (h === "indicators" || h === "macro-indicators") return "indicators";
+    if (h === "policybonds" || h === "policy-vs-bonds" || h === "policy-bonds") return "policybonds";
+    if (h === "liquidity" || h === "liquidity-cycle") return "liquidity";
+    if (h === "curves" || h === "g7" || h === "yield-curves" || h === "g7-yield-curves") return "curves";
     return null;
   }
   function currentTab() {
@@ -102,6 +114,9 @@
     document.body.classList.toggle("tab-markets", next === "markets");
     document.body.classList.toggle("tab-macro", next === "macro");
     document.body.classList.toggle("tab-indicators", next === "indicators");
+    document.body.classList.toggle("tab-curves", next === "curves");
+    document.body.classList.toggle("tab-liquidity", next === "liquidity");
+    document.body.classList.toggle("tab-policybonds", next === "policybonds");
     TAB_IDS.forEach((id) => {
       if (!tabBtns[id] || !panels[id]) return;
       tabBtns[id].setAttribute("aria-selected", String(next === id));

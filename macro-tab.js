@@ -1,7 +1,7 @@
 const APP_VERSION = "1.20";
 const FILES = [
   "health", "eurusd", "dxy", "treasury", "fx", "cftc", "bunds",
-  "bonds", "policy-rates", "real-yield", "commodities", "auctions", "meetings",
+  "bonds", "policy-rates", "real-yield", "commodities", "auctions", "meetings", "g7-curves",
 ];
 const HEAT_ORDER = ["EUR", "JPY", "GBP", "CHF", "CAD", "AUD", "NZD", "SEK", "NOK"];
 const HEAT_COLS = [
@@ -613,6 +613,9 @@ function displayedNotes() {
   if (cmd.status === "stale") notes.push("Gold and oil: showing the last good print");
   stale(data.auctions, "Treasury auctions");
   stale(data.meetings, "Central bank calendar");
+  for (const c of data["g7-curves"]?.countries || []) {
+    if (c.status === "stale") notes.push(`${c.name} yield curve: showing the last good curve`);
+  }
   return notes;
 }
 
@@ -640,11 +643,52 @@ function render() {
   renderCmd();
   renderAuctions();
   renderCalendar();
+  renderG7();
   lockDates(document);
 }
 
+// G7 Yield Curves (v1.23): one chart, maturity on x (equal steps), yield % on y, one line per country.
+const G7_GRID = [1, 2, 3, 5, 7, 10, 15, 20, 30];
+const G7_COLORS = { US: "#4aa3ff", CA: "#e8505b", GB: "#b07cff", DE: "#f5d142", FR: "#3ddc97", IT: "#ff9f4a", JP: "#e6e8ec" };
+function renderG7() {
+  const el = document.getElementById("g7-chart");
+  if (!el) return;
+  const doc = data["g7-curves"] || {};
+  const countries = doc.countries || [];
+  if (!countries.length) return empty(el, doc.error || "Yield curves are not available yet");
+  const xOf = (years) => G7_GRID.indexOf(years) / (G7_GRID.length - 1);
+  const series = countries.map((c) => ({
+    name: c.name,
+    color: G7_COLORS[c.code] || "#ffffff",
+    dot: false,
+    markers: true,
+    points: c.points.filter((p) => G7_GRID.includes(p.years)).map((p) => ({ x: xOf(p.years), y: p.yield })),
+  }));
+  Chart.lineChart(el, {
+    suffix: "%",
+    ticks: 6,
+    xLabels: G7_GRID.map((y) => ({ at: xOf(y), text: `${y}Y` })),
+    series,
+    hoverTip: (nx) => {
+      const idx = Math.round(Math.min(1, Math.max(0, nx)) * (G7_GRID.length - 1));
+      const years = G7_GRID[idx];
+      const rows = countries
+        .map((c) => ({ c, p: c.points.find((p) => p.years === years) }))
+        .filter((r) => r.p)
+        .sort((a, b) => b.p.yield - a.p.yield);
+      return `${years}-year maturity\n` + rows.map((r) => `${r.c.name}: ${fmt(r.p.yield, 2)}% (as of ${pretty(r.c.asOf)})`).join("\n");
+    },
+  });
+  document.getElementById("g7-legend").innerHTML = countries
+    .map((c) => `<span><i style="background:${G7_COLORS[c.code] || "#fff"}"></i>${c.name} · ${asof(c.asOf)}</span>`)
+    .join("");
+  document.getElementById("g7-sources").innerHTML = countries
+    .map((c) => `<p><b>${c.name}</b>: ${c.source}. Maturities: ${c.points.map((p) => p.label).join(", ")}.${c.limits ? " " + c.limits : ""}</p>`)
+    .join("");
+}
+
 function macroTabVisible() {
-  return document.body.classList.contains("tab-macro") || document.body.classList.contains("tab-indicators");
+  return document.body.classList.contains("tab-macro") || document.body.classList.contains("tab-indicators") || document.body.classList.contains("tab-curves");
 }
 document.querySelectorAll(".gm-period").forEach((el) => {
   el.addEventListener("change", (event) => {

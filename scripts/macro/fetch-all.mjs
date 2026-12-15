@@ -20,6 +20,21 @@ try {
 }
 await run("fetch-policy.mjs");
 try {
+  await run("fetch-curves.mjs");
+} catch (err) {
+  console.error("g7 curves step failed; keeping last good curves:", err.message);
+}
+try {
+  await run("fetch-liquidity.mjs");
+} catch (err) {
+  console.error("liquidity step failed; keeping last good data:", err.message);
+}
+try {
+  await run("fetch-policy-bonds.mjs");
+} catch (err) {
+  console.error("policy-bonds step failed; keeping last good data:", err.message);
+}
+try {
   await run("scrape-calendars.mjs");
 } catch (err) {
   console.error("calendar check failed; keeping last good meetings.json:", err.message);

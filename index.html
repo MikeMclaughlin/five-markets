@@ -44,6 +44,9 @@
     <button type="button" role="tab" id="tabBtnDxy" data-tab="dxy" aria-controls="tab-dxy" aria-selected="false">Broad Dollar vs Gold &amp; Central Banks</button>
     <button type="button" role="tab" id="tabBtnMacro" data-tab="macro" aria-controls="tab-macro" aria-selected="false">Global Macro</button>
     <button type="button" role="tab" id="tabBtnIndicators" data-tab="indicators" aria-controls="tab-indicators" aria-selected="false">Macro Indicators</button>
+    <button type="button" role="tab" id="tabBtnCurves" data-tab="curves" aria-controls="tab-curves" aria-selected="false">G7 Yield Curves</button>
+    <button type="button" role="tab" id="tabBtnLiquidity" data-tab="liquidity" aria-controls="tab-liquidity" aria-selected="false">Liquidity Cycle</button>
+    <button type="button" role="tab" id="tabBtnPolicyBonds" data-tab="policybonds" aria-controls="tab-policybonds" aria-selected="false">Policy vs Bonds</button>
   </nav>
 
   <div id="tab-markets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMarkets">
@@ -127,7 +130,7 @@
   <footer>
     <span>Data: Yahoo Finance daily closes (^SPXEW, QQQ, ^TNX, ZB=F, GC=F) · Broad Dollar Index: FRED DTWEXBGS, updates weekly · Global Liquidity: FRED, updates weekly · SOFR: FRED rate, NY Fed volume</span>
     <span>Data as of: <b id="lastUpdated">—</b></span>
-    <span>v1.22</span>
+    <span>v1.24</span>
   </footer>
   </div><!-- #tab-markets -->
 
@@ -283,6 +286,89 @@
       </div>
     </div>
   </div>
+  <div id="tab-curves" class="tab-panel gm" role="tabpanel" aria-labelledby="tabBtnCurves" hidden>
+    <div class="gm-page">
+      <header class="header">
+        <div>
+          <h1>G7 Yield Curves</h1>
+          <p class="subtitle">Government bond yields by maturity: US, Canada, UK, Germany, France, Italy, Japan · <span class="gm-updated">Updated …</span></p>
+        </div>
+      </header>
+      <article class="card">
+        <h2>Sovereign yield curves</h2>
+        <p class="sub" id="g7-sub">Yield (%) against maturity. Hover a maturity to see each country's yield and its as-of date.</p>
+        <div class="chart tall" id="g7-chart"></div>
+        <div class="legend-row" id="g7-legend"></div>
+        <div class="sub" id="g7-sources"></div>
+      </article>
+      <footer class="foot">
+        <div class="gm-fresh"></div>
+      </footer>
+    </div>
+  </div>
+  <div id="tab-liquidity" class="tab-panel gm" role="tabpanel" aria-labelledby="tabBtnLiquidity" hidden>
+    <div class="gm-page">
+      <header class="header">
+        <div>
+          <h1>Liquidity Cycle</h1>
+          <p class="subtitle">Global liquidity, assets, the dollar and rates through the Fed cycle · <span class="gm-updated">Updated …</span></p>
+        </div>
+      </header>
+      <article class="card">
+        <h2>Liquidity cycle: 5-year view</h2>
+        <p class="sub" id="liq-sub"></p>
+        <div class="liq-chart" id="liq-chart"></div>
+        <div class="sub liq-notes" id="liq-notes"></div>
+        <p class="sub" id="liq-stale"></p>
+      </article>
+      <article class="card">
+        <h2>Weekly-change correlations, 5-year view</h2>
+        <p class="sub" id="liq-corr-sub"></p>
+        <div id="liq-corr"></div>
+        <div class="sub liq-notes" id="liq-corr-notes"></div>
+      </article>
+      <article class="card">
+        <h2>Rolling 52-week correlations</h2>
+        <p class="sub" id="liq-roll-sub"></p>
+        <div class="liq-chart" id="liq-roll"></div>
+        <div class="sub liq-notes" id="liq-roll-notes"><p>Trailing 52-week correlation of weekly changes.</p></div>
+      </article>
+      <footer class="foot">
+        <div class="gm-fresh"></div>
+      </footer>
+    </div>
+  </div>
+  <div id="tab-policybonds" class="tab-panel gm" role="tabpanel" aria-labelledby="tabBtnPolicyBonds" hidden>
+    <div class="gm-page">
+      <header class="header">
+        <div>
+          <h1>Policy vs Bonds</h1>
+          <p class="subtitle">Are central banks hiking while long yields fall? · <span class="gm-updated">Updated …</span></p>
+        </div>
+      </header>
+      <article class="card">
+        <h2>Policy rate vs 2Y and 10Y yields</h2>
+        <p class="sub" id="pb-sub"></p>
+        <div class="pb-grid" id="pb-grid"></div>
+        <div id="pb-latest"></div>
+        <p class="sub" id="pb-stale"></p>
+      </article>
+      <article class="card">
+        <h2>10Y yield minus policy rate</h2>
+        <p class="sub" id="pb-gap-sub"></p>
+        <div class="liq-chart" id="pb-gap"></div>
+      </article>
+      <article class="card">
+        <h2>DXY, gold and Brent</h2>
+        <p class="sub" id="pb-macro-sub"></p>
+        <div class="liq-chart" id="pb-macro"></div>
+        <div class="sub liq-notes" id="pb-notes"></div>
+      </article>
+      <footer class="foot">
+        <div class="gm-fresh"></div>
+      </footer>
+    </div>
+  </div>
   <div id="gmTip" class="tip"></div>
 </main>
 <script>
@@ -306,5 +392,7 @@
 <script src="dxy-tab.js?v=__BUILD__"></script>
 <script src="macro-charts.js?v=__BUILD__"></script>
 <script src="macro-tab.js?v=__BUILD__"></script>
+<script src="liquidity-tab.js?v=__BUILD__"></script>
+<script src="policy-bonds-tab.js?v=__BUILD__"></script>
 </body>
 </html>
