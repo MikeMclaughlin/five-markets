@@ -2,7 +2,7 @@
   "id": "g7-curves",
   "name": "G7 yield curves",
   "unit": "percent",
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-14",
   "status": "ok",
   "error": null,
   "source": "Official sources per country (see each country's source)",
@@ -10,47 +10,47 @@
     {
       "code": "US",
       "name": "United States",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-14",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 4.71
+          "yield": 4.69
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 4.83
+          "yield": 4.72
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 4.81
+          "yield": 4.7
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.85
+          "yield": 4.7
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.92
+          "yield": 4.76
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 5.01
+          "yield": 4.86
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.42
+          "yield": 5.28
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.38
+          "yield": 5.24
         }
       ],
       "source": "US Treasury daily par yield curve (constant maturity)",
@@ -59,42 +59,42 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:13.003Z"
+      "fetchedAt": "2026-12-15T05:54:58.219Z"
     },
     {
       "code": "CA",
       "name": "Canada",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-11",
       "points": [
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.35
+          "yield": 3.15
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.42
+          "yield": 3.21
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.48
+          "yield": 3.29
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.55
+          "yield": 3.39
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.71
+          "yield": 3.59
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 4.1
+          "yield": 4.01
         }
       ],
       "source": "Bank of Canada Valet, benchmark bond yields (group bond_yields_benchmark)",
@@ -103,57 +103,57 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:13.019Z"
+      "fetchedAt": "2026-12-15T05:54:58.330Z"
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-11",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 4.4727
+          "yield": 4.3926
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 4.6674
+          "yield": 4.5583
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 4.7262
+          "yield": 4.6043
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.7907
+          "yield": 4.6735
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.8957
+          "yield": 4.7929
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 5.106
+          "yield": 5.02
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 5.4266
+          "yield": 5.3534
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.5967
+          "yield": 5.5327
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.5811
+          "yield": 5.5341
         }
       ],
       "source": "Bank of England nominal spot (zero-coupon) curve, daily, GLC nominal",
@@ -162,12 +162,12 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:13.151Z"
+      "fetchedAt": "2026-12-15T05:54:58.374Z"
     },
     {
       "code": "DE",
       "name": "Germany",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-14",
       "points": [
         {
           "years": 1,
@@ -177,101 +177,101 @@
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.02
+          "yield": 2.98
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 2.99
+          "yield": 2.94
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 2.99
+          "yield": 2.95
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.07
+          "yield": 3.03
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.24
+          "yield": 3.18
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 3.45
+          "yield": 3.39
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.57
+          "yield": 3.53
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.69
+          "yield": 3.68
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
-      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-11-19",
+      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-11-25",
       "basis": "yield on listed Federal securities (annual coupon)",
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:13.340Z"
+      "fetchedAt": "2026-12-15T05:55:00.413Z"
     },
     {
       "code": "FR",
       "name": "France",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-14",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 3.286
+          "yield": 3.29
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.433
+          "yield": 3.417
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.588
+          "yield": 3.538
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.863
+          "yield": 3.829
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.15
+          "yield": 4.109
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 4.465
+          "yield": 4.424
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 4.802
+          "yield": 4.777
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 4.967
+          "yield": 4.954
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.1
+          "yield": 5.101
         }
       ],
       "source": "Banque de France Webstat FM, OAT constant-maturity rates (CNO-TEC, Euronext/MTS France), daily",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:13.581Z"
+      "fetchedAt": "2026-12-15T05:55:00.113Z"
     },
     {
       "code": "IT",
@@ -314,57 +314,57 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:13.765Z"
+      "fetchedAt": "2026-12-15T05:55:00.015Z"
     },
     {
       "code": "JP",
       "name": "Japan",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-14",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 1.695
+          "yield": 1.688
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 1.837
+          "yield": 1.791
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 1.893
+          "yield": 1.844
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 2.117
+          "yield": 2.025
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 2.302
+          "yield": 2.181
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 2.72
+          "yield": 2.591
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 3.305
+          "yield": 3.176
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.642
+          "yield": 3.523
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.959
+          "yield": 3.883
         }
       ],
       "source": "Japan Ministry of Finance, JGB interest rates (current month CSV)",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-09T19:30:14.103Z"
+      "fetchedAt": "2026-12-15T05:55:00.020Z"
     }
   ],
-  "fetchedAt": "2026-12-09T19:30:14.103Z"
+  "fetchedAt": "2026-12-15T05:55:00.413Z"
 }
