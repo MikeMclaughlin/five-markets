@@ -848,7 +848,6 @@
       "net": -82516
     }
   ],
-  "fetchedAt": "2026-12-15T12:11:30.208Z",
-  "status": "stale",
-  "error": "HTTP 500 for https://publicreporting.cftc.gov/resource/6dca-aqww.csv?%24where=cftc_contract_market_code%3D%27099741%27&%24order=report_date_as_yyyy_mm_dd%2Ccftc_contract_market_code&%24select=report_date_as_yyyy_mm_dd%2Cnoncomm_positions_long_all%2Cnoncomm_positions_short_all%2Copen_interest_all%2Ccftc_contract_market_code&%24limit=1000&%24offset=0"
+  "fetchedAt": "2026-12-15T13:07:22.325Z",
+  "status": "ok"
 }
