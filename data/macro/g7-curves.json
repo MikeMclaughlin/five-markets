@@ -59,17 +59,17 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:42.958Z"
+      "fetchedAt": "2026-12-15T14:13:29.208Z"
     },
     {
       "code": "CA",
       "name": "Canada",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "points": [
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.15
+          "yield": 3.14
         },
         {
           "years": 3,
@@ -79,22 +79,22 @@
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.29
+          "yield": 3.26
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.39
+          "yield": 3.35
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.59
+          "yield": 3.55
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 4.01
+          "yield": 3.99
         }
       ],
       "source": "Bank of Canada Valet, benchmark bond yields (group bond_yields_benchmark)",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:42.855Z"
+      "fetchedAt": "2026-12-15T14:13:29.504Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:42.907Z"
+      "fetchedAt": "2026-12-15T14:13:29.608Z"
     },
     {
       "code": "DE",
@@ -221,57 +221,57 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:43.493Z"
+      "fetchedAt": "2026-12-15T14:13:30.154Z"
     },
     {
       "code": "FR",
       "name": "France",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 3.29
+          "yield": 3.275
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.417
+          "yield": 3.375
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.538
+          "yield": 3.495
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.829
+          "yield": 3.788
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.109
+          "yield": 4.075
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 4.424
+          "yield": 4.396
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 4.777
+          "yield": 4.76
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 4.954
+          "yield": 4.937
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.101
+          "yield": 5.087
         }
       ],
       "source": "Banque de France Webstat FM, OAT constant-maturity rates (CNO-TEC, Euronext/MTS France), daily",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:43.873Z"
+      "fetchedAt": "2026-12-15T14:13:30.797Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:44.659Z"
+      "fetchedAt": "2026-12-15T14:13:31.133Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T13:07:42.868Z"
+      "fetchedAt": "2026-12-15T14:13:30.651Z"
     }
   ],
-  "fetchedAt": "2026-12-15T13:07:44.659Z"
+  "fetchedAt": "2026-12-15T14:13:31.133Z"
 }
