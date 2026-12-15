@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:23.170Z"
+      "fetchedAt": "2026-12-15T10:14:38.816Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:23.071Z"
+      "fetchedAt": "2026-12-15T10:14:38.789Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:23.504Z"
+      "fetchedAt": "2026-12-15T10:14:38.971Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:24.087Z"
+      "fetchedAt": "2026-12-15T10:14:39.348Z"
     },
     {
       "code": "FR",
@@ -280,32 +280,32 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:25.102Z"
+      "fetchedAt": "2026-12-15T10:14:39.559Z"
     },
     {
       "code": "IT",
       "name": "Italy",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "points": [
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.6847
+          "yield": 3.4946
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.0186
+          "yield": 3.7994
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 4.6432
+          "yield": 4.4166
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.0722
+          "yield": 4.9087
         }
       ],
       "source": "Banca d'Italia BDS table BMK0200, benchmark BTP gross yields to maturity (daily)",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:25.165Z"
+      "fetchedAt": "2026-12-15T10:14:39.914Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-15T09:08:23.888Z"
+      "fetchedAt": "2026-12-15T10:14:38.959Z"
     }
   ],
-  "fetchedAt": "2026-12-15T09:08:25.165Z"
+  "fetchedAt": "2026-12-15T10:14:39.914Z"
 }
