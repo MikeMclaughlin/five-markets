@@ -2023,7 +2023,7 @@
       },
       {
         "date": "2026-12-16",
-        "value": 3700.10009765625
+        "value": 3702
       }
     ]
   },
@@ -4056,5 +4056,5 @@
   "fallback": false,
   "delayed": false,
   "status": "ok",
-  "fetchedAt": "2026-12-16T06:32:07.304Z"
+  "fetchedAt": "2026-12-16T07:11:19.406Z"
 }
