@@ -2,7 +2,7 @@
   "id": "g7-curves",
   "name": "G7 yield curves",
   "unit": "percent",
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-16",
   "status": "ok",
   "error": null,
   "source": "Official sources per country (see each country's source)",
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:30.751Z"
+      "fetchedAt": "2026-12-16T12:13:37.198Z"
     },
     {
       "code": "CA",
@@ -103,52 +103,52 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:30.760Z"
+      "fetchedAt": "2026-12-16T12:13:37.185Z"
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 4.3853
+          "yield": 4.3419
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 4.5488
+          "yield": 4.4935
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 4.5933
+          "yield": 4.5357
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.661
+          "yield": 4.6081
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.7806
+          "yield": 4.7358
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 5.0092
+          "yield": 4.9752
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 5.3472
+          "yield": 5.3267
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.5307
+          "yield": 5.5206
         },
         {
           "years": 30,
@@ -162,12 +162,12 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:31.183Z"
+      "fetchedAt": "2026-12-16T12:13:37.576Z"
     },
     {
       "code": "DE",
       "name": "Germany",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "points": [
         {
           "years": 1,
@@ -177,22 +177,22 @@
         {
           "years": 2,
           "label": "2Y",
-          "yield": 2.95
+          "yield": 2.93
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 2.91
+          "yield": 2.89
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 2.92
+          "yield": 2.9
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3
+          "yield": 2.99
         },
         {
           "years": 10,
@@ -207,12 +207,12 @@
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.52
+          "yield": 3.53
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.67
+          "yield": 3.69
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:31.864Z"
+      "fetchedAt": "2026-12-16T12:13:37.861Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:32.538Z"
+      "fetchedAt": "2026-12-16T12:13:38.202Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:32.573Z"
+      "fetchedAt": "2026-12-16T12:13:38.603Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T11:07:31.747Z"
+      "fetchedAt": "2026-12-16T12:13:37.783Z"
     }
   ],
-  "fetchedAt": "2026-12-16T11:07:32.573Z"
+  "fetchedAt": "2026-12-16T12:13:38.603Z"
 }
