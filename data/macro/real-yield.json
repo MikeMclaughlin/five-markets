@@ -1965,6 +1965,7 @@
       "value": 2.81
     }
   ],
-  "fetchedAt": "2026-12-17T18:23:26.796Z",
-  "status": "ok"
+  "fetchedAt": "2026-12-17T19:12:40.770Z",
+  "status": "stale",
+  "error": "HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv"
 }
