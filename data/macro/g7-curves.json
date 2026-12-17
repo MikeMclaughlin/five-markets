@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:41.924Z"
+      "fetchedAt": "2026-12-17T01:09:37.408Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:41.960Z"
+      "fetchedAt": "2026-12-17T01:09:37.489Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:42.239Z"
+      "fetchedAt": "2026-12-17T01:09:37.924Z"
     },
     {
       "code": "DE",
@@ -216,12 +216,12 @@
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
-      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-11-26",
+      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-11-27",
       "basis": "yield on listed Federal securities (annual coupon)",
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:42.825Z"
+      "fetchedAt": "2026-12-17T01:09:38.564Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:43.423Z"
+      "fetchedAt": "2026-12-17T01:09:39.800Z"
     },
     {
       "code": "IT",
@@ -314,57 +314,57 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:43.687Z"
+      "fetchedAt": "2026-12-17T01:09:39.566Z"
     },
     {
       "code": "JP",
       "name": "Japan",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 1.72
+          "yield": 1.733
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 1.817
+          "yield": 1.822
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 1.873
+          "yield": 1.874
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 2.055
+          "yield": 2.056
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 2.217
+          "yield": 2.213
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 2.621
+          "yield": 2.614
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 3.197
+          "yield": 3.181
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.535
+          "yield": 3.514
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.879
+          "yield": 3.867
         }
       ],
       "source": "Japan Ministry of Finance, JGB interest rates (current month CSV)",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-16T23:14:42.732Z"
+      "fetchedAt": "2026-12-17T01:09:38.444Z"
     }
   ],
-  "fetchedAt": "2026-12-16T23:14:43.687Z"
+  "fetchedAt": "2026-12-17T01:09:39.801Z"
 }
