@@ -2,7 +2,7 @@
   "id": "g7-curves",
   "name": "G7 yield curves",
   "unit": "percent",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "status": "ok",
   "error": null,
   "source": "Official sources per country (see each country's source)",
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:17.145Z"
+      "fetchedAt": "2026-12-17T12:08:59.976Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:17.031Z"
+      "fetchedAt": "2026-12-17T12:09:00.044Z"
     },
     {
       "code": "GB",
@@ -162,57 +162,57 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:17.717Z"
+      "fetchedAt": "2026-12-17T12:09:00.453Z"
     },
     {
       "code": "DE",
       "name": "Germany",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 2.97
+          "yield": 2.99
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 2.93
+          "yield": 2.97
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 2.89
+          "yield": 2.94
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 2.9
+          "yield": 2.95
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 2.99
+          "yield": 3.05
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.17
+          "yield": 3.21
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 3.39
+          "yield": 3.44
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.53
+          "yield": 3.57
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.69
+          "yield": 3.72
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
@@ -221,57 +221,57 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:17.923Z"
+      "fetchedAt": "2026-12-17T12:09:00.812Z"
     },
     {
       "code": "FR",
       "name": "France",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 3.27
+          "yield": 3.295
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.356
+          "yield": 3.402
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.481
+          "yield": 3.522
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.784
+          "yield": 3.842
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.078
+          "yield": 4.148
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 4.408
+          "yield": 4.488
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 4.776
+          "yield": 4.847
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 4.964
+          "yield": 5.032
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.122
+          "yield": 5.187
         }
       ],
       "source": "Banque de France Webstat FM, OAT constant-maturity rates (CNO-TEC, Euronext/MTS France), daily",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:18.216Z"
+      "fetchedAt": "2026-12-17T12:09:02.695Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:19.256Z"
+      "fetchedAt": "2026-12-17T12:09:01.652Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-17T11:13:18.099Z"
+      "fetchedAt": "2026-12-17T12:09:01.284Z"
     }
   ],
-  "fetchedAt": "2026-12-17T11:13:19.257Z"
+  "fetchedAt": "2026-12-17T12:09:02.695Z"
 }
