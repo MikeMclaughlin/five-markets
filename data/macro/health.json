@@ -1,8 +1,8 @@
 {
   "version": "1.24",
   "service": "five-markets-macro",
-  "generatedAt": "2026-12-17T16:15:12.534Z",
-  "status": "ok",
+  "generatedAt": "2026-12-17T17:11:59.786Z",
+  "status": "degraded",
   "series": {
     "eurusd": {
       "status": "ok",
@@ -12,7 +12,7 @@
       "delayed": false,
       "source": "ECB EXR D.USD.EUR.SP00.A",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:17.895Z"
+      "fetchedAt": "2026-12-17T17:09:51.924Z"
     },
     "dxy": {
       "status": "ok",
@@ -22,7 +22,7 @@
       "delayed": false,
       "source": "Yahoo DX-Y.NYB (ICE Dollar Index, unofficial)",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:33.429Z"
+      "fetchedAt": "2026-12-17T17:10:37.788Z"
     },
     "treasury": {
       "status": "ok",
@@ -32,7 +32,7 @@
       "delayed": false,
       "source": "US Treasury daily yield curve CSV 2025-2026",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:12.087Z"
+      "fetchedAt": "2026-12-17T17:09:47.746Z"
     },
     "fx": {
       "status": "ok",
@@ -42,7 +42,7 @@
       "delayed": false,
       "source": "ECB EXR daily, D.USD+JPY+GBP+CHF+CAD+AUD+NZD+SEK+NOK.EUR.SP00.A",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:14.296Z"
+      "fetchedAt": "2026-12-17T17:09:52.083Z"
     },
     "cftc": {
       "status": "ok",
@@ -52,7 +52,7 @@
       "delayed": false,
       "source": "CFTC Socrata 6dca-aqww",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:12.909Z"
+      "fetchedAt": "2026-12-17T17:09:48.918Z"
     },
     "bunds": {
       "status": "ok",
@@ -62,7 +62,7 @@
       "delayed": false,
       "source": "Bundesbank BBSIS Svensson daily, 2-year R02XX and 10-year R10XX",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:13.739Z"
+      "fetchedAt": "2026-12-17T17:09:48.782Z"
     },
     "bonds": {
       "status": "stale",
@@ -71,18 +71,18 @@
       "proxy": false,
       "delayed": false,
       "source": null,
-      "error": "Switzerland: OECD: HTTP 500 for https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHE.M.IRLT.PA._Z._Z._Z._Z.N?startPeriod=2024-01; SNB: SNB 10-year ends 2025-07-31, older than the stored print 2026-10-31",
-      "fetchedAt": "2026-12-17T16:14:33.257Z"
+      "error": "Switzerland: OECD: HTTP 500 for https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHE.M.IRLT.PA._Z._Z._Z._Z.N?startPeriod=2024-01; SNB: SNB 10-year ends 2025-07-31, older than the stored print 2026-10-31; Italy: The operation was aborted due to timeout",
+      "fetchedAt": "2026-12-17T17:10:37.139Z"
     },
     "policy-rates": {
-      "status": "ok",
-      "asOf": "2026-12-17",
+      "status": "error",
+      "asOf": null,
       "fallback": false,
       "proxy": false,
       "delayed": false,
-      "source": "NY Fed EFFR (with target range); ECB €STR and deposit facility rate",
-      "error": null,
-      "fetchedAt": "2026-12-17T16:14:39.363Z"
+      "source": null,
+      "error": "The operation was aborted due to timeout",
+      "fetchedAt": "2026-12-17T17:11:24.371Z"
     },
     "real-yield": {
       "status": "ok",
@@ -92,7 +92,7 @@
       "delayed": false,
       "source": "US Treasury daily real yield curve, 10 YR",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:13.127Z"
+      "fetchedAt": "2026-12-17T17:09:48.394Z"
     },
     "commodities": {
       "status": "ok",
@@ -102,7 +102,7 @@
       "delayed": false,
       "source": null,
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:33.561Z"
+      "fetchedAt": "2026-12-17T17:10:37.990Z"
     },
     "auctions": {
       "status": "ok",
@@ -112,7 +112,7 @@
       "delayed": false,
       "source": "TreasuryDirect TA_WS securities/auctioned",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:13.461Z"
+      "fetchedAt": "2026-12-17T17:09:48.537Z"
     },
     "fx-yahoo": {
       "status": "ok",
@@ -122,7 +122,7 @@
       "delayed": false,
       "source": "Yahoo FX spot quotes",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:33.911Z"
+      "fetchedAt": "2026-12-17T17:10:39.282Z"
     },
     "meetings": {
       "status": "ok",
@@ -148,7 +148,7 @@
       "delayed": false,
       "source": "Official sources per country (see each country's source)",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:42.041Z"
+      "fetchedAt": "2026-12-17T17:11:27.051Z"
     },
     "liquidity": {
       "status": "ok",
@@ -158,7 +158,7 @@
       "delayed": false,
       "source": "FRED (WALCL, WTREGEN, RRPONTSYD, ECBASSETSW, JPNASSETS, DEXUSEU, DEXJPUS, SOFR, DGS10) and Yahoo Finance (^GSPC, QQQ, TLT, DX-Y.NYB, GC=F, ^TNX fallback)",
       "error": null,
-      "fetchedAt": "2026-12-17T16:14:52.500Z"
+      "fetchedAt": "2026-12-17T17:11:38.226Z"
     },
     "policy-bonds": {
       "status": "ok",
@@ -168,7 +168,7 @@
       "delayed": false,
       "source": "FRED, Bank of Canada Valet, Bank of England, Bundesbank, Japan MOF, Yahoo Finance (no rate futures)",
       "error": null,
-      "fetchedAt": "2026-12-17T16:15:12.521Z"
+      "fetchedAt": "2026-12-17T17:11:59.774Z"
     }
   }
 }
