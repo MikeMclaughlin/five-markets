@@ -223,3 +223,11 @@ body.all-collapsed .axis-row{visibility:hidden;height:0;overflow:hidden;margin:0
 .k-pin{width:2px!important;height:12px!important;border-radius:1px;background:#e8edff}
 .k-hover{width:10px!important;height:0!important;border-top:2px dashed rgba(235,240,255,.7);background:transparent!important;box-shadow:none!important}
 .font-size{display:flex;gap:6px;align-self:center}
+
+/* Crowding badge (v1.25): small CFTC COT positioning badge, bottom-right of each Markets chart */
+.cot-badge{position:absolute;bottom:8px;right:14px;z-index:2;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;
+  border:1px solid currentColor;background:rgba(11,18,38,.78);white-space:nowrap;font-variant-numeric:tabular-nums;cursor:help}
+.cot-badge.neutral{color:var(--muted);border-color:rgba(148,163,184,.35);font-weight:500}
+.cot-badge.long{color:var(--green)}
+.cot-badge.short{color:var(--red)}
+@media (max-width:760px){ .cot-badge{bottom:6px;right:12px;font-size:10px} }

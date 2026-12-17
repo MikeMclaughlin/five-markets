@@ -80,7 +80,7 @@
       "fallback": false,
       "proxy": false,
       "delayed": false,
-      "source": "NY Fed EFFR (with target range); ECB €STR and deposit facility rate",
+      "source": "NY Fed EFFR (with target range); ECB \u20acSTR and deposit facility rate",
       "error": null,
       "fetchedAt": "2026-12-17T19:13:20.251Z"
     },
@@ -169,6 +169,16 @@
       "source": "FRED, Bank of Canada Valet, Bank of England, Bundesbank, Japan MOF, Yahoo Finance (no rate futures)",
       "error": null,
       "fetchedAt": "2026-12-17T19:13:52.580Z"
+    },
+    "cot": {
+      "status": "ok",
+      "asOf": "2026-12-14",
+      "fallback": false,
+      "proxy": false,
+      "delayed": false,
+      "source": "CFTC Commitments of Traders, Legacy futures-only, publicreporting.cftc.gov dataset 6dca-aqww",
+      "error": null,
+      "fetchedAt": "2026-12-17T17:52:58.032Z"
     }
   }
 }

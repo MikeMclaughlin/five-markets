@@ -1,0 +1,89 @@
+{
+  "id": "cot",
+  "name": "CFTC COT non-commercial net positions and 3-year percentile",
+  "source": "CFTC Commitments of Traders, Legacy futures-only, publicreporting.cftc.gov dataset 6dca-aqww",
+  "window": 156,
+  "asOf": "2026-12-14",
+  "status": "ok",
+  "markets": {
+    "stocks": {
+      "contract": "E-mini S&P 500",
+      "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
+      "code": "13874A",
+      "date": "2026-12-14",
+      "long": 321337,
+      "short": 358922,
+      "net": -37585,
+      "percentile": 76.6,
+      "weeks": 156,
+      "state": "neutral",
+      "status": "ok"
+    },
+    "qqq": {
+      "contract": "Nasdaq Mini (Nasdaq-100 E-mini)",
+      "market": "NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE",
+      "code": "209742",
+      "date": "2026-12-14",
+      "long": 72654,
+      "short": 55223,
+      "net": 17431,
+      "percentile": 47.8,
+      "weeks": 156,
+      "state": "neutral",
+      "status": "ok"
+    },
+    "tnx": {
+      "contract": "UST 10Y Note",
+      "market": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+      "code": "043602",
+      "date": "2026-12-14",
+      "long": 955896,
+      "short": 1654792,
+      "net": -698896,
+      "percentile": 77.9,
+      "weeks": 156,
+      "state": "neutral",
+      "status": "ok"
+    },
+    "bonds": {
+      "contract": "UST 10Y Note",
+      "market": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+      "code": "043602",
+      "date": "2026-12-14",
+      "long": 955896,
+      "short": 1654792,
+      "net": -698896,
+      "percentile": 77.9,
+      "weeks": 156,
+      "state": "neutral",
+      "status": "ok"
+    },
+    "dollar": {
+      "contract": "USD Index (ICE Futures U.S.)",
+      "market": "USD INDEX - ICE FUTURES U.S.",
+      "code": "098662",
+      "date": "2026-12-14",
+      "long": 33352,
+      "short": 15850,
+      "net": 17502,
+      "percentile": 90.7,
+      "weeks": 156,
+      "state": "long",
+      "status": "ok"
+    },
+    "gold": {
+      "contract": "Gold (COMEX)",
+      "market": "GOLD - COMMODITY EXCHANGE INC.",
+      "code": "088691",
+      "date": "2026-12-14",
+      "long": 216801,
+      "short": 49088,
+      "net": 167713,
+      "percentile": 18.3,
+      "weeks": 156,
+      "state": "neutral",
+      "status": "ok"
+    }
+  },
+  "fetchedAt": "2026-12-17T17:52:58.032Z"
+}
