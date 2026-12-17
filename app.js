@@ -318,6 +318,27 @@
     });
   }
 
+  // Crowding badge (v1.25): CFTC COT non-commercial net position, percentile over the trailing 3 years.
+  let cot = null;
+  const COT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function cotBadge(id) {
+    const c = cot && cot.markets && cot.markets[id];
+    if (!c || !Number.isFinite(c.percentile)) return "";
+    const p = Math.round(c.percentile);
+    const text = c.percentile >= 90 ? `Crowded long ${p}%` : c.percentile <= 10 ? `Crowded short ${p}%` : `Positioning ${p}%`;
+    const cls = c.percentile >= 90 ? "long" : c.percentile <= 10 ? "short" : "neutral";
+    const [y, m, d] = c.date.split("-").map(Number);
+    return `<span class="cot-badge ${cls}" title="COT as of ${d} ${COT_MONTHS[m - 1]} ${y}">${text}</span>`;
+  }
+  async function loadCot() {
+    try {
+      const res = await fetch(`data/macro/cot.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const next = await res.json();
+      if (next && next.markets && Object.keys(next.markets).length) cot = next;
+    } catch (_) { /* keep whatever badge data is already shown */ }
+  }
+
   function render() {
     if (!data) return;
     const full = ORDER.map((id) => data.markets.find((m) => m.id === id)).filter(Boolean);
@@ -344,6 +365,7 @@
         <div class="chart" id="chart-${m.id}">
           <span class="pill ${m.above ? "up" : "down"}">${m.above ? "Above" : "Below"} 150 SMA<span class="pct">${pct}</span></span>
           <span class="trend ${m.trend}">${m.trend} · SMA ${m.smaSlope}</span>
+          ${cotBadge(m.id)}
           <svg role="img" aria-label="${esc(m.name)} daily close and 150-day SMA"></svg>
         </div>`;
       frag.appendChild(card);
@@ -712,7 +734,7 @@
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((j) => {
         if (!j || !Array.isArray(j.markets) || !j.markets.length) throw new Error("bad data");
-        data = j; render(); setStatus(statusText()); checkVersion();
+        data = j; loadCot().then(render); render(); setStatus(statusText()); checkVersion();
       })
       .catch((e) => {
         setStatus(`Couldn't refresh (${e.message}). Showing last good data.`, true);

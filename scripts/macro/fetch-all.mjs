@@ -35,6 +35,11 @@ try {
   console.error("policy-bonds step failed; keeping last good data:", err.message);
 }
 try {
+  await run("fetch-cot.mjs");
+} catch (err) {
+  console.error("cot step failed; keeping last good data:", err.message);
+}
+try {
   await run("scrape-calendars.mjs");
 } catch (err) {
   console.error("calendar check failed; keeping last good meetings.json:", err.message);
