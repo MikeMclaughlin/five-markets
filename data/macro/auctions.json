@@ -6,17 +6,8 @@
   "source": "TreasuryDirect TA_WS securities/auctioned",
   "sourceUrl": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=420",
   "asOf": "2026-12-10",
-  "average": 2.566,
+  "average": 2.564,
   "auctions": [
-    {
-      "cusip": "912810UN6",
-      "date": "2025-10-22",
-      "securityType": "Bond",
-      "securityTerm": "19-Year 10-Month",
-      "tips": false,
-      "bidToCover": 2.73,
-      "highYield": 4.506
-    },
     {
       "cusip": "91282CPD7",
       "date": "2025-10-27",
@@ -765,6 +756,6 @@
       "highYield": 5.3
     }
   ],
-  "fetchedAt": "2026-12-17T04:07:06.889Z",
+  "fetchedAt": "2026-12-17T05:09:17.443Z",
   "status": "ok"
 }
