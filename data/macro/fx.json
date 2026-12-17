@@ -18084,6 +18084,7 @@
       }
     ]
   },
-  "fetchedAt": "2026-12-17T19:12:45.474Z",
-  "status": "ok"
+  "fetchedAt": "2026-12-17T19:17:31.557Z",
+  "status": "stale",
+  "error": "The operation was aborted due to timeout"
 }
