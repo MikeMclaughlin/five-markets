@@ -12581,6 +12581,7 @@
     "DGS10": "2026-12-16"
   },
   "source": "FRED (WALCL, WTREGEN, RRPONTSYD, ECBASSETSW, JPNASSETS, DEXUSEU, DEXJPUS, SOFR, DGS10) and Yahoo Finance (^GSPC, QQQ, TLT, DX-Y.NYB, GC=F, ^TNX fallback)",
-  "fetchedAt": "2026-12-18T21:08:33.998Z",
-  "status": "ok"
+  "fetchedAt": "2026-12-18T22:11:30.747Z",
+  "status": "stale",
+  "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2019-01-01"
 }

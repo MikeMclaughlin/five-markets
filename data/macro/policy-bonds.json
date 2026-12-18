@@ -2,12 +2,12 @@
   "id": "policy-bonds",
   "name": "Policy vs Bonds",
   "unit": "percent",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-17",
   "view": {
-    "start": "2021-12-18",
-    "end": "2026-12-18"
+    "start": "2021-12-17",
+    "end": "2026-12-17"
   },
-  "status": "ok",
+  "status": "stale",
   "error": null,
   "source": "FRED, Bank of Canada Valet, Bank of England, Bundesbank, Japan MOF, Yahoo Finance (no rate futures)",
   "countries": [
@@ -10189,8 +10189,8 @@
         "y10": "FRED DGS10"
       },
       "flags": [],
-      "status": "ok",
-      "error": null
+      "status": "stale",
+      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2021-06-01"
     },
     {
       "code": "CA",
@@ -10199,7 +10199,7 @@
       "monthlyPolicy": false,
       "policy": [
         [
-          "2021-12-18",
+          "2021-12-17",
           0.25
         ],
         [
@@ -10288,6 +10288,10 @@
         ]
       ],
       "y2": [
+        [
+          "2021-12-17",
+          0.91
+        ],
         [
           "2021-12-20",
           0.93
@@ -15262,6 +15266,10 @@
         ]
       ],
       "y10": [
+        [
+          "2021-12-17",
+          1.32
+        ],
         [
           "2021-12-20",
           1.38
@@ -20368,7 +20376,7 @@
       "monthlyPolicy": false,
       "policy": [
         [
-          "2021-12-18",
+          "2021-12-17",
           0.25
         ],
         [
@@ -20453,6 +20461,10 @@
         ]
       ],
       "y2": [
+        [
+          "2021-12-17",
+          0.4463
+        ],
         [
           "2021-12-20",
           0.467
@@ -25499,6 +25511,10 @@
         ]
       ],
       "y10": [
+        [
+          "2021-12-17",
+          0.7756
+        ],
         [
           "2021-12-20",
           0.7772
@@ -41078,8 +41094,8 @@
       "flags": [
         "Germany stands in for the euro area: the policy rate is the ECB's, the yields are German."
       ],
-      "status": "ok",
-      "error": null
+      "status": "stale",
+      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR&cosd=2021-06-01"
     },
     {
       "code": "JP",
@@ -51165,8 +51181,8 @@
       "flags": [
         "No free daily Bank of Japan policy-rate series: the policy line is the MONTHLY average call rate (it lags about two months and wiggles around the policy rate). Decision markers are months where it moved 0.05 pp or more."
       ],
-      "status": "ok",
-      "error": null
+      "status": "stale",
+      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01JPM156N&cosd=2021-06-01"
     }
   ],
   "macro": {
@@ -52246,8 +52262,8 @@
     "flags": [
       "Brent is a daily FRED/EIA series published with a lag of a few days."
     ],
-    "status": "ok",
-    "error": null
+    "status": "stale",
+    "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2019-01-01"
   },
-  "fetchedAt": "2026-12-18T21:08:57.616Z"
+  "fetchedAt": "2026-12-18T22:12:48.648Z"
 }
