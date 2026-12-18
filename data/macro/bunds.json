@@ -6042,7 +6042,6 @@
       "value": 3.21
     }
   ],
-  "fetchedAt": "2026-12-18T07:14:04.209Z",
-  "status": "stale",
-  "error": "HTTP 500 for https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&startPeriod=2024-01-01"
+  "fetchedAt": "2026-12-18T08:14:45.872Z",
+  "status": "ok"
 }
