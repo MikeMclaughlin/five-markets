@@ -52265,5 +52265,5 @@
     "status": "stale",
     "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2019-01-01"
   },
-  "fetchedAt": "2026-12-21T06:13:31.793Z"
+  "fetchedAt": "2026-12-21T07:19:04.965Z"
 }
