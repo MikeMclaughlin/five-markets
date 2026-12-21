@@ -59,42 +59,42 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:22.347Z"
+      "fetchedAt": "2026-12-21T14:19:29.717Z"
     },
     {
       "code": "CA",
       "name": "Canada",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-18",
       "points": [
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.13
+          "yield": 3.25
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.21
+          "yield": 3.32
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.27
+          "yield": 3.39
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.38
+          "yield": 3.49
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.58
+          "yield": 3.69
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 4.02
+          "yield": 4.13
         }
       ],
       "source": "Bank of Canada Valet, benchmark bond yields (group bond_yields_benchmark)",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:22.092Z"
+      "fetchedAt": "2026-12-21T14:19:29.643Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:22.462Z"
+      "fetchedAt": "2026-12-21T14:19:29.940Z"
     },
     {
       "code": "DE",
@@ -221,57 +221,57 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:23.026Z"
+      "fetchedAt": "2026-12-21T14:19:30.378Z"
     },
     {
       "code": "FR",
       "name": "France",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 3.306
+          "yield": 3.303
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.436
+          "yield": 3.421
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.554
+          "yield": 3.559
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.864
+          "yield": 3.886
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.175
+          "yield": 4.193
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 4.516
+          "yield": 4.539
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 4.886
+          "yield": 4.915
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.07
+          "yield": 5.1
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.229
+          "yield": 5.26
         }
       ],
       "source": "Banque de France Webstat FM, OAT constant-maturity rates (CNO-TEC, Euronext/MTS France), daily",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:23.333Z"
+      "fetchedAt": "2026-12-21T14:19:30.788Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:24.203Z"
+      "fetchedAt": "2026-12-21T14:19:31.300Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T13:17:22.625Z"
+      "fetchedAt": "2026-12-21T14:19:31.066Z"
     }
   ],
-  "fetchedAt": "2026-12-21T13:17:24.203Z"
+  "fetchedAt": "2026-12-21T14:19:31.300Z"
 }

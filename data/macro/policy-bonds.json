@@ -2,10 +2,10 @@
   "id": "policy-bonds",
   "name": "Policy vs Bonds",
   "unit": "percent",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "view": {
-    "start": "2021-12-17",
-    "end": "2026-12-17"
+    "start": "2021-12-18",
+    "end": "2026-12-18"
   },
   "status": "stale",
   "error": null,
@@ -10190,7 +10190,7 @@
       },
       "flags": [],
       "status": "stale",
-      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2021-06-01"
+      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2021-06-01"
     },
     {
       "code": "CA",
@@ -10199,7 +10199,7 @@
       "monthlyPolicy": false,
       "policy": [
         [
-          "2021-12-17",
+          "2021-12-18",
           0.25
         ],
         [
@@ -10288,10 +10288,6 @@
         ]
       ],
       "y2": [
-        [
-          "2021-12-17",
-          0.91
-        ],
         [
           "2021-12-20",
           0.93
@@ -15263,13 +15259,17 @@
         [
           "2026-12-16",
           3.13
+        ],
+        [
+          "2026-12-17",
+          3.21
+        ],
+        [
+          "2026-12-18",
+          3.25
         ]
       ],
       "y10": [
-        [
-          "2021-12-17",
-          1.32
-        ],
         [
           "2021-12-20",
           1.38
@@ -20241,6 +20241,14 @@
         [
           "2026-12-16",
           3.58
+        ],
+        [
+          "2026-12-17",
+          3.67
+        ],
+        [
+          "2026-12-18",
+          3.69
         ]
       ],
       "decisions": [
@@ -20351,12 +20359,12 @@
         }
       ],
       "latest": {
-        "date": "2026-12-16",
+        "date": "2026-12-18",
         "policy": 2.75,
-        "policyDate": "2026-12-16",
-        "y2": 3.13,
-        "y10": 3.58,
-        "gap": 0.83
+        "policyDate": "2026-12-18",
+        "y2": 3.25,
+        "y10": 3.69,
+        "gap": 0.94
       },
       "sources": {
         "policy": "Bank of Canada Valet V39079 (target for the overnight rate)",
@@ -20376,7 +20384,7 @@
       "monthlyPolicy": false,
       "policy": [
         [
-          "2021-12-17",
+          "2021-12-18",
           0.25
         ],
         [
@@ -20461,10 +20469,6 @@
         ]
       ],
       "y2": [
-        [
-          "2021-12-17",
-          0.4463
-        ],
         [
           "2021-12-20",
           0.467
@@ -25511,10 +25515,6 @@
         ]
       ],
       "y10": [
-        [
-          "2021-12-17",
-          0.7756
-        ],
         [
           "2021-12-20",
           0.7772
@@ -52265,5 +52265,5 @@
     "status": "stale",
     "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2019-01-01"
   },
-  "fetchedAt": "2026-12-21T13:19:14.171Z"
+  "fetchedAt": "2026-12-21T14:21:23.523Z"
 }
