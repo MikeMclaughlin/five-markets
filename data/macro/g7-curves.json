@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:08:59.969Z"
+      "fetchedAt": "2026-12-21T01:18:50.878Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:08:59.843Z"
+      "fetchedAt": "2026-12-21T01:18:50.766Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:09:00.535Z"
+      "fetchedAt": "2026-12-21T01:18:51.336Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:09:01.345Z"
+      "fetchedAt": "2026-12-21T01:18:51.677Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:09:02.730Z"
+      "fetchedAt": "2026-12-21T01:18:53.614Z"
     },
     {
       "code": "IT",
@@ -314,57 +314,57 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:09:02.510Z"
+      "fetchedAt": "2026-12-21T01:18:52.419Z"
     },
     {
       "code": "JP",
       "name": "Japan",
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 1.755
+          "yield": 1.762
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 1.865
+          "yield": 1.87
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 1.93
+          "yield": 1.935
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 2.141
+          "yield": 2.158
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 2.301
+          "yield": 2.324
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 2.701
+          "yield": 2.733
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 3.261
+          "yield": 3.282
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.593
+          "yield": 3.628
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.939
+          "yield": 3.953
         }
       ],
       "source": "Japan Ministry of Finance, JGB interest rates (current month CSV)",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-21T00:09:01.992Z"
+      "fetchedAt": "2026-12-21T01:18:52.337Z"
     }
   ],
-  "fetchedAt": "2026-12-21T00:09:02.730Z"
+  "fetchedAt": "2026-12-21T01:18:53.614Z"
 }
