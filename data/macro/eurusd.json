@@ -5,15 +5,11 @@
   "source": "ECB EXR D.USD.EUR.SP00.A",
   "sourceUrl": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=1999-01-01",
   "historyStart": "1999-01-04",
-  "historyCount": 7161,
+  "historyCount": 7162,
   "maWindow": 200,
   "maNote": "200-day average is the mean of 200 daily observations, computed on the full history from 1999 before the stored window is trimmed.",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-21",
   "points": [
-    {
-      "date": "2023-06-14",
-      "value": 1.0809
-    },
     {
       "date": "2023-06-15",
       "value": 1.0819
@@ -3609,13 +3605,13 @@
     {
       "date": "2026-12-18",
       "value": 1.0704
+    },
+    {
+      "date": "2026-12-21",
+      "value": 1.0707
     }
   ],
   "ma200": [
-    {
-      "date": "2023-06-14",
-      "value": 1.051201
-    },
     {
       "date": "2023-06-15",
       "value": 1.051614
@@ -7211,9 +7207,12 @@
     {
       "date": "2026-12-18",
       "value": 1.141661
+    },
+    {
+      "date": "2026-12-21",
+      "value": 1.141224
     }
   ],
-  "fetchedAt": "2026-12-21T16:16:34.717Z",
-  "status": "stale",
-  "error": "HTTP 504 for https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=1999-01-01"
+  "fetchedAt": "2026-12-21T17:15:40.982Z",
+  "status": "ok"
 }
