@@ -10190,7 +10190,7 @@
       },
       "flags": [],
       "status": "stale",
-      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2021-06-01"
+      "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2021-06-01"
     },
     {
       "code": "CA",
@@ -52265,5 +52265,5 @@
     "status": "stale",
     "error": "HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2019-01-01"
   },
-  "fetchedAt": "2026-12-20T23:15:08.763Z"
+  "fetchedAt": "2026-12-21T00:10:53.986Z"
 }
