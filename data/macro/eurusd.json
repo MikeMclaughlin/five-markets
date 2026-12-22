@@ -7213,6 +7213,7 @@
       "value": 1.140796
     }
   ],
-  "fetchedAt": "2026-12-22T15:15:14.625Z",
-  "status": "ok"
+  "fetchedAt": "2026-12-22T16:07:30.750Z",
+  "status": "stale",
+  "error": "The operation was aborted due to timeout"
 }
