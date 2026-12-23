@@ -5,15 +5,8 @@
   "definition": "CFTC legacy futures-only, EURO FX (099741). Net = noncommercial long minus noncommercial short. Positive is net long euro; negative is net short euro.",
   "source": "CFTC Socrata 6dca-aqww",
   "sourceUrl": "https://publicreporting.cftc.gov/resource/6dca-aqww.csv",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-21",
   "points": [
-    {
-      "date": "2024-09-10",
-      "long": 192821,
-      "short": 111388,
-      "openInterest": 741888,
-      "net": 81433
-    },
     {
       "date": "2024-09-17",
       "long": 182281,
@@ -846,8 +839,15 @@
       "short": 299335,
       "openInterest": 846693,
       "net": -80294
+    },
+    {
+      "date": "2026-12-21",
+      "long": 219442,
+      "short": 302521,
+      "openInterest": 849851,
+      "net": -83079
     }
   ],
-  "fetchedAt": "2026-12-23T20:06:03.370Z",
+  "fetchedAt": "2026-12-23T21:12:45.475Z",
   "status": "ok"
 }
