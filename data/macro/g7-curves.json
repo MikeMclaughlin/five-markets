@@ -59,37 +59,37 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:13.541Z"
+      "fetchedAt": "2026-12-23T14:12:00.676Z"
     },
     {
       "code": "CA",
       "name": "Canada",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "points": [
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.29
+          "yield": 3.28
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.36
+          "yield": 3.35
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.44
+          "yield": 3.43
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.54
+          "yield": 3.53
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.74
+          "yield": 3.73
         },
         {
           "years": 30,
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:13.427Z"
+      "fetchedAt": "2026-12-23T14:12:00.622Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:13.737Z"
+      "fetchedAt": "2026-12-23T14:12:01.072Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:14.103Z"
+      "fetchedAt": "2026-12-23T14:12:02.386Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:14.130Z"
+      "fetchedAt": "2026-12-23T14:12:03.387Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:15.329Z"
+      "fetchedAt": "2026-12-23T14:12:03.496Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-23T13:07:13.622Z"
+      "fetchedAt": "2026-12-23T14:12:02.809Z"
     }
   ],
-  "fetchedAt": "2026-12-23T13:07:15.329Z"
+  "fetchedAt": "2026-12-23T14:12:03.496Z"
 }
