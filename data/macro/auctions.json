@@ -6,7 +6,7 @@
   "source": "TreasuryDirect TA_WS securities/auctioned",
   "sourceUrl": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=420",
   "asOf": "2026-12-23",
-  "average": 2.569,
+  "average": 2.572,
   "auctions": [
     {
       "cusip": "91282CPK1",
@@ -603,15 +603,6 @@
       "highYield": 5.469
     },
     {
-      "cusip": "91282CRR4",
-      "date": "2026-10-22",
-      "securityType": "Note",
-      "securityTerm": "5-Year",
-      "tips": false,
-      "bidToCover": 2.41,
-      "highYield": 2.367
-    },
-    {
       "cusip": "91282CRU7",
       "date": "2026-10-26",
       "securityType": "Note",
@@ -720,6 +711,15 @@
       "highYield": 5.44
     },
     {
+      "cusip": "91282CRR4",
+      "date": "2026-12-23",
+      "securityType": "Note",
+      "securityTerm": "4-Year 10-Month",
+      "tips": false,
+      "bidToCover": 2.62,
+      "highYield": 2.712
+    },
+    {
       "cusip": "91282CRS2",
       "date": "2026-12-23",
       "securityType": "Note",
@@ -729,6 +729,6 @@
       "highYield": null
     }
   ],
-  "fetchedAt": "2026-12-23T17:06:57.135Z",
+  "fetchedAt": "2026-12-23T18:15:39.567Z",
   "status": "ok"
 }
