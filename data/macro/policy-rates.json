@@ -5055,14 +5055,18 @@
       {
         "date": "2026-12-22",
         "value": 2.446
+      },
+      {
+        "date": "2026-12-23",
+        "value": 2.697
       }
     ],
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "source": "ECB Data Portal EST/B.EU000A2X2A25.WT (euro short-term rate, volume-weighted trimmed mean)",
     "sourceUrl": "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata&startPeriod=2020-01-01",
     "last": {
-      "date": "2026-12-22",
-      "value": 2.446
+      "date": "2026-12-23",
+      "value": 2.697
     }
   },
   "dfr": {
@@ -22580,6 +22584,6 @@
       "value": 2.75
     }
   },
-  "fetchedAt": "2026-12-24T06:08:13.161Z",
+  "fetchedAt": "2026-12-24T07:15:46.046Z",
   "status": "ok"
 }
