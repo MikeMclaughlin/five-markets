@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:49.376Z"
+      "fetchedAt": "2026-12-24T01:23:46.375Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:49.334Z"
+      "fetchedAt": "2026-12-24T01:23:46.510Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:49.816Z"
+      "fetchedAt": "2026-12-24T01:23:46.880Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:50.163Z"
+      "fetchedAt": "2026-12-24T01:23:47.525Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:50.427Z"
+      "fetchedAt": "2026-12-24T01:23:48.008Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:51.228Z"
+      "fetchedAt": "2026-12-24T01:23:48.643Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T01:09:50.752Z"
+      "fetchedAt": "2026-12-24T01:23:47.224Z"
     }
   ],
-  "fetchedAt": "2026-12-24T01:09:51.228Z"
+  "fetchedAt": "2026-12-24T01:23:48.643Z"
 }
