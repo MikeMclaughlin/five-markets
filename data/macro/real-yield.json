@@ -6,7 +6,7 @@
   "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
   "fallback": false,
   "delayed": false,
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "points": [
     {
       "date": "2025-01-02",
@@ -1983,8 +1983,12 @@
     {
       "date": "2026-12-23",
       "value": 2.86
+    },
+    {
+      "date": "2026-12-24",
+      "value": 2.87
     }
   ],
-  "fetchedAt": "2026-12-24T19:29:42.702Z",
+  "fetchedAt": "2026-12-24T20:07:13.126Z",
   "status": "ok"
 }

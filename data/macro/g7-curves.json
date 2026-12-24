@@ -2,7 +2,7 @@
   "id": "g7-curves",
   "name": "G7 yield curves",
   "unit": "percent",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "status": "ok",
   "error": null,
   "source": "Official sources per country (see each country's source)",
@@ -10,27 +10,27 @@
     {
       "code": "US",
       "name": "United States",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 4.75
+          "yield": 4.77
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 4.86
+          "yield": 4.85
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 4.86
+          "yield": 4.85
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.87
+          "yield": 4.86
         },
         {
           "years": 7,
@@ -40,17 +40,17 @@
         {
           "years": 10,
           "label": "10Y",
-          "yield": 5.03
+          "yield": 5.04
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.45
+          "yield": 5.46
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.42
+          "yield": 5.43
         }
       ],
       "source": "US Treasury daily par yield curve (constant maturity)",
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:30:58.045Z"
+      "fetchedAt": "2026-12-24T20:07:46.514Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:30:57.908Z"
+      "fetchedAt": "2026-12-24T20:07:46.554Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:30:58.296Z"
+      "fetchedAt": "2026-12-24T20:07:47.093Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:30:59.826Z"
+      "fetchedAt": "2026-12-24T20:07:47.755Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:31:00.981Z"
+      "fetchedAt": "2026-12-24T20:07:48.173Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:31:00.930Z"
+      "fetchedAt": "2026-12-24T20:07:48.850Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-24T19:30:59.981Z"
+      "fetchedAt": "2026-12-24T20:07:47.991Z"
     }
   ],
-  "fetchedAt": "2026-12-24T19:31:00.981Z"
+  "fetchedAt": "2026-12-24T20:07:48.850Z"
 }
