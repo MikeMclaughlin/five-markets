@@ -6,7 +6,7 @@
   "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
   "fallback": false,
   "delayed": false,
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "points": [
     {
       "date": "2024-12-23",
@@ -2017,10 +2017,14 @@
       "value": 106.16000366210938
     },
     {
-      "date": "2026-12-23",
-      "value": 106.35199737548828
+      "date": "2026-12-22",
+      "value": 106.11000061035156
+    },
+    {
+      "date": "2026-12-24",
+      "value": 106.33100128173828
     }
   ],
-  "fetchedAt": "2026-12-24T00:08:34.121Z",
+  "fetchedAt": "2026-12-24T01:09:24.326Z",
   "status": "ok"
 }
