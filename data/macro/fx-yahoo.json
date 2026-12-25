@@ -87,10 +87,10 @@
       "currency": "SEK",
       "source": "Yahoo SEK=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.095272,
+      "yahooUsdPerUnit": 0.095285,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.095168,
-      "diffPct": -0.11,
+      "diffPct": -0.12,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -106,5 +106,5 @@
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     }
   ],
-  "fetchedAt": "2026-12-25T17:09:22.524Z"
+  "fetchedAt": "2026-12-25T18:11:26.462Z"
 }
