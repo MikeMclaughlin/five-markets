@@ -3,8 +3,8 @@
   "name": "G7 yield curves",
   "unit": "percent",
   "asOf": "2026-12-24",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "DE: Bundesbank R15XX: no observations",
   "source": "Official sources per country (see each country's source)",
   "countries": [
     {
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-25T19:19:30.579Z"
+      "fetchedAt": "2026-12-25T20:06:11.038Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-25T19:19:30.682Z"
+      "fetchedAt": "2026-12-25T20:06:11.210Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-25T19:19:30.794Z"
+      "fetchedAt": "2026-12-25T20:06:11.611Z"
     },
     {
       "code": "DE",
@@ -219,8 +219,8 @@
       "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-12-05",
       "basis": "yield on listed Federal securities (annual coupon)",
       "limits": "",
-      "status": "ok",
-      "error": null,
+      "status": "stale",
+      "error": "Bundesbank R15XX: no observations",
       "fetchedAt": "2026-12-25T19:19:32.276Z"
     },
     {
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-25T19:19:31.886Z"
+      "fetchedAt": "2026-12-25T20:06:12.335Z"
     },
     {
       "code": "IT",
@@ -314,7 +314,7 @@
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-25T19:19:32.493Z"
+      "fetchedAt": "2026-12-25T20:06:13.118Z"
     },
     {
       "code": "JP",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-25T19:19:30.744Z"
+      "fetchedAt": "2026-12-25T20:06:12.408Z"
     }
   ],
-  "fetchedAt": "2026-12-25T19:19:32.493Z"
+  "fetchedAt": "2026-12-25T20:06:21.221Z"
 }
