@@ -1,7 +1,7 @@
 {
   "id": "policy-rates",
   "status": "error",
-  "error": "HTTP 504 for https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=2015-01-01",
-  "fetchedAt": "2026-12-25T13:09:32.038Z",
+  "error": "The operation was aborted due to timeout",
+  "fetchedAt": "2026-12-25T14:18:45.314Z",
   "points": []
 }
