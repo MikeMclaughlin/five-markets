@@ -10,10 +10,10 @@
       "currency": "EUR",
       "source": "Yahoo EURUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.070549,
+      "yahooUsdPerUnit": 1.070778,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.0695,
-      "diffPct": -0.1,
+      "diffPct": -0.12,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -24,7 +24,7 @@
       "yahooUsdPerUnit": 0.006177,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.006175,
-      "diffPct": -0.05,
+      "diffPct": -0.04,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -32,10 +32,10 @@
       "currency": "GBP",
       "source": "Yahoo GBPUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.277906,
+      "yahooUsdPerUnit": 1.277972,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.277503,
-      "diffPct": -0.03,
+      "diffPct": -0.04,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -43,7 +43,7 @@
       "currency": "CHF",
       "source": "Yahoo CHF=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.159353,
+      "yahooUsdPerUnit": 1.159407,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.156341,
       "diffPct": -0.26,
@@ -54,10 +54,10 @@
       "currency": "CAD",
       "source": "Yahoo CAD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.697739,
+      "yahooUsdPerUnit": 0.697496,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.696198,
-      "diffPct": -0.22,
+      "diffPct": -0.19,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -106,5 +106,5 @@
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     }
   ],
-  "fetchedAt": "2026-12-25T03:09:57.797Z"
+  "fetchedAt": "2026-12-25T04:07:13.480Z"
 }
