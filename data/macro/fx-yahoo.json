@@ -10,10 +10,10 @@
       "currency": "EUR",
       "source": "Yahoo EURUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.071582,
+      "yahooUsdPerUnit": 1.070435,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.0695,
-      "diffPct": -0.19,
+      "diffPct": -0.09,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -32,10 +32,10 @@
       "currency": "GBP",
       "source": "Yahoo GBPUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.279165,
+      "yahooUsdPerUnit": 1.27964,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.277503,
-      "diffPct": -0.13,
+      "diffPct": -0.17,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -106,5 +106,5 @@
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     }
   ],
-  "fetchedAt": "2026-12-25T21:11:48.768Z"
+  "fetchedAt": "2026-12-25T22:12:10.129Z"
 }
