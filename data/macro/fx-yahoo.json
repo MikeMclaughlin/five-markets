@@ -10,10 +10,10 @@
       "currency": "EUR",
       "source": "Yahoo EURUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.070664,
+      "yahooUsdPerUnit": 1.071123,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.0695,
-      "diffPct": -0.11,
+      "diffPct": -0.15,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -21,10 +21,10 @@
       "currency": "JPY",
       "source": "Yahoo JPY=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.006176,
+      "yahooUsdPerUnit": 0.006175,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.006175,
-      "diffPct": -0.03,
+      "diffPct": -0.01,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -32,10 +32,10 @@
       "currency": "GBP",
       "source": "Yahoo GBPUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.278543,
+      "yahooUsdPerUnit": 1.278266,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.277503,
-      "diffPct": -0.08,
+      "diffPct": -0.06,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -43,10 +43,10 @@
       "currency": "CHF",
       "source": "Yahoo CHF=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 1.159353,
+      "yahooUsdPerUnit": 1.160106,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 1.156341,
-      "diffPct": -0.26,
+      "diffPct": -0.32,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -54,10 +54,10 @@
       "currency": "CAD",
       "source": "Yahoo CAD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.697301,
+      "yahooUsdPerUnit": 0.69735,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.696198,
-      "diffPct": -0.16,
+      "diffPct": -0.17,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -65,10 +65,10 @@
       "currency": "AUD",
       "source": "Yahoo AUDUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.651848,
+      "yahooUsdPerUnit": 0.65189,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.651657,
-      "diffPct": -0.03,
+      "diffPct": -0.04,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -76,10 +76,10 @@
       "currency": "NZD",
       "source": "Yahoo NZDUSD=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.539084,
+      "yahooUsdPerUnit": 0.539345,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.538655,
-      "diffPct": -0.08,
+      "diffPct": -0.13,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -87,10 +87,10 @@
       "currency": "SEK",
       "source": "Yahoo SEK=X",
       "yahooDate": "2026-12-25",
-      "yahooUsdPerUnit": 0.095296,
+      "yahooUsdPerUnit": 0.095343,
       "ecbDate": "2026-12-24",
       "ecbUsdPerUnit": 0.095168,
-      "diffPct": -0.13,
+      "diffPct": -0.18,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -106,5 +106,5 @@
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     }
   ],
-  "fetchedAt": "2026-12-25T05:13:50.526Z"
+  "fetchedAt": "2026-12-25T06:14:37.893Z"
 }
