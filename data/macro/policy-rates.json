@@ -3,16 +3,10 @@
   "name": "Fed and ECB actual policy rates",
   "window": "Last 2 years of actual published rates (this chart does not follow the period selector)",
   "unit": "percent",
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "source": "NY Fed EFFR (with target range); ECB €STR and deposit facility rate",
   "effr": {
     "points": [
-      {
-        "date": "2024-12-26",
-        "value": 4.33,
-        "targetFrom": 4.25,
-        "targetTo": 4.5
-      },
       {
         "date": "2024-12-27",
         "value": 4.33,
@@ -3010,7 +3004,7 @@
     ],
     "asOf": "2026-12-23",
     "source": "NY Fed Markets Data API, unsecured EFFR (percentRate, targetRateFrom, targetRateTo)",
-    "sourceUrl": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-10-17&endDate=2026-12-26",
+    "sourceUrl": "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2024-10-18&endDate=2026-12-27",
     "last": {
       "date": "2026-12-23",
       "value": 4.14,
@@ -22578,16 +22572,20 @@
       {
         "date": "2026-12-26",
         "value": 2.75
+      },
+      {
+        "date": "2026-12-27",
+        "value": 2.75
       }
     ],
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "source": "ECB Data Portal FM/D.U2.EUR.4F.KR.DFR.LEV (deposit facility, date of changes)",
     "sourceUrl": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=2015-01-01",
     "last": {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "value": 2.75
     }
   },
-  "fetchedAt": "2026-12-26T01:07:23.221Z",
+  "fetchedAt": "2026-12-27T23:11:40.594Z",
   "status": "ok"
 }
