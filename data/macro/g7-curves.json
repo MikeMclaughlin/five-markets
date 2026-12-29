@@ -3,8 +3,8 @@
   "name": "G7 yield curves",
   "unit": "percent",
   "asOf": "2026-12-29",
-  "status": "ok",
-  "error": null,
+  "status": "stale",
+  "error": "IT: fetch failed",
   "source": "Official sources per country (see each country's source)",
   "countries": [
     {
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T18:13:58.615Z"
+      "fetchedAt": "2026-12-29T19:06:03.897Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T18:13:58.602Z"
+      "fetchedAt": "2026-12-29T19:06:03.790Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T18:13:59.003Z"
+      "fetchedAt": "2026-12-29T19:06:04.236Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T18:13:59.749Z"
+      "fetchedAt": "2026-12-29T19:06:05.031Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T18:14:01.922Z"
+      "fetchedAt": "2026-12-29T19:06:05.488Z"
     },
     {
       "code": "IT",
@@ -312,8 +312,8 @@
       "sourceUrl": "https://a2a.bancaditalia.it/infostat/dataservices/export/EN/CSV/DATA/CUBE/BANKITALIA/DIFF/BMK0200",
       "basis": "benchmark BTP gross yield to maturity",
       "limits": "Only 3Y, 5Y, 10Y and 30Y benchmarks. The Bank of Italy refreshes this file about once a month, so the latest date is typically 2–6 weeks old.",
-      "status": "ok",
-      "error": null,
+      "status": "stale",
+      "error": "fetch failed",
       "fetchedAt": "2026-12-29T18:14:00.722Z"
     },
     {
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T18:13:59.649Z"
+      "fetchedAt": "2026-12-29T19:06:05.049Z"
     }
   ],
-  "fetchedAt": "2026-12-29T18:14:01.922Z"
+  "fetchedAt": "2026-12-29T19:06:14.177Z"
 }
