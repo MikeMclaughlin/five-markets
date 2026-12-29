@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T19:06:03.897Z"
+      "fetchedAt": "2026-12-29T20:13:28.521Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T19:06:03.790Z"
+      "fetchedAt": "2026-12-29T20:13:28.631Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T19:06:04.236Z"
+      "fetchedAt": "2026-12-29T20:13:28.624Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T19:06:05.031Z"
+      "fetchedAt": "2026-12-29T20:13:29.185Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T19:06:05.488Z"
+      "fetchedAt": "2026-12-29T20:13:29.169Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T19:06:05.049Z"
+      "fetchedAt": "2026-12-29T20:13:28.602Z"
     }
   ],
-  "fetchedAt": "2026-12-29T19:06:14.177Z"
+  "fetchedAt": "2026-12-29T20:13:38.882Z"
 }
