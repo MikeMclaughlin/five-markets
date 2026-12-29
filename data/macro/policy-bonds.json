@@ -7,7 +7,7 @@
     "start": "2021-12-28",
     "end": "2026-12-28"
   },
-  "status": "ok",
+  "status": "stale",
   "error": null,
   "source": "FRED, Bank of Canada Valet, Bank of England, Bundesbank, Japan MOF, Yahoo Finance (no rate futures)",
   "countries": [
@@ -51142,8 +51142,8 @@
       "flags": [
         "No free daily Bank of Japan policy-rate series: the policy line is the MONTHLY average call rate (it lags about two months and wiggles around the policy rate). Decision markers are months where it moved 0.05 pp or more."
       ],
-      "status": "ok",
-      "error": null
+      "status": "stale",
+      "error": "HTTP 503 for https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
     }
   ],
   "macro": {
@@ -51674,7 +51674,7 @@
         7.226,
         7.799,
         8.202,
-        8.075
+        8.059
       ],
       "Gold": [
         -3.509,
@@ -51938,7 +51938,7 @@
         -13.506,
         -16.169,
         -19.9,
-        -16.343
+        -16.426
       ],
       "Brent": [
         50.8,
@@ -52207,11 +52207,11 @@
     },
     "latest": {
       "DXY": {
-        "value": 8.075,
+        "value": 8.059,
         "date": "2026-12-28"
       },
       "Gold": {
-        "value": -16.343,
+        "value": -16.426,
         "date": "2026-12-28"
       },
       "Brent": {
@@ -52230,5 +52230,5 @@
     "status": "ok",
     "error": null
   },
-  "fetchedAt": "2026-12-29T01:11:01.991Z"
+  "fetchedAt": "2026-12-29T02:10:13.367Z"
 }

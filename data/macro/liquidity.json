@@ -12590,7 +12590,7 @@
     "DGS10": "2026-12-24"
   },
   "source": "FRED (WALCL, WTREGEN, RRPONTSYD, ECBASSETSW, JPNASSETS, DEXUSEU, DEXJPUS, SOFR, DGS10) and Yahoo Finance (^GSPC, QQQ, TLT, DX-Y.NYB, GC=F, ^TNX fallback)",
-  "fetchedAt": "2026-12-29T01:10:59.077Z",
+  "fetchedAt": "2026-12-29T02:08:53.572Z",
   "status": "stale",
   "error": "QQQ: latest 52-week change missing"
 }
