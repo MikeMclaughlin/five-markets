@@ -39,14 +39,14 @@
     },
     {
       "country": "Germany",
-      "yield": 3.4,
-      "asOf": "2026-12-29",
+      "yield": 3.38,
+      "asOf": "2026-12-30",
       "frequency": "daily",
       "badges": [],
       "source": "Bundesbank BBSIS 10-year",
       "us10y": 5.07,
       "us10yDate": "2026-12-29",
-      "spreadBp": -167,
+      "spreadBp": -169,
       "status": "ok"
     },
     {
@@ -109,5 +109,5 @@
     }
   ],
   "crosschecks": [],
-  "fetchedAt": "2026-12-30T11:08:19.488Z"
+  "fetchedAt": "2026-12-30T12:11:27.588Z"
 }

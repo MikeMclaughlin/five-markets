@@ -2,7 +2,7 @@
   "id": "g7-curves",
   "name": "G7 yield curves",
   "unit": "percent",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "status": "stale",
   "error": "IT: fetch failed",
   "source": "Official sources per country (see each country's source)",
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T11:08:23.322Z"
+      "fetchedAt": "2026-12-30T12:11:29.650Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T11:08:23.877Z"
+      "fetchedAt": "2026-12-30T12:11:29.647Z"
     },
     {
       "code": "GB",
@@ -162,57 +162,57 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T11:08:24.040Z"
+      "fetchedAt": "2026-12-30T12:11:29.727Z"
     },
     {
       "code": "DE",
       "name": "Germany",
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 3.04
+          "yield": 3.03
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.1
+          "yield": 3.07
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.08
+          "yield": 3.06
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.11
+          "yield": 3.08
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.21
+          "yield": 3.19
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.4
+          "yield": 3.38
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 3.63
+          "yield": 3.62
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 3.76
+          "yield": 3.75
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 3.9
+          "yield": 3.89
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T11:08:24.541Z"
+      "fetchedAt": "2026-12-30T12:11:30.704Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T11:08:25.538Z"
+      "fetchedAt": "2026-12-30T12:11:31.088Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T11:08:24.301Z"
+      "fetchedAt": "2026-12-30T12:11:30.574Z"
     }
   ],
-  "fetchedAt": "2026-12-30T11:08:33.707Z"
+  "fetchedAt": "2026-12-30T12:11:40.083Z"
 }
