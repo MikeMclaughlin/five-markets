@@ -702,6 +702,19 @@
       if (s.age < s.lo) return `Young: day ${s.age} of a usual ${s.lo}–${s.hi}`;
       return `Typical: day ${s.age} of a usual ${s.lo}–${s.hi}`;
     };
+    // Cycle-age number line (v1.26): the line runs from the low to the high end of the usual cycle length.
+    const ageLine = (id, s) => {
+      const { age, lo, hi } = s;
+      if (id === "sofr" || !Number.isFinite(lo) || !Number.isFinite(hi) || hi <= 0 || hi <= lo)
+        return `<div class="sw-age muted">${age}d</div>`;
+      const p = Math.round(age / hi * 100);
+      const pos = Math.max(0, Math.min(1, (age - lo) / (hi - lo)));
+      const x = age > hi ? 232 : 36 + pos * 190;
+      return `<div class="sw-age${p >= 125 ? " hl" : ""}"><svg viewBox="0 0 270 28" width="270" height="28" aria-hidden="true">` +
+        `<text x="28" y="23" text-anchor="end">${lo}d</text><text x="242" y="23">${hi}d</text>` +
+        `<line x1="36" x2="226" y1="20" y2="20"/><circle cx="${x.toFixed(1)}" cy="20" r="3.5"/>` +
+        `<text class="sw-age-pct" x="${x.toFixed(1)}" y="11" text-anchor="middle">${p}%</text></svg></div>`;
+    };
     const rows = ORDER.map((id) => {
       const m = byId[id]; if (!m) return "";
       const s = swingFor(m, lastStock);
@@ -713,7 +726,7 @@
         `<td>${md(s.start)}</td><td class="num">${s.age}d</td>` +
         `<td class="num ${s.pct > 0 ? "pct-pos" : s.pct < 0 ? "pct-neg" : ""}">${s.pct >= 0 ? "+" : "−"}${Math.abs(s.pct).toFixed(1)}%</td>` +
         `<td class="num">${s.lo}–${s.hi}d</td>` +
-        `<td>${statusCell(s)}${tags}</td></tr>`;
+        `<td>${statusCell(s)}${tags}${ageLine(id, s)}</td></tr>`;
     }).join("");
     box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between turns in % from 150 SMA</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>

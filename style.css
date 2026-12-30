@@ -231,3 +231,13 @@ body.all-collapsed .axis-row{visibility:hidden;height:0;overflow:hidden;margin:0
 .cot-badge.long{color:var(--green)}
 .cot-badge.short{color:var(--red)}
 @media (max-width:760px){ .cot-badge{bottom:6px;right:12px;font-size:10px} }
+
+/* Cycle-age number line (v1.26) */
+.sw-table .sw-age{color:var(--muted);font-size:10.5px;margin-top:2px}
+.sw-age svg{display:block;overflow:visible;font-size:10.5px;font-variant-numeric:tabular-nums}
+.sw-age text{fill:var(--muted)}
+.sw-age line{stroke:var(--muted);stroke-width:1}
+.sw-age circle{fill:var(--muted)}
+.sw-age.hl line{stroke:#ffb547;stroke-width:1.5}
+.sw-age.hl circle{fill:#ffb547}
+.sw-age.hl .sw-age-pct{fill:#ffb547;font-weight:600}
