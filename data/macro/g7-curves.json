@@ -59,42 +59,42 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T13:07:03.607Z"
+      "fetchedAt": "2026-12-30T14:09:41.049Z"
     },
     {
       "code": "CA",
       "name": "Canada",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-29",
       "points": [
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.24
+          "yield": 3.27
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.32
+          "yield": 3.34
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.4
+          "yield": 3.43
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.5
+          "yield": 3.54
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.7
+          "yield": 3.74
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 4.13
+          "yield": 4.17
         }
       ],
       "source": "Bank of Canada Valet, benchmark bond yields (group bond_yields_benchmark)",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T13:07:03.625Z"
+      "fetchedAt": "2026-12-30T14:09:40.999Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T13:07:03.789Z"
+      "fetchedAt": "2026-12-30T14:09:41.606Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T13:07:05.782Z"
+      "fetchedAt": "2026-12-30T14:09:42.295Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T13:07:04.058Z"
+      "fetchedAt": "2026-12-30T14:09:43.214Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T13:07:03.813Z"
+      "fetchedAt": "2026-12-30T14:09:42.116Z"
     }
   ],
-  "fetchedAt": "2026-12-30T13:07:14.017Z"
+  "fetchedAt": "2026-12-30T14:09:51.422Z"
 }
