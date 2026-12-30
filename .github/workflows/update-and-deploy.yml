@@ -42,14 +42,14 @@ jobs:
           node fetch-all.mjs
         working-directory: scripts/macro
 
-      - name: Commit data/markets.json, data/dxy-gold.json and data/macro
+      - name: Commit data/markets.json, data/markets-history.json, data/dxy-gold.json and data/macro
         run: |
-          if git diff --quiet -- data/markets.json data/dxy-gold.json data/macro; then
+          if git diff --quiet -- data/markets.json data/markets-history.json data/dxy-gold.json data/macro; then
             echo "No data change"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/markets.json data/dxy-gold.json data/macro
+            git add data/markets.json data/markets-history.json data/dxy-gold.json data/macro
             git commit -m "data: update markets.json [skip ci]"
             git pull --rebase origin master
             git push origin HEAD:master

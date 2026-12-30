@@ -212,6 +212,7 @@ body.all-collapsed .axis-row{visibility:hidden;height:0;overflow:hidden;margin:0
 .sw-tag.od{color:#ffb547;border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.08)}
 .sw-tag.few{color:#aab3cc;border:1px solid rgba(170,179,204,.35);background:rgba(170,179,204,.06)}
 .sw-note{margin-top:6px;font-size:11.5px;color:var(--muted);font-style:italic}
+.sw-since{font-size:10.5px;color:var(--muted);font-weight:400;white-space:nowrap}
 .sw-table .sw-due{color:#ffb547}
 /* signed percentages (v1.17): + green, − red; zero stays muted/inherit */
 .pct-pos,.sw-table td.pct-pos{color:var(--green)}
@@ -231,3 +232,13 @@ body.all-collapsed .axis-row{visibility:hidden;height:0;overflow:hidden;margin:0
 .cot-badge.long{color:var(--green)}
 .cot-badge.short{color:var(--red)}
 @media (max-width:760px){ .cot-badge{bottom:6px;right:12px;font-size:10px} }
+
+/* Cycle-age number line (v1.26) */
+.sw-table .sw-age{color:var(--muted);font-size:10.5px;margin-top:2px}
+.sw-age svg{display:block;overflow:visible;font-size:10.5px;font-variant-numeric:tabular-nums}
+.sw-age text{fill:var(--muted)}
+.sw-age line{stroke:var(--muted);stroke-width:1}
+.sw-age circle{fill:var(--muted)}
+.sw-age.hl line{stroke:#ffb547;stroke-width:1.5}
+.sw-age.hl circle{fill:#ffb547}
+.sw-age.hl .sw-age-pct{fill:#ffb547;font-weight:600}
