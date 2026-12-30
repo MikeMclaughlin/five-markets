@@ -10,47 +10,47 @@
     {
       "code": "US",
       "name": "United States",
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 4.75
+          "yield": 4.74
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 4.85
+          "yield": 4.83
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 4.86
+          "yield": 4.84
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.89
+          "yield": 4.87
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.97
+          "yield": 4.95
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 5.07
+          "yield": 5.06
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.49
+          "yield": 5.5
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.46
+          "yield": 5.47
         }
       ],
       "source": "US Treasury daily par yield curve (constant maturity)",
@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T20:12:22.751Z"
+      "fetchedAt": "2026-12-30T21:15:33.925Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T20:12:22.871Z"
+      "fetchedAt": "2026-12-30T21:15:34.298Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T20:12:23.284Z"
+      "fetchedAt": "2026-12-30T21:15:34.378Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T20:12:23.378Z"
+      "fetchedAt": "2026-12-30T21:15:34.724Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T20:12:23.660Z"
+      "fetchedAt": "2026-12-30T21:15:35.268Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T20:12:23.390Z"
+      "fetchedAt": "2026-12-30T21:15:34.866Z"
     }
   ],
-  "fetchedAt": "2026-12-30T20:12:33.176Z"
+  "fetchedAt": "2026-12-30T21:15:44.312Z"
 }
