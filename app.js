@@ -540,6 +540,28 @@
       `<span class="chip ${c.pts > 0 ? "pos" : c.pts < 0 ? "neg" : "zero"}">${c.label} <span class="st">${c.id === "tnx" && c.trend !== "mixed" ? (c.trend === "bullish" ? "rising" : "falling") : c.trend}</span> <b>${fmtScore(c.pts)}</b></span>`).join("");
   }
 
+  // v1.26: full daily history per market (data/markets-history.json) for the cycle/zigzag math and usual-length stats.
+  // Charts keep the markets.json window. If the history file is missing or fails to load, the last good copy is kept,
+  // and with none at all the cycle math falls back to markets.json (never blank).
+  let hist = null, histInflight = null;
+  function cycleMarket(id, fallback) {
+    const h = hist && hist.markets && hist.markets[id];
+    return h && Array.isArray(h.dates) && h.dates.length > 10 && Array.isArray(h.close) && Array.isArray(h.sma150)
+      && h.close.length === h.dates.length && h.sma150.length === h.dates.length ? h : fallback;
+  }
+  function loadHistory() {
+    if (histInflight) return histInflight;
+    histInflight = fetch(`data/markets-history.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then((j) => {
+        if (!j || !j.markets || typeof j.markets !== "object") throw new Error("bad history");
+        hist = j; swingCacheFor = null; if (data) render();
+      })
+      .catch(() => { /* keep last good history */ })
+      .finally(() => { histInflight = null; });
+    return histInflight;
+  }
+
   // ---------- swing report (v1.15–v1.16: age vs usual length; v1.20: cycles = turns in % from 150 SMA) ----------
   // Uses cycleTurns() over the full history in markets.json (not the display range). Lengths are trading days (bars).
   function dateLbl(t) {
@@ -554,12 +576,20 @@
   // history in markets.json, so the threshold does not change with the duration selector). Same rule for all charts.
   // An extreme on the very first bar is not marked (the real extreme lies before the data).
   const TURN_K = 1.0;
+  // v1.26: the threshold is 1.0 x RMS of % from SMA over the most recent 3 years only (1095 calendar days back from the
+  // latest bar), even though the zigzag itself runs over the full available history.
+  const RECENT_DAYS = 1095;
   function turnThreshold(m, cut) {
     let n = m.dates.length;
     while (n > 0 && m.dates[n - 1] > cut) n--;
-    let ss = 0;
-    for (let i = 0; i < n; i++) { const v = (m.close[i] / m.sma150[i] - 1) * 100; ss += v * v; }
-    return n ? TURN_K * Math.sqrt(ss / n) : 0;
+    if (!n) return 0;
+    const from = new Date(Date.parse(m.dates[n - 1] + "T00:00:00Z") - RECENT_DAYS * 86400000).toISOString().slice(0, 10);
+    let ss = 0, c = 0;
+    for (let i = 0; i < n; i++) {
+      if (m.dates[i] < from) continue;
+      const v = (m.close[i] / m.sma150[i] - 1) * 100; ss += v * v; c++;
+    }
+    return c ? TURN_K * Math.sqrt(ss / c) : 0;
   }
   function cycleTurns(m, cut) {
     let n = m.dates.length;
@@ -580,7 +610,7 @@
   }
   function drawTurns(svg, m, x, y1, y2) {
     if (!data) return;
-    const full = data.markets.find((z) => z.id === m.id) || m;
+    const full = cycleMarket(m.id, data.markets.find((z) => z.id === m.id) || m);
     const vis = new Set(m.dates);
     const g = el("g", { class: "turns", "pointer-events": "none" }, svg);
     const W = (svg.viewBox.baseVal && svg.viewBox.baseVal.width) || svg.clientWidth || 0;
@@ -674,6 +704,7 @@
     return a[f] + (a[c] - a[f]) * (k - f);
   }
   function swingFor(m, lastStockDate) {
+    m = cycleMarket(m.id, m);
     const turns = cycleTurns(m, lastStockDate);
     if (turns.length < 2) return null;
     let n = m.dates.length;
@@ -687,7 +718,7 @@
     const Pcur = (m.close[n - 1] / m.sma150[n - 1] - 1) * 100;
     // status vs the usual length (middle half of past swings, rounded as shown): young / typical / past it
     return { rising, start, age, pct: Pcur, samples: lens.length, med, p25, p75,
-      lo: Math.round(p25), hi: Math.round(p75), few: lens.length < 10 };
+      lo: Math.round(p25), hi: Math.round(p75), few: lens.length < 10, since: m.dates[0].slice(0, 4) };
   }
   let swingCacheFor = null;
   function renderSwings() {
@@ -725,13 +756,13 @@
         `<td class="${s.rising ? "up" : "down"}">${s.rising ? "▲ Rising since trough" : "▼ Falling since peak"}</td>` +
         `<td>${md(s.start)}</td><td class="num">${s.age}d</td>` +
         `<td class="num ${s.pct > 0 ? "pct-pos" : s.pct < 0 ? "pct-neg" : ""}">${s.pct >= 0 ? "+" : "−"}${Math.abs(s.pct).toFixed(1)}%</td>` +
-        `<td class="num">${s.lo}–${s.hi}d</td>` +
+        `<td class="num">${s.lo}–${s.hi}d${s.since ? ` <span class="sw-since">· since ${s.since}</span>` : ""}</td>` +
         `<td>${statusCell(s)}${tags}${ageLine(id, s)}</td></tr>`;
     }).join("");
     box.innerHTML = `<div class="sw-title">Swing report <span class="muted">· cycles between turns in % from 150 SMA</span></div>
       <div class="sw-wrap"><table class="sw-table"><thead><tr><th>Market</th><th>Swing</th><th>Since</th><th class="num">Age</th>
       <th class="num">% from SMA</th><th class="num">Usual length</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="sw-note">A turn is confirmed once % from the 150 SMA reverses from a peak or trough by 1.0× that chart\u2019s typical deviation. Usual length is the middle half of past cycles (last 3 years), not a forecast.</div>`;
+      <div class="sw-note">A turn is confirmed once % from the 150 SMA reverses from a peak or trough by 1.0× that chart\u2019s typical deviation. Usual length is the middle half of past cycles over each market\u2019s full available history, not a forecast. The turn threshold uses the last 3 years.</div>`;
     box.hidden = false;
     swingCacheFor = data;
   }
@@ -747,7 +778,7 @@
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then((j) => {
         if (!j || !Array.isArray(j.markets) || !j.markets.length) throw new Error("bad data");
-        data = j; loadCot().then(render); render(); setStatus(statusText()); checkVersion();
+        data = j; loadCot().then(render); loadHistory(); render(); setStatus(statusText()); checkVersion();
       })
       .catch((e) => {
         setStatus(`Couldn't refresh (${e.message}). Showing last good data.`, true);

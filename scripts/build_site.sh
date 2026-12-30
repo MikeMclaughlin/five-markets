@@ -10,6 +10,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/data"
 cp index.html style.css app.js dxy-tab.js dxy-tab.css macro-tab.js macro-tab.css macro-charts.js liquidity-tab.js policy-bonds-tab.js "$OUT/"
 cp data/markets.json data/dxy-gold.json "$OUT/data/"
+if [ -f data/markets-history.json ]; then cp data/markets-history.json "$OUT/data/"; fi
 if [ -d data/macro ]; then mkdir -p "$OUT/data/macro" && cp data/macro/*.json "$OUT/data/macro/"; fi
 BUILD="$(cat index.html style.css app.js dxy-tab.js dxy-tab.css macro-tab.js macro-tab.css macro-charts.js liquidity-tab.js policy-bonds-tab.js | sha256sum | cut -c1-12)"
 VERSION="$(grep -o 'v[0-9]\+\.[0-9]\+\(\.[0-9]\+\)\?' index.html | tail -1)"
