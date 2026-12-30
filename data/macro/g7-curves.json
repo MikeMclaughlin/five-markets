@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T12:11:29.650Z"
+      "fetchedAt": "2026-12-30T13:07:03.607Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T12:11:29.647Z"
+      "fetchedAt": "2026-12-30T13:07:03.625Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T12:11:29.727Z"
+      "fetchedAt": "2026-12-30T13:07:03.789Z"
     },
     {
       "code": "DE",
@@ -221,57 +221,57 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T12:11:30.704Z"
+      "fetchedAt": "2026-12-30T13:07:05.782Z"
     },
     {
       "code": "FR",
       "name": "France",
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "points": [
         {
           "years": 1,
           "label": "1Y",
-          "yield": 3.321
+          "yield": 3.331
         },
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.565
+          "yield": 3.526
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.717
+          "yield": 3.681
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 4.074
+          "yield": 4.034
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 4.39
+          "yield": 4.368
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 4.757
+          "yield": 4.751
         },
         {
           "years": 15,
           "label": "15Y",
-          "yield": 5.119
+          "yield": 5.133
         },
         {
           "years": 20,
           "label": "20Y",
-          "yield": 5.3
+          "yield": 5.323
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 5.449
+          "yield": 5.475
         }
       ],
       "source": "Banque de France Webstat FM, OAT constant-maturity rates (CNO-TEC, Euronext/MTS France), daily",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T12:11:31.088Z"
+      "fetchedAt": "2026-12-30T13:07:04.058Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-30T12:11:30.574Z"
+      "fetchedAt": "2026-12-30T13:07:03.813Z"
     }
   ],
-  "fetchedAt": "2026-12-30T12:11:40.083Z"
+  "fetchedAt": "2026-12-30T13:07:14.017Z"
 }
