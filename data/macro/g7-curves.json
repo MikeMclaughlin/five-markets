@@ -59,7 +59,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T23:10:10.216Z"
+      "fetchedAt": "2026-12-30T00:11:00.736Z"
     },
     {
       "code": "CA",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T23:10:10.213Z"
+      "fetchedAt": "2026-12-30T00:11:00.794Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T23:10:10.726Z"
+      "fetchedAt": "2026-12-30T00:11:01.248Z"
     },
     {
       "code": "DE",
@@ -216,12 +216,12 @@
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
-      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-12-09",
+      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-12-10",
       "basis": "yield on listed Federal securities (annual coupon)",
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T23:10:11.524Z"
+      "fetchedAt": "2026-12-30T00:11:03.408Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T23:10:11.684Z"
+      "fetchedAt": "2026-12-30T00:11:02.257Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-29T23:10:11.223Z"
+      "fetchedAt": "2026-12-30T00:11:01.559Z"
     }
   ],
-  "fetchedAt": "2026-12-29T23:10:20.594Z"
+  "fetchedAt": "2026-12-30T00:11:11.097Z"
 }
