@@ -9,6 +9,7 @@ Live page: **https://mikemclaughlin.github.io/five-markets/**
 |---|---|---|
 | Stocks | S&P 500 Equal Weight index | `^SPXEW` (falls back to `RSP` ETF if unavailable) |
 | QQQ | Invesco QQQ (Nasdaq-100 ETF) | `QQQ` |
+| SOXX | iShares Semiconductor ETF | `SOXX` |
 | 10-Year Yield | US 10-year Treasury yield | `^TNX` |
 | Bonds | 30-Year Treasury bond futures | `ZB=F` |
 | US Dollar | US Dollar Index | `DX-Y.NYB` |
@@ -199,4 +200,4 @@ python3 scripts/fetch_markets.py   # writes data/markets.json
 python3 -m http.server 8000        # open http://localhost:8000
 ```
 
-v1.26
+v1.27
