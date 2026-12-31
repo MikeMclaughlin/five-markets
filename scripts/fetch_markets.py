@@ -15,6 +15,7 @@ SLOPE_LOOKBACK = 10         # trading days used to judge SMA slope
 MARKETS = [
     {"id": "stocks", "name": "Stocks", "subtitle": "S&P 500 Equal Weight", "symbol": "^SPXEW", "fallback": "RSP", "decimals": 2, "unit": ""},
     {"id": "qqq", "name": "QQQ", "subtitle": "Invesco QQQ (Nasdaq-100)", "symbol": "QQQ", "decimals": 2, "unit": ""},
+    {"id": "soxx", "name": "SOXX", "subtitle": "iShares Semiconductor ETF", "symbol": "SOXX", "decimals": 2, "unit": ""},
     {"id": "tnx", "name": "10-Year Yield", "subtitle": "US Treasury yield", "symbol": "^TNX", "decimals": 3, "unit": "%"},
     {"id": "bonds", "name": "Bonds", "subtitle": "30-Year Treasury bond futures", "symbol": "ZB=F", "decimals": 3, "unit": ""},
     {"id": "gold", "name": "Gold", "subtitle": "Gold futures", "symbol": "GC=F", "decimals": 1, "unit": ""},
@@ -69,6 +70,7 @@ VOLUME = {
     "dollar": [("DX=F", 1000, "futures"), ("UUP", 1, "etf")],
     "gold": [("GC=F", 100, "futures"), ("GLD", 1, "etf")],
     "qqq": [("QQQ", 1, "etf")],
+    "soxx": [("SOXX", 1, "etf")],
 }
 FUT_NAMES = {"ZN=F": "ZN 10Y note", "ZB=F": "ZB 30Y bond", "DX=F": "DX dollar index", "GC=F": "GC gold"}
 
@@ -409,9 +411,11 @@ def align(markets):
     panel on the same first day. Drops lone holiday stubs (e.g. futures/ICE bars on Jul 4 or Memorial
     Day, usually with zero volume) that would otherwise open an empty slot in every other panel."""
     from collections import Counter
-    cnt = Counter(d for m in markets for d in m["dates"])
-    first = max(m["dates"][0] for m in markets)
-    keep = {d for d, c in cnt.items() if 2 * c >= len(markets) and d >= first}
+    # SOXX (v1.27) follows the existing shared calendar without changing it for the other panels.
+    base = [m for m in markets if m.get("id") != "soxx"] or markets
+    cnt = Counter(d for m in base for d in m["dates"])
+    first = max(m["dates"][0] for m in base)
+    keep = {d for d, c in cnt.items() if 2 * c >= len(base) and d >= first}
     for m in markets:
         idx = [i for i, d in enumerate(m["dates"]) if d in keep]
         for k in ("dates", "close", "sma150"):
@@ -671,7 +675,8 @@ def write_history(out, hist_path):
     # Put every freshly built series on the long shared calendar so bar counts match the display convention.
     yahoo = {mid: res[mid] for mid in fresh if mid in {m["id"] for m in MARKETS}}
     if yahoo:
-        axis = _hist_axis(yahoo)
+        base = {mid: e for mid, e in yahoo.items() if mid != "soxx"}
+        axis = _hist_axis(base or yahoo)
         ax = set(axis)
         for mid in list(fresh):
             if mid in yahoo or mid in ("dollar", "sofr"):
