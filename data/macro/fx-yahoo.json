@@ -2,51 +2,51 @@
   "id": "fx-yahoo",
   "name": "G10 Yahoo cross-check",
   "status": "ok",
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "source": "Yahoo FX spot quotes",
   "flagged": 0,
   "checks": [
     {
       "currency": "EUR",
       "source": "Yahoo EURUSD=X",
-      "yahooDate": "2026-12-31",
-      "yahooUsdPerUnit": 1.059715,
+      "yahooDate": "2027-01-01",
+      "yahooUsdPerUnit": 1.055186,
       "ecbDate": "2026-12-31",
       "ecbUsdPerUnit": 1.0585,
-      "diffPct": -0.11,
+      "diffPct": 0.31,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
     {
       "currency": "JPY",
       "source": "Yahoo JPY=X",
-      "yahooDate": "2026-12-31",
-      "yahooUsdPerUnit": 0.006157,
+      "yahooDate": "2027-01-01",
+      "yahooUsdPerUnit": 0.006152,
       "ecbDate": "2026-12-31",
       "ecbUsdPerUnit": 0.00615,
-      "diffPct": -0.11,
+      "diffPct": -0.03,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
     {
       "currency": "GBP",
       "source": "Yahoo GBPUSD=X",
-      "yahooDate": "2026-12-31",
-      "yahooUsdPerUnit": 1.270083,
+      "yahooDate": "2027-01-01",
+      "yahooUsdPerUnit": 1.266689,
       "ecbDate": "2026-12-31",
       "ecbUsdPerUnit": 1.270708,
-      "diffPct": 0.05,
+      "diffPct": 0.32,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
     {
       "currency": "CHF",
       "source": "Yahoo CHF=X",
-      "yahooDate": "2026-12-31",
-      "yahooUsdPerUnit": 1.15088,
+      "yahooDate": "2027-01-01",
+      "yahooUsdPerUnit": 1.14372,
       "ecbDate": "2026-12-31",
       "ecbUsdPerUnit": 1.149419,
-      "diffPct": -0.13,
+      "diffPct": 0.5,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -65,10 +65,10 @@
       "currency": "AUD",
       "source": "Yahoo AUDUSD=X",
       "yahooDate": "2027-01-01",
-      "yahooUsdPerUnit": 0.647794,
+      "yahooUsdPerUnit": 0.647752,
       "ecbDate": "2026-12-31",
       "ecbUsdPerUnit": 0.648194,
-      "diffPct": 0.06,
+      "diffPct": 0.07,
       "flag": false,
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     },
@@ -106,5 +106,5 @@
       "note": "Yahoo is a market quote, not the ECB fixing. A gap under 1% is treated as normal."
     }
   ],
-  "fetchedAt": "2027-01-01T01:53:34.772Z"
+  "fetchedAt": "2027-01-01T20:50:12.892Z"
 }

@@ -64,37 +64,37 @@
     {
       "code": "CA",
       "name": "Canada",
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "points": [
         {
           "years": 2,
           "label": "2Y",
-          "yield": 3.23
+          "yield": 3.33
         },
         {
           "years": 3,
           "label": "3Y",
-          "yield": 3.31
+          "yield": 3.41
         },
         {
           "years": 5,
           "label": "5Y",
-          "yield": 3.4
+          "yield": 3.52
         },
         {
           "years": 7,
           "label": "7Y",
-          "yield": 3.51
+          "yield": 3.63
         },
         {
           "years": 10,
           "label": "10Y",
-          "yield": 3.72
+          "yield": 3.83
         },
         {
           "years": 30,
           "label": "30Y",
-          "yield": 4.15
+          "yield": 4.24
         }
       ],
       "source": "Bank of Canada Valet, benchmark bond yields (group bond_yields_benchmark)",
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2027-01-01T01:53:39.693Z"
+      "fetchedAt": "2027-01-01T20:50:19.191Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2027-01-01T01:53:40.036Z"
+      "fetchedAt": "2027-01-01T20:50:19.362Z"
     },
     {
       "code": "DE",
@@ -221,7 +221,7 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2027-01-01T01:53:40.436Z"
+      "fetchedAt": "2027-01-01T20:50:19.900Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2027-01-01T01:53:40.899Z"
+      "fetchedAt": "2027-01-01T20:50:19.893Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2027-01-01T01:53:39.892Z"
+      "fetchedAt": "2027-01-01T20:50:19.349Z"
     }
   ],
-  "fetchedAt": "2027-01-01T01:53:50.064Z"
+  "fetchedAt": "2027-01-01T20:50:29.530Z"
 }
