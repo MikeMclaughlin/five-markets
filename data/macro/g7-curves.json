@@ -4,7 +4,7 @@
   "unit": "percent",
   "asOf": "2026-12-31",
   "status": "stale",
-  "error": "IT: fetch failed",
+  "error": "US: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv; IT: fetch failed",
   "source": "Official sources per country (see each country's source)",
   "countries": [
     {
@@ -57,8 +57,8 @@
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
       "basis": "par yield",
       "limits": "",
-      "status": "ok",
-      "error": null,
+      "status": "stale",
+      "error": "HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv",
       "fetchedAt": "2026-12-31T23:08:43.466Z"
     },
     {
@@ -103,7 +103,7 @@
       "limits": "No 1Y, 15Y or 20Y benchmark. The 'long-term' benchmark (BD.CDN.LONG) is plotted at 30Y; the Bank does not state its exact maturity in the series.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:43.354Z"
+      "fetchedAt": "2027-01-01T00:07:32.801Z"
     },
     {
       "code": "GB",
@@ -162,7 +162,7 @@
       "limits": "Zero-coupon spot rates, not par yields: at long maturities they sit above the par yields other countries publish (about 0.1–0.2 pp at 20Y).",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:44.010Z"
+      "fetchedAt": "2027-01-01T00:07:32.696Z"
     },
     {
       "code": "DE",
@@ -216,12 +216,12 @@
         }
       ],
       "source": "Bundesbank BBSIS, Svensson yield curve for listed Federal securities (A604), daily",
-      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-12-11",
+      "sourceUrl": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R<maturity>XX.R.A.A._Z._Z.A?format=csv&startPeriod=2026-12-12",
       "basis": "yield on listed Federal securities (annual coupon)",
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:44.618Z"
+      "fetchedAt": "2027-01-01T00:07:33.048Z"
     },
     {
       "code": "FR",
@@ -280,7 +280,7 @@
       "limits": "Euronext's licence note on TEC values limits them to information-only use.",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:45.513Z"
+      "fetchedAt": "2027-01-01T00:07:33.510Z"
     },
     {
       "code": "IT",
@@ -373,8 +373,8 @@
       "limits": "",
       "status": "ok",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:44.517Z"
+      "fetchedAt": "2027-01-01T00:07:33.547Z"
     }
   ],
-  "fetchedAt": "2026-12-31T23:08:53.777Z"
+  "fetchedAt": "2027-01-01T00:07:42.556Z"
 }

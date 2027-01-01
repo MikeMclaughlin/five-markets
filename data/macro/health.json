@@ -1,7 +1,7 @@
 {
   "version": "1.27",
   "service": "five-markets-macro",
-  "generatedAt": "2026-12-31T23:08:58.932Z",
+  "generatedAt": "2027-01-01T00:07:47.105Z",
   "status": "ok",
   "series": {
     "eurusd": {
@@ -12,7 +12,7 @@
       "delayed": false,
       "source": "ECB EXR D.USD.EUR.SP00.A",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:24.567Z"
+      "fetchedAt": "2027-01-01T00:07:13.737Z"
     },
     "dxy": {
       "status": "ok",
@@ -22,17 +22,17 @@
       "delayed": false,
       "source": "Yahoo DX-Y.NYB (ICE Dollar Index, unofficial)",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:40.161Z"
+      "fetchedAt": "2027-01-01T00:07:29.099Z"
     },
     "treasury": {
-      "status": "ok",
+      "status": "stale",
       "asOf": "2026-12-31",
       "fallback": false,
       "proxy": false,
       "delayed": false,
       "source": "US Treasury daily yield curve CSV 2025-2026",
-      "error": null,
-      "fetchedAt": "2026-12-31T23:08:22.383Z"
+      "error": "HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv",
+      "fetchedAt": "2027-01-01T00:07:07.067Z"
     },
     "fx": {
       "status": "ok",
@@ -42,7 +42,7 @@
       "delayed": false,
       "source": "ECB EXR daily, D.USD+JPY+GBP+CHF+CAD+AUD+NZD+SEK+NOK.EUR.SP00.A",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:24.524Z"
+      "fetchedAt": "2027-01-01T00:07:08.096Z"
     },
     "cftc": {
       "status": "ok",
@@ -52,7 +52,7 @@
       "delayed": false,
       "source": "CFTC Socrata 6dca-aqww",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:23.155Z"
+      "fetchedAt": "2027-01-01T00:07:08.106Z"
     },
     "bunds": {
       "status": "ok",
@@ -62,7 +62,7 @@
       "delayed": false,
       "source": "Bundesbank BBSIS Svensson daily, 2-year R02XX and 10-year R10XX",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:23.414Z"
+      "fetchedAt": "2027-01-01T00:07:08.114Z"
     },
     "bonds": {
       "status": "stale",
@@ -72,7 +72,7 @@
       "delayed": false,
       "source": null,
       "error": "Switzerland: OECD: HTTP 500 for https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHE.M.IRLT.PA._Z._Z._Z._Z.N?startPeriod=2024-01; SNB: SNB 10-year ends 2025-07-31, older than the stored print 2026-10-31",
-      "fetchedAt": "2026-12-31T23:08:39.896Z"
+      "fetchedAt": "2027-01-01T00:07:28.808Z"
     },
     "policy-rates": {
       "status": "ok",
@@ -82,17 +82,17 @@
       "delayed": false,
       "source": "NY Fed EFFR (with target range); ECB €STR and deposit facility rate",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:43.195Z"
+      "fetchedAt": "2027-01-01T00:07:31.930Z"
     },
     "real-yield": {
-      "status": "ok",
+      "status": "stale",
       "asOf": "2026-12-31",
       "fallback": false,
       "proxy": false,
       "delayed": false,
       "source": "US Treasury daily real yield curve, 10 YR",
-      "error": null,
-      "fetchedAt": "2026-12-31T23:08:22.942Z"
+      "error": "HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2027&page&_format=csv",
+      "fetchedAt": "2027-01-01T00:07:07.548Z"
     },
     "commodities": {
       "status": "ok",
@@ -102,7 +102,7 @@
       "delayed": false,
       "source": null,
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:40.372Z"
+      "fetchedAt": "2027-01-01T00:07:29.356Z"
     },
     "auctions": {
       "status": "ok",
@@ -112,7 +112,7 @@
       "delayed": false,
       "source": "TreasuryDirect TA_WS securities/auctioned",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:23.076Z"
+      "fetchedAt": "2027-01-01T00:07:07.771Z"
     },
     "fx-yahoo": {
       "status": "ok",
@@ -122,7 +122,7 @@
       "delayed": false,
       "source": "Yahoo FX spot quotes",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:41.445Z"
+      "fetchedAt": "2027-01-01T00:07:30.305Z"
     },
     "meetings": {
       "status": "ok",
@@ -147,8 +147,8 @@
       "proxy": false,
       "delayed": false,
       "source": "Official sources per country (see each country's source)",
-      "error": "IT: fetch failed",
-      "fetchedAt": "2026-12-31T23:08:53.777Z"
+      "error": "US: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv; IT: fetch failed",
+      "fetchedAt": "2027-01-01T00:07:42.556Z"
     },
     "liquidity": {
       "status": "ok",
@@ -158,7 +158,7 @@
       "delayed": false,
       "source": "FRED (WALCL, WTREGEN, RRPONTSYD, ECBASSETSW, JPNASSETS, DEXUSEU, DEXJPUS, SOFR, DGS10) and Yahoo Finance (^GSPC, QQQ, TLT, DX-Y.NYB, GC=F, ^TNX fallback)",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:54.413Z"
+      "fetchedAt": "2027-01-01T00:07:43.170Z"
     },
     "policy-bonds": {
       "status": "ok",
@@ -168,7 +168,7 @@
       "delayed": false,
       "source": "FRED, Bank of Canada Valet, Bank of England, Bundesbank, Japan MOF, Yahoo Finance (no rate futures)",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:58.183Z"
+      "fetchedAt": "2027-01-01T00:07:46.311Z"
     },
     "cot": {
       "status": "ok",
@@ -178,7 +178,7 @@
       "delayed": false,
       "source": "CFTC Commitments of Traders, Legacy futures-only, publicreporting.cftc.gov dataset 6dca-aqww",
       "error": null,
-      "fetchedAt": "2026-12-31T23:08:58.921Z"
+      "fetchedAt": "2027-01-01T00:07:47.087Z"
     }
   }
 }

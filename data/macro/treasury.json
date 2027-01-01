@@ -5007,6 +5007,7 @@
       "30yr": 5.59
     }
   ],
-  "fetchedAt": "2026-12-31T23:08:22.383Z",
-  "status": "ok"
+  "fetchedAt": "2027-01-01T00:07:07.067Z",
+  "status": "stale",
+  "error": "HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv"
 }
