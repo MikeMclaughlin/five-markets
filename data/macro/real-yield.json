@@ -2005,7 +2005,7 @@
       "value": 3.01
     }
   ],
-  "fetchedAt": "2027-01-01T20:49:54.230Z",
+  "fetchedAt": "2027-01-02T01:56:58.652Z",
   "status": "stale",
   "error": "HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2027&page&_format=csv"
 }
